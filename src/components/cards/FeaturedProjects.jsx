@@ -27,7 +27,7 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
 
   return (
     <BentoCard
-      sectionId="projects"
+      sectionId="featured"
       className={`min-h-[368px] ${className}`}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}

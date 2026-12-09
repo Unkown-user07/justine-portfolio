@@ -13,11 +13,16 @@ import BuildLog from './components/cards/BuildLog.jsx'
 import ProjectsDrawer from './components/ProjectsDrawer.jsx'
 import ProjectDetail from './components/ProjectDetail.jsx'
 import ContactModal from './components/ContactModal.jsx'
+import WorksShowcase from './components/WorksShowcase.jsx'
+import HardwareLab from './components/HardwareLab.jsx'
+import TechStackSection from './components/TechStackSection.jsx'
+import ExperienceTimeline from './components/ExperienceTimeline.jsx'
+import ContactCTA from './components/ContactCTA.jsx'
 import useDialog from './hooks/useDialog.js'
 import { PROFILE } from './data/content.js'
 import { ProfileImage, VerifiedCheck } from './components/ui.jsx'
 
-const SECTIONS = ['home', 'stack', 'github', 'about']
+const SECTIONS = ['home', 'projects', 'github', 'stack', 'about', 'experience', 'contact']
 
 export default function App() {
   const [active, setActive] = useState('home')
@@ -25,6 +30,7 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState(null)
+  const [skillFilter, setSkillFilter] = useState(null)
   const reduce = useReducedMotion()
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const menuRef = useDialog(menuOpen, closeMenu)
@@ -56,16 +62,6 @@ export default function App() {
   const handleNavigate = useCallback(
     (item) => {
       setMenuOpen(false)
-      if (item.id === 'projects') {
-        setActive('projects')
-        setDrawerOpen(true)
-        return
-      }
-      if (item.id === 'contact') {
-        setActive('contact')
-        setContactOpen(true)
-        return
-      }
       setActive(item.id)
       // Let the mobile drawer finish sliding before scrolling.
       window.setTimeout(() => scrollTo(item.id), menuOpen ? 180 : 0)
@@ -95,6 +91,18 @@ export default function App() {
     setSelectedProject(null)
     setDrawerOpen(true)
   }, [])
+
+  const handleSelectSkill = useCallback((name) => {
+    setSkillFilter(name)
+  }, [])
+
+  const handleViewSkillProjects = useCallback(() => {
+    scrollTo('projects')
+  }, [scrollTo])
+
+  const handleViewTimeline = useCallback(() => {
+    scrollTo('experience')
+  }, [scrollTo])
 
   const syncActiveFromScroll = useCallback(() => {
     const anchor = window.innerHeight * 0.35
@@ -180,6 +188,26 @@ export default function App() {
             <WhatIBuild onOpenProjects={openProjects} />
             <BuildLog className="md:col-span-2 lg:col-span-1" />
           </div>
+
+          <WorksShowcase
+            onSelectProject={openProjectDetail}
+            skillFilter={skillFilter}
+            onClearSkill={() => setSkillFilter(null)}
+          />
+
+          <HardwareLab />
+
+          <TechStackSection
+            selectedSkill={skillFilter}
+            onSelectSkill={handleSelectSkill}
+            onSelectProject={openProjectDetail}
+            onViewProjects={handleViewSkillProjects}
+            onViewTimeline={handleViewTimeline}
+          />
+
+          <ExperienceTimeline />
+
+          <ContactCTA />
 
           <footer className="mt-1 flex flex-col items-center justify-between gap-2 border-t border-line pt-5 sm:flex-row">
             <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted/70">

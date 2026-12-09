@@ -13,7 +13,7 @@ function StackPill({ name }) {
 
 export default function StackBar() {
   return (
-    <section id="stack" aria-label="Tools and tech stack" className="scroll-mt-24">
+    <section id="stack-marquee" aria-label="Tools and tech stack" className="scroll-mt-24">
       <div className="card-surface flex flex-col gap-4 overflow-hidden p-3 sm:flex-row sm:items-center">
         <div className="shrink-0 border-line px-2 sm:w-[164px] sm:border-r sm:pr-4">
           <p className="eyebrow text-[9px]">Daily drivers</p>

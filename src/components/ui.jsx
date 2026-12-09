@@ -20,7 +20,7 @@ import {
   SiExpress,
   SiPostman,
 } from 'react-icons/si'
-import { Linkedin, Mail } from 'lucide-react'
+import { Linkedin, Mail, Sun } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
 
 export const SOCIAL_ICONS = {
@@ -55,6 +55,8 @@ export function TechIcon({ name }) {
   if (key.includes('java')) return <SiOpenjdk className="h-3.5 w-3.5 text-[#ED8B00]" />
   if (key.includes('python') || key.includes('automation')) return <SiPython className="h-3.5 w-3.5 text-[#3776AB]" />
   if (key.includes('git')) return <SiGit className="h-3.5 w-3.5 text-[#F05032]" />
+  if (key.includes('pec') || key.includes('solar') || key.includes('wiring') || key.includes('electrical'))
+    return <Sun className="h-3.5 w-3.5 text-accent" strokeWidth={2} />
   if (key.includes('pos')) return <SiPhp className="h-3.5 w-3.5 text-[#777BB4]" />
   return <span className="h-1.5 w-1.5 rounded-full bg-accent" />
 }

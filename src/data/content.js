@@ -53,21 +53,22 @@ export const NAV_ITEMS = [
 ]
 
 export const STACK = [
-  { name: 'Laravel', key: 'laravel' },
-  { name: 'React', key: 'react' },
-  { name: 'Next.js', key: 'next' },
-  { name: 'Express', key: 'express' },
-  { name: 'React Native', key: 'react-native' },
-  { name: 'PHP', key: 'php' },
-  { name: 'JavaScript', key: 'javascript' },
-  { name: 'Python', key: 'python' },
-  { name: 'Java', key: 'java' },
-  { name: 'MySQL', key: 'mysql' },
-  { name: 'PostgreSQL', key: 'postgresql' },
-  { name: 'SQLite', key: 'sqlite' },
-  { name: 'Supabase', key: 'supabase' },
-  { name: 'Git & GitHub', key: 'git' },
-  { name: 'Postman', key: 'postman' },
+  { name: 'Laravel', key: 'laravel', level: 'Advanced', useCase: 'MVC apps, POS backends, billing and inventory flows' },
+  { name: 'React', key: 'react', level: 'Proficient', useCase: 'Interactive dashboards, this portfolio, component systems' },
+  { name: 'Next.js', key: 'next', level: 'Working', useCase: 'Routed React apps, SSR layouts, deployed marketing surfaces' },
+  { name: 'Express', key: 'express', level: 'Working', useCase: 'REST endpoints, auth middleware, small Node services' },
+  { name: 'React Native', key: 'react-native', level: 'Working', useCase: 'Cross-platform mobile screens and shared business logic' },
+  { name: 'PHP', key: 'php', level: 'Advanced', useCase: 'POS systems, Blade apps, sessions, MySQL-backed records' },
+  { name: 'JavaScript', key: 'javascript', level: 'Advanced', useCase: 'UI behaviour, real-time stock updates, canvas games' },
+  { name: 'Python', key: 'python', level: 'Proficient', useCase: 'Scheduling bots, workflow automation, data cleanup scripts' },
+  { name: 'Java', key: 'java', level: 'Working', useCase: 'Desktop application coursework and OOP fundamentals' },
+  { name: 'MySQL', key: 'mysql', level: 'Advanced', useCase: 'Relational schemas, joins, transactions for POS and billing' },
+  { name: 'PostgreSQL', key: 'postgresql', level: 'Working', useCase: 'Relational modelling, constraints, Supabase projects' },
+  { name: 'SQLite', key: 'sqlite', level: 'Proficient', useCase: 'Local-first tools, prototypes, embedded app storage' },
+  { name: 'Supabase', key: 'supabase', level: 'Working', useCase: 'Auth, hosted Postgres and quick backend APIs' },
+  { name: 'Git & GitHub', key: 'git', level: 'Proficient', useCase: 'Branching, pull requests, Pages deploys and releases' },
+  { name: 'Postman', key: 'postman', level: 'Proficient', useCase: 'API testing, request collections, endpoint debugging' },
+  { name: 'PEC Wiring & Solar', key: 'pec', level: 'EIM Certified', useCase: 'PEC-compliant wiring, panel boards, off-grid/hybrid solar' },
 ]
 
 export const PROJECTS = [
@@ -86,6 +87,13 @@ export const PROJECTS = [
     ],
     tech: ['Laravel', 'MySQL', 'JavaScript'],
     category: ['PHP & Laravel'],
+    groups: ['Full-Stack Web', 'POS & Inventory'],
+    architecture: [
+      'Laravel MVC: controllers for sales/stock, Eloquent models, Blade views',
+      'MySQL tables: products, categories, sales, sale_items',
+      'Stock deduction runs inside a DB transaction per sale',
+      'Receipt rendered from sale_items and exported as a downloadable file',
+    ],
     repo: null,
     live: null,
     status: 'Shipped',
@@ -108,6 +116,13 @@ export const PROJECTS = [
     ],
     tech: ['PHP', 'MySQL', 'POS'],
     category: ['PHP & Laravel'],
+    groups: ['Full-Stack Web', 'POS & Inventory'],
+    architecture: [
+      'Native PHP request handlers with a session-backed cart',
+      'MySQL tables: products, orders, order_items, stock_movements',
+      'Each order writes line items and decrements stock together',
+      'Daily reports aggregate orders by date and category',
+    ],
     repo: `${GITHUB_URL}/kopi-kalsada`,
     live: null,
     status: 'Shipped',
@@ -130,6 +145,13 @@ export const PROJECTS = [
     ],
     tech: ['Laravel Blade', 'PHP', 'MySQL'],
     category: ['PHP & Laravel'],
+    groups: ['Full-Stack Web'],
+    architecture: [
+      'Laravel Blade MVC with owner and tenant roles',
+      'MySQL tables: rooms, tenants, invoices, payments',
+      'Monthly invoices generated from active tenant leases',
+      'Dashboard aggregates paid, due and overdue balances',
+    ],
     repo: `${GITHUB_URL}/boardinghouse`,
     live: null,
     status: 'Shipped',
@@ -152,6 +174,13 @@ export const PROJECTS = [
     ],
     tech: ['Laravel Blade', 'PHP'],
     category: ['PHP & Laravel'],
+    groups: ['Full-Stack Web'],
+    architecture: [
+      'Laravel Blade storefront with an admin-only management area',
+      'MySQL tables: books, categories, carts, orders, order_items',
+      'Session cart with server-side validation at checkout',
+      'Admin stock updates feed directly into storefront availability',
+    ],
     repo: `${GITHUB_URL}/Online-Bookstore`,
     live: null,
     status: 'Shipped',
@@ -174,6 +203,13 @@ export const PROJECTS = [
     ],
     tech: ['Python', 'Automation'],
     category: ['Python & Automation'],
+    groups: ['Automation'],
+    architecture: [
+      'Python scheduler with a persistent post queue',
+      'Config file defines cadence, captions and target accounts',
+      'Retry wrapper logs each run and prevents duplicate posts',
+      'Pluggable poster adapter keeps platform logic isolated',
+    ],
     repo: null,
     live: null,
     status: 'Automation',
@@ -196,6 +232,13 @@ export const PROJECTS = [
     ],
     tech: ['JavaScript', 'HTML5 Canvas'],
     category: ['JavaScript'],
+    groups: ['Mobile/Desktop'],
+    architecture: [
+      'requestAnimationFrame game loop with fixed-step updates',
+      'Entity arrays for enemies, projectiles and pickups',
+      'AABB collision detection with wave-based spawn scaling',
+      'Keyboard and touch input mapped to the same actions',
+    ],
     repo: `${GITHUB_URL}/zombie-survival`,
     live: null,
     status: 'Shipped',
@@ -275,6 +318,8 @@ export const FEATURED = PROJECTS.filter((p) => p.featured)
 
 export const PROJECT_FILTERS = ['All', 'PHP & Laravel', 'Python & Automation', 'JavaScript']
 
+export const PROJECT_GROUPS = ['All', 'Full-Stack Web', 'POS & Inventory', 'Automation', 'Mobile/Desktop']
+
 /** Local repo ticker data; live GitHub results replace this when available. */
 export const REPOS = [
   { name: 'kopi-kalsada', lang: 'PHP', color: '#777BB4' },
@@ -309,6 +354,51 @@ export const CREDENTIALS = [
 ]
 
 export const CREDENTIAL_BADGE = 'BSIT • EIM Certified'
+
+export const TIMELINE = [
+  {
+    id: 'technician',
+    period: '2025 – Present',
+    title: 'Electrical & Solar Wiring Technician',
+    org: 'Contract · Davao Del Sur, Philippines',
+    kind: 'work',
+    summary: 'Hands-on field work on residential and small commercial power systems.',
+    duties: [
+      'PEC-compliant wiring, conduit runs and circuit labeling',
+      'Panel board assembly, breaker sizing and load distribution',
+      'Off-grid and hybrid solar setups: panels, inverters, batteries and protection',
+      'Multimeter diagnostics and fault tracing on electrical and solar systems',
+    ],
+  },
+  {
+    id: 'bsit',
+    period: '2022 – Present',
+    title: 'BS Information Technology',
+    org: 'Davao Del Sur State College',
+    kind: 'education',
+    summary: 'Bachelor’s degree focused on software engineering and information systems.',
+    duties: [
+      'Web and desktop application development coursework',
+      'Database design, normalization and SQL query practice',
+      'Systems analysis, documentation and capstone development',
+      'Team projects shipped with Git and peer review',
+    ],
+  },
+  {
+    id: 'eim',
+    period: 'Completed 2024',
+    title: 'Electrical Installation & Maintenance (EIM)',
+    org: 'Certification',
+    kind: 'certification',
+    summary: 'Certified training in safe electrical installation and maintenance practice.',
+    duties: [
+      'Wiring methods, grounding and PEC code compliance',
+      'Panel boards, protective devices and circuit testing',
+      'Tool handling, lockout safety and worksite protocol',
+      'Preventive maintenance and fault diagnosis',
+    ],
+  },
+]
 
 export const BUILD_LOG = [
   {

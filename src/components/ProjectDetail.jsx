@@ -107,6 +107,22 @@ export default function ProjectDetail({ project, onClose, onOpenArchive }) {
                         <TechTag key={tech}>{tech}</TechTag>
                       ))}
                     </div>
+
+                    {data.architecture?.length > 0 && (
+                      <>
+                        <h3 className="mt-4 font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">
+                          Architecture &amp; database
+                        </h3>
+                        <ul className="mt-2 space-y-1.5 rounded-[12px] border border-line bg-[#FAF9F5] p-3">
+                          {data.architecture.map((entry) => (
+                            <li key={entry} className="flex items-start gap-2 font-mono text-[10px] leading-relaxed text-muted">
+                              <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                              {entry}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
                   </div>
 
                   <div className="flex flex-col gap-3">
