@@ -46,6 +46,7 @@ export function resolveLink(url, fallback = GITHUB_URL) {
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'projects', label: 'Projects', icon: 'folder' },
+  { id: 'arcade', label: 'Arcade', icon: 'gamepad' },
   { id: 'github', label: 'GitHub', icon: 'github' },
   { id: 'stack', label: 'Tech Stack', icon: 'layers' },
   { id: 'about', label: 'About', icon: 'user' },

@@ -15,6 +15,7 @@ import ProjectDetail from './components/ProjectDetail.jsx'
 import ContactModal from './components/ContactModal.jsx'
 import WorksShowcase from './components/WorksShowcase.jsx'
 import HardwareLab from './components/HardwareLab.jsx'
+import Arcade from './components/Arcade.jsx'
 import TechStackSection from './components/TechStackSection.jsx'
 import ExperienceTimeline from './components/ExperienceTimeline.jsx'
 import ContactCTA from './components/ContactCTA.jsx'
@@ -22,7 +23,7 @@ import useDialog from './hooks/useDialog.js'
 import { PROFILE } from './data/content.js'
 import { ProfileImage, VerifiedCheck } from './components/ui.jsx'
 
-const SECTIONS = ['home', 'projects', 'github', 'stack', 'about', 'experience', 'contact']
+const SECTIONS = ['home', 'projects', 'arcade', 'github', 'stack', 'about', 'experience', 'contact']
 
 export default function App() {
   const [active, setActive] = useState('home')
@@ -196,6 +197,8 @@ export default function App() {
           />
 
           <HardwareLab />
+
+          <Arcade />
 
           <TechStackSection
             selectedSkill={skillFilter}

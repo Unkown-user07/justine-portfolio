@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Copy, Download, FolderGit2, Home, Layers, Mail, MapPin, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, Copy, Download, FolderGit2, Gamepad2, Home, Layers, Mail, MapPin, UserRound, X } from 'lucide-react'
 import { NAV_ITEMS, PROFILE, SOCIALS, resolveLink } from '../data/content.js'
 import { copyText } from '../lib/clipboard.js'
 import { ProfileImage, SOCIAL_ICONS, VerifiedCheck } from './ui.jsx'
@@ -9,6 +9,7 @@ const NAV_ICONS = {
   home: Home,
   folder: FolderGit2,
   github: SOCIAL_ICONS.github,
+  gamepad: Gamepad2,
   layers: Layers,
   user: UserRound,
   mail: Mail,

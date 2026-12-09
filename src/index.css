@@ -103,6 +103,70 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
+
+  @keyframes arcade-current {
+    to {
+      stroke-dashoffset: -56;
+    }
+  }
+  .arcade-flow {
+    animation: arcade-current 0.9s linear infinite;
+  }
+
+  @keyframes arcade-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    15% {
+      transform: translateX(-5px);
+    }
+    30% {
+      transform: translateX(4px);
+    }
+    45% {
+      transform: translateX(-3px);
+    }
+    60% {
+      transform: translateX(2px);
+    }
+    80% {
+      transform: translateX(-1px);
+    }
+  }
+  .arcade-shake {
+    animation: arcade-shake 0.55s ease-in-out;
+  }
+
+  @keyframes arcade-float-up {
+    0% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) scale(1);
+    }
+  }
+  .arcade-float {
+    animation: arcade-float-up 1s ease-out forwards;
+  }
+
+  @keyframes arcade-stock-pulse {
+    0%,
+    100% {
+      opacity: 0.88;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  .arcade-stock-pulse {
+    animation: arcade-stock-pulse 1.3s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
