@@ -9,11 +9,11 @@ import { IconBadge } from './ui.jsx'
 import { useToast } from './Toast.jsx'
 
 const PROJECT_TYPES = [
+  'Full-Stack Web Application',
   'POS & Inventory System',
-  'Laravel Web Application',
+  'Mobile / Desktop App',
   'Python Automation',
-  'Management / Booking Portal',
-  'Interactive Web / Game',
+  'Solar / Electrical Installation',
   'Something else',
 ]
 
@@ -305,6 +305,12 @@ export default function ContactModal({ open, onClose }) {
                         <Copy className="h-2.5 w-2.5" />
                       </button>
                     </div>
+                    <a
+                      href={PROFILE.phoneHref}
+                      className="block text-center font-mono text-[9px] uppercase tracking-[0.08em] text-muted/60 transition hover:text-accent"
+                    >
+                      Or call {PROFILE.phone}
+                    </a>
                   </motion.form>
                 )}
               </AnimatePresence>

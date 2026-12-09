@@ -1,6 +1,6 @@
-# Justine Aguirre — Developer Portfolio
+# Justine Dave V. Aguirre — Developer Portfolio
 
-Animated Bento-grid developer portfolio for **Justine Aguirre** (`@Unkown-user07`).
+Animated Bento-grid developer portfolio for **Justine Dave V. Aguirre** (`@Unkown-user07`), full stack software developer and electrical/solar systems technician.
 Built with React, Tailwind CSS and Framer Motion, with live GitHub profile data and a graceful offline fallback.
 
 ## Stack
@@ -44,6 +44,11 @@ repositories endpoint, then caches the result in `sessionStorage` for 10 minutes
 - On any failure the verified local data in `src/data/content.js` is shown instead,
   and the card marks the source as `cached`.
 
+## Resume & photo
+
+- Drop the portrait at `public/picture.jpg`; the sidebar/header use it automatically and fall back to the GitHub avatar if it is missing.
+- `public/justine_Resume_v3.pdf` powers the “Download Resume” buttons (regenerate or replace this file with the final CV).
+
 ## Content notes
 
 - Projects without a public repository (`Viral Autoposter`, `Faculty Feedback
@@ -57,5 +62,8 @@ repositories endpoint, then caches the result in `sessionStorage` for 10 minutes
 
 ## Deployment
 
-`vite.config.js` uses `base: './'`, so `dist/` works from a custom domain or a
-GitHub Pages subpath (`https://unkown-user07.github.io/justine-portfolio/`).
+`.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages on every
+push to `main`. In the repository settings, set Pages → Source to **GitHub Actions**.
+
+`vite.config.js` uses `base: './'`, so the same build also works from a custom domain
+or the Pages subpath (`https://unkown-user07.github.io/justine-portfolio/`).

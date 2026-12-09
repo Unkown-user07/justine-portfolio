@@ -15,7 +15,7 @@ import ProjectDetail from './components/ProjectDetail.jsx'
 import ContactModal from './components/ContactModal.jsx'
 import useDialog from './hooks/useDialog.js'
 import { PROFILE } from './data/content.js'
-import { VerifiedCheck } from './components/ui.jsx'
+import { ProfileImage, VerifiedCheck } from './components/ui.jsx'
 
 const SECTIONS = ['home', 'stack', 'github', 'about']
 
@@ -131,9 +131,8 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <img
-              src={PROFILE.avatar}
-              alt="Justine Aguirre"
+            <ProfileImage
+              alt={`Portrait of ${PROFILE.name}`}
               width="36"
               height="36"
               className="h-9 w-9 rounded-full border border-line object-cover"

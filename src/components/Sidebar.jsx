@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Copy, FolderGit2, Home, Layers, Mail, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, Copy, Download, FolderGit2, Home, Layers, Mail, MapPin, UserRound, X } from 'lucide-react'
 import { NAV_ITEMS, PROFILE, SOCIALS, resolveLink } from '../data/content.js'
 import { copyText } from '../lib/clipboard.js'
-import { SOCIAL_ICONS, VerifiedCheck } from './ui.jsx'
+import { ProfileImage, SOCIAL_ICONS, VerifiedCheck } from './ui.jsx'
 import { useToast } from './Toast.jsx'
 
 const NAV_ICONS = {
@@ -66,9 +66,8 @@ export function SidebarBody({ active, onNavigate, onClose }) {
       <div className="flex flex-col items-center text-center">
         <div className="group relative h-[88px] w-[88px]">
           <span className="absolute -inset-1 rounded-full bg-accent/0 ring-1 ring-line transition-all duration-300 group-hover:bg-accent/10 group-hover:ring-2 group-hover:ring-accent/60" />
-          <img
-            src={PROFILE.avatar}
-            alt="Portrait of Justine Aguirre"
+          <ProfileImage
+            alt={`Portrait of ${PROFILE.name}`}
             width="88"
             height="88"
             loading="eager"
@@ -80,18 +79,33 @@ export function SidebarBody({ active, onNavigate, onClose }) {
         </div>
 
         <div className="mt-4 flex items-center gap-1.5">
-          <h1 className="text-[17px] font-extrabold tracking-[-0.02em] text-ink">{PROFILE.name}</h1>
+          <h1 className="text-center text-[16px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
+            {PROFILE.name}
+          </h1>
           <VerifiedCheck />
         </div>
-        <p className="mt-1 font-mono text-[11.5px] text-muted">{PROFILE.handle}</p>
-        <p className="mt-2 text-[11.5px] font-medium leading-snug text-muted/90">Full-stack developer</p>
+        <p className="mt-1 font-mono text-[11px] text-muted">{PROFILE.handle}</p>
+        <p className="mt-2 text-[11px] font-medium leading-snug text-muted/90">{PROFILE.roleShort}</p>
+        <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[9px] uppercase tracking-[0.05em] text-muted/60">
+          <MapPin className="h-2.5 w-2.5 shrink-0" />
+          Matanao, Davao del Sur
+        </p>
       </div>
 
-      <div className="mt-5 flex justify-center">
+      <div className="mt-4 flex justify-center">
         <SocialRow />
       </div>
 
-      <nav className="mt-7" aria-label="Primary">
+      <a
+        href={PROFILE.resume}
+        download={PROFILE.resumeName}
+        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-white py-2.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
+      >
+        <Download className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-y-0.5" />
+        Download Resume
+      </a>
+
+      <nav className="mt-6" aria-label="Primary">
         <p className="eyebrow mb-2.5 px-3 text-[9px] text-muted/60">Menu</p>
         <ul className="space-y-1">
           {NAV_ITEMS.map((item) => {

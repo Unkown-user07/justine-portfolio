@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Github, Send } from 'lucide-react'
+import { ArrowUpRight, Download, Github, Send } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
 
 const container = {
@@ -37,7 +37,7 @@ export default function Hero({ onContact }) {
       </motion.div>
 
       <div className="mt-4 flex flex-col gap-7 xl:flex-row xl:items-start xl:justify-between xl:gap-10">
-        <div className="max-w-[620px]">
+        <div className="max-w-[520px]">
           <motion.h2
             variants={child}
             className="text-balance text-[clamp(2.1rem,5.2vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink"
@@ -73,6 +73,16 @@ export default function Hero({ onContact }) {
             <Github className="h-4 w-4" />
             GitHub
             <ArrowUpRight className="h-3.5 w-3.5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </motion.a>
+          <motion.a
+            href={PROFILE.resume}
+            download={PROFILE.resumeName}
+            whileHover={reduce ? undefined : { y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="group inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-4 py-2.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-accent/60"
+          >
+            <Download className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-y-0.5" />
+            Download Resume
           </motion.a>
           <motion.button
             type="button"

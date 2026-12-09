@@ -1,19 +1,29 @@
 const GITHUB_URL = 'https://github.com/Unkown-user07'
-const EMAIL = 'aguirrejustine36@gmail.com'
+const EMAIL = 'aguirrejustine25@gmail.com'
+const PHONE = '+63 9911392486'
+const BIO =
+  'Detail-oriented BSIT student at Davao Del Sur State College combining hands-on electrical & solar installation expertise with modern full-stack software development across web, desktop, and mobile.'
 
 export const PROFILE = {
-  name: 'Justine Aguirre',
+  name: 'Justine Dave V. Aguirre',
+  shortName: 'Justine Aguirre',
   handle: '@Unkown-user07',
   githubUser: 'Unkown-user07',
   headline: 'Build it once. Run it forever.',
-  subheadline:
-    'Full-stack web developer & automation builder creating practical POS systems, Laravel web apps, and Python tools.',
-  role: 'Full-Stack Developer & Systems Builder',
-  location: 'Philippines',
+  subheadline: BIO,
+  bio: BIO,
+  role: 'Full Stack Software Developer (Web, Desktop & Mobile) & Electrical/Solar Systems Technician',
+  roleShort: 'Full Stack Software Developer',
+  location: 'San Vicente, Matanao, Davao Del Sur',
   github: GITHUB_URL,
   email: `mailto:${EMAIL}`,
   emailAddress: EMAIL,
-  avatar: `${import.meta.env.BASE_URL}avatar.jpg`,
+  phone: PHONE,
+  phoneHref: `tel:${PHONE.replace(/[^\d+]/g, '')}`,
+  avatar: `${import.meta.env.BASE_URL}picture.jpg`,
+  avatarFallback: 'https://github.com/Unkown-user07.png?size=176',
+  resume: './justine_Resume_v3.pdf',
+  resumeName: 'Justine_Dave_Aguirre_Resume.pdf',
   // Verified fallbacks, used when the GitHub API is offline or rate-limited.
   stats: { repos: 7, followers: 0, contributions: 31 },
 }
@@ -43,16 +53,46 @@ export const NAV_ITEMS = [
 ]
 
 export const STACK = [
+  { name: 'Laravel', key: 'laravel' },
+  { name: 'React', key: 'react' },
+  { name: 'Next.js', key: 'next' },
+  { name: 'Express', key: 'express' },
+  { name: 'React Native', key: 'react-native' },
   { name: 'PHP', key: 'php' },
-  { name: 'Laravel / Blade', key: 'laravel' },
-  { name: 'MySQL', key: 'mysql' },
-  { name: 'Python', key: 'python' },
   { name: 'JavaScript', key: 'javascript' },
-  { name: 'HTML5 & CSS3', key: 'html' },
+  { name: 'Python', key: 'python' },
+  { name: 'Java', key: 'java' },
+  { name: 'MySQL', key: 'mysql' },
+  { name: 'PostgreSQL', key: 'postgresql' },
+  { name: 'SQLite', key: 'sqlite' },
+  { name: 'Supabase', key: 'supabase' },
   { name: 'Git & GitHub', key: 'git' },
+  { name: 'Postman', key: 'postman' },
 ]
 
 export const PROJECTS = [
+  {
+    id: 'smart-inventory',
+    repoName: null,
+    title: 'Smart Inventory & POS Management System',
+    tagline: 'Solo-built retail POS & stock control',
+    description:
+      'A solo full-stack point-of-sale and inventory management platform for retail operations. Sales automatically deduct stock in real time, low-stock items raise alerts, products can be filtered by category, and every transaction produces a downloadable sales receipt.',
+    features: [
+      'Solo full-stack build with Laravel, MySQL and JavaScript',
+      'Real-time stock deductions on every sale',
+      'Automated low-stock alerts and reorder visibility',
+      'Category filtering with downloadable sales receipts',
+    ],
+    tech: ['Laravel', 'MySQL', 'JavaScript'],
+    category: ['PHP & Laravel'],
+    repo: null,
+    live: null,
+    status: 'Shipped',
+    year: '2026',
+    accent: '#F97316',
+    featured: true,
+  },
   {
     id: 'kopi-kalsada',
     repoName: 'kopi-kalsada',
@@ -72,7 +112,7 @@ export const PROJECTS = [
     live: null,
     status: 'Shipped',
     year: '2026',
-    accent: '#F97316',
+    accent: '#B45309',
     featured: true,
   },
   {
@@ -229,28 +269,6 @@ export const PROJECTS = [
     accent: '#B45309',
     featured: false,
   },
-  {
-    id: 'my-portfolio',
-    repoName: 'My-Portfolio',
-    title: 'My-Portfolio',
-    tagline: 'The animated Bento portfolio',
-    description:
-      'The earlier public version of this portfolio: a responsive, animation-first personal site used as the base for this Bento dashboard rebuild.',
-    features: [
-      'Responsive personal site layout',
-      'Custom CSS and JavaScript interactions',
-      'Public project showcase',
-      'Foundation for this React rebuild',
-    ],
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    category: ['JavaScript'],
-    repo: `${GITHUB_URL}/My-Portfolio`,
-    live: null,
-    status: 'Shipped',
-    year: '2025',
-    accent: '#F59E0B',
-    featured: false,
-  },
 ]
 
 export const FEATURED = PROJECTS.filter((p) => p.featured)
@@ -263,27 +281,57 @@ export const REPOS = [
   { name: 'boardinghouse', lang: 'Blade', color: '#F05340' },
   { name: 'Online-Bookstore', lang: 'Blade', color: '#F05340' },
   { name: 'zombie-survival', lang: 'JS', color: '#F7DF1E' },
-  { name: 'viral-autoposter', lang: 'Python', color: '#3776AB' },
-  { name: 'faculty-feedback-consolidator', lang: 'HTML', color: '#E34F26' },
   { name: 'My-Portfolio', lang: 'HTML', color: '#E34F26' },
+  { name: 'viral-autoposter', lang: 'Python', color: '#3776AB' },
+  { name: 'smart-inventory-pos', lang: 'PHP', color: '#777BB4' },
   { name: 'PMS-Prototype', lang: 'Blade', color: '#F05340' },
 ]
 
 export const SERVICES = [
-  { title: 'POS & Inventory Systems', detail: 'Sales, stock, receipts', icon: 'scan' },
-  { title: 'Laravel Web Applications', detail: 'Auth, dashboards, CRUD', icon: 'layers' },
-  { title: 'Python Workflow Automation', detail: 'Scripts, schedulers, bots', icon: 'terminal' },
-  { title: 'Management & Booking Portals', detail: 'Tenants, rooms, billing', icon: 'building' },
-  { title: 'Interactive Web & Game Apps', detail: 'Canvas, motion, play', icon: 'gamepad' },
+  { title: 'Full-Stack Web Applications', detail: 'Laravel, React, Next.js', icon: 'web' },
+  { title: 'Smart POS & Inventory Systems', detail: 'Stock, alerts, receipts', icon: 'scan' },
+  { title: 'Cross-Platform Mobile & Desktop Apps', detail: 'React Native, Java', icon: 'mobile' },
+  { title: 'Python Workflow & Social Automation', detail: 'Scripts, schedulers, bots', icon: 'terminal' },
+  { title: 'Solar Power & Electrical Panel Diagnostics', detail: 'Wiring, panels, meters', icon: 'solar' },
 ]
+
+export const CREDENTIALS = [
+  {
+    title: 'BSIT — Davao Del Sur State College',
+    detail: 'Bachelor of Science in Information Technology · 2022–Present',
+    icon: 'education',
+  },
+  {
+    title: 'Electrical Installation & Maintenance (EIM)',
+    detail: 'Certification · Completed 2024',
+    icon: 'electrical',
+  },
+]
+
+export const CREDENTIAL_BADGE = 'BSIT • EIM Certified'
 
 export const BUILD_LOG = [
   {
+    title: 'Electrical & Solar Wiring Technician',
+    when: '2025–Present',
+    description:
+      'Contract electrical & solar wiring work in Davao Del Sur: PEC-compliant wiring, panel board assembly, off-grid and hybrid solar setups, and multimeter diagnostics.',
+    tags: ['Electrical', 'Solar'],
+    color: 'bg-amber-500',
+  },
+  {
+    title: 'Smart Inventory & POS',
+    when: 'Shipped',
+    description: 'Solo Laravel, MySQL and JavaScript build with real-time stock deductions and receipt exports.',
+    tags: ['Laravel', 'MySQL'],
+    color: 'bg-accent',
+  },
+  {
     title: 'Kopi Kalsada POS',
     when: 'Shipped',
-    description: 'Native PHP + MySQL POS with real-time stock deduction and daily sales reports.',
+    description: 'Native PHP + MySQL POS with ordering kiosk, stock alerts and daily sales reports.',
     tags: ['PHP', 'MySQL'],
-    color: 'bg-accent',
+    color: 'bg-orange-600',
   },
   {
     title: 'Boardinghouse Portal',
@@ -293,6 +341,13 @@ export const BUILD_LOG = [
     color: 'bg-blue-500',
   },
   {
+    title: 'Online Bookstore',
+    when: 'Shipped',
+    description: 'Laravel e-commerce catalog with cart, checkout and order fulfilment.',
+    tags: ['Blade', 'PHP'],
+    color: 'bg-teal-600',
+  },
+  {
     title: 'Viral Autoposter',
     when: 'Automation',
     description: 'Python scheduler that queues and posts content on a timer without manual nudges.',
@@ -300,18 +355,11 @@ export const BUILD_LOG = [
     color: 'bg-emerald-500',
   },
   {
-    title: 'Faculty Feedback Consolidator',
-    when: 'Tooling',
-    description: 'Consolidated evaluation forms into readable summaries in a single pass.',
-    tags: ['HTML', 'JS'],
-    color: 'bg-violet-500',
-  },
-  {
-    title: 'PMS Prototype & BeanHub',
-    when: 'In progress',
-    description: 'Blade prototypes exploring property management and coffee community ordering.',
-    tags: ['Blade', 'PHP'],
-    color: 'bg-amber-500',
+    title: 'Zombie Survival',
+    when: 'Shipped',
+    description: 'HTML5 Canvas arcade survival game with wave enemies and touch controls.',
+    tags: ['JavaScript'],
+    color: 'bg-lime-600',
   },
 ]
 
@@ -321,8 +369,7 @@ export const POLAROIDS = [
   { title: 'Shipping Projects', caption: 'Deployed, used, iterated', rotate: 10, tint: '#86EFAC' },
 ]
 
-export const ABOUT_INTRO =
-  'I build software that earns its place in a business — a POS that balances the drawer, a portal that stops rent from being forgotten, a script that saves an hour every day.'
+export const ABOUT_INTRO = BIO
 
 /** Deterministic fallback contribution grid: 20 weeks x 7 days. */
 const CONTRIB_SEED = [

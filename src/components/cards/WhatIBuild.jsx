@@ -1,14 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Building2, Gamepad2, Layers, ScanLine, TerminalSquare } from 'lucide-react'
+import { ArrowRight, Code2, Layers, ScanLine, Smartphone, Sun, TerminalSquare } from 'lucide-react'
 import { SERVICES } from '../../data/content.js'
 import { BentoCard, SectionHeader } from '../ui.jsx'
 
 const ICONS = {
+  web: Code2,
   scan: ScanLine,
-  layers: Layers,
+  mobile: Smartphone,
   terminal: TerminalSquare,
-  building: Building2,
-  gamepad: Gamepad2,
+  solar: Sun,
 }
 
 export default function WhatIBuild({ onOpenProjects, className = '' }) {
