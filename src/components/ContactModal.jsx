@@ -28,7 +28,7 @@ function validate(values) {
 }
 
 const fieldClass =
-  'w-full rounded-[11px] border bg-[#FCFBF8] px-3 py-2.5 text-[12.5px] text-ink placeholder:text-muted/50 transition-colors focus:bg-white focus:outline-none'
+  'w-full rounded-[11px] border bg-[#FCFAF6] px-3 py-2.5 text-[12.5px] text-ink placeholder:text-muted/50 transition-colors focus:bg-white focus:outline-none'
 
 export default function ContactModal({ open, onClose }) {
   const reduce = useReducedMotion()

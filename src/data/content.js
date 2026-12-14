@@ -12,9 +12,11 @@ export const PROFILE = {
   headline: 'Build it once. Run it forever.',
   subheadline: BIO,
   bio: BIO,
-  role: 'Full Stack Software Developer (Web, Desktop & Mobile) & Electrical/Solar Systems Technician',
-  roleShort: 'Full Stack Software Developer',
-  location: 'San Vicente, Matanao, Davao Del Sur',
+  role: 'Full-Stack Software Developer • EIM-Certified Electrical & Solar Technician',
+  roleShort: 'Full-Stack Software Developer • EIM-Certified Electrical & Solar Technician',
+  availability: 'Open to full-time roles, freelance builds and contract electrical work',
+  location: 'San Vicente, Matanao, Davao Del Sur, Philippines',
+  locationShort: 'Matanao, Davao Del Sur, Philippines',
   github: GITHUB_URL,
   email: `mailto:${EMAIL}`,
   emailAddress: EMAIL,
@@ -44,32 +46,40 @@ export function resolveLink(url, fallback = GITHUB_URL) {
 }
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'home', label: 'Overview', icon: 'home' },
   { id: 'projects', label: 'Projects', icon: 'folder' },
   { id: 'arcade', label: 'Arcade', icon: 'gamepad' },
-  { id: 'github', label: 'GitHub', icon: 'github' },
+  { id: 'experience', label: 'Experience', icon: 'briefcase' },
   { id: 'stack', label: 'Tech Stack', icon: 'layers' },
-  { id: 'about', label: 'About', icon: 'user' },
   { id: 'contact', label: 'Contact', icon: 'mail' },
 ]
 
+/** ATS-aligned skill groups. Order is the order recruiters read. */
+export const STACK_GROUPS = [
+  'Frontend & Mobile',
+  'Backend & APIs',
+  'Databases & Cloud',
+  'Electrical, Solar & Diagnostics',
+]
+
 export const STACK = [
-  { name: 'Laravel', key: 'laravel', level: 'Advanced', useCase: 'MVC apps, POS backends, billing and inventory flows' },
-  { name: 'React', key: 'react', level: 'Proficient', useCase: 'Interactive dashboards, this portfolio, component systems' },
-  { name: 'Next.js', key: 'next', level: 'Working', useCase: 'Routed React apps, SSR layouts, deployed marketing surfaces' },
-  { name: 'Express', key: 'express', level: 'Working', useCase: 'REST endpoints, auth middleware, small Node services' },
-  { name: 'React Native', key: 'react-native', level: 'Working', useCase: 'Cross-platform mobile screens and shared business logic' },
-  { name: 'PHP', key: 'php', level: 'Advanced', useCase: 'POS systems, Blade apps, sessions, MySQL-backed records' },
-  { name: 'JavaScript', key: 'javascript', level: 'Advanced', useCase: 'UI behaviour, real-time stock updates, canvas games' },
-  { name: 'Python', key: 'python', level: 'Proficient', useCase: 'Scheduling bots, workflow automation, data cleanup scripts' },
-  { name: 'Java', key: 'java', level: 'Working', useCase: 'Desktop application coursework and OOP fundamentals' },
-  { name: 'MySQL', key: 'mysql', level: 'Advanced', useCase: 'Relational schemas, joins, transactions for POS and billing' },
-  { name: 'PostgreSQL', key: 'postgresql', level: 'Working', useCase: 'Relational modelling, constraints, Supabase projects' },
-  { name: 'SQLite', key: 'sqlite', level: 'Proficient', useCase: 'Local-first tools, prototypes, embedded app storage' },
-  { name: 'Supabase', key: 'supabase', level: 'Working', useCase: 'Auth, hosted Postgres and quick backend APIs' },
-  { name: 'Git & GitHub', key: 'git', level: 'Proficient', useCase: 'Branching, pull requests, Pages deploys and releases' },
-  { name: 'Postman', key: 'postman', level: 'Proficient', useCase: 'API testing, request collections, endpoint debugging' },
-  { name: 'PEC Wiring & Solar', key: 'pec', level: 'EIM Certified', useCase: 'PEC-compliant wiring, panel boards, off-grid/hybrid solar' },
+  { name: 'React', key: 'react', group: 'Frontend & Mobile', level: 'Proficient', useCase: 'Interactive dashboards, this portfolio, component systems' },
+  { name: 'Next.js', key: 'next', group: 'Frontend & Mobile', level: 'Working', useCase: 'Routed React apps, SSR layouts, deployed marketing surfaces' },
+  { name: 'React Native', key: 'react-native', group: 'Frontend & Mobile', level: 'Working', useCase: 'Cross-platform mobile screens and shared business logic' },
+  { name: 'JavaScript', key: 'javascript', group: 'Frontend & Mobile', level: 'Advanced', useCase: 'UI behaviour, real-time stock updates, canvas games' },
+  { name: 'Laravel', key: 'laravel', group: 'Backend & APIs', level: 'Advanced', useCase: 'MVC apps, POS backends, billing and inventory flows' },
+  { name: 'PHP', key: 'php', group: 'Backend & APIs', level: 'Advanced', useCase: 'POS systems, Blade apps, sessions, MySQL-backed records' },
+  { name: 'Express', key: 'express', group: 'Backend & APIs', level: 'Working', useCase: 'REST endpoints, auth middleware, small Node services' },
+  { name: 'Python', key: 'python', group: 'Backend & APIs', level: 'Proficient', useCase: 'Scheduling bots, workflow automation, data cleanup scripts' },
+  { name: 'Java', key: 'java', group: 'Backend & APIs', level: 'Working', useCase: 'Desktop application coursework and OOP fundamentals' },
+  { name: 'MySQL', key: 'mysql', group: 'Databases & Cloud', level: 'Advanced', useCase: 'Relational schemas, joins, transactions for POS and billing' },
+  { name: 'PostgreSQL', key: 'postgresql', group: 'Databases & Cloud', level: 'Working', useCase: 'Relational modelling, constraints, Supabase projects' },
+  { name: 'SQLite', key: 'sqlite', group: 'Databases & Cloud', level: 'Proficient', useCase: 'Local-first tools, prototypes, embedded app storage' },
+  { name: 'Supabase', key: 'supabase', group: 'Databases & Cloud', level: 'Working', useCase: 'Auth, hosted Postgres and quick backend APIs' },
+  { name: 'Git & GitHub', key: 'git', group: 'Databases & Cloud', level: 'Proficient', useCase: 'Branching, pull requests, Pages deploys and releases' },
+  { name: 'Postman', key: 'postman', group: 'Databases & Cloud', level: 'Proficient', useCase: 'API testing, request collections, endpoint debugging' },
+  { name: 'PEC Wiring & Solar', key: 'pec', group: 'Electrical, Solar & Diagnostics', level: 'EIM Certified', useCase: 'PEC-compliant wiring, panel boards, off-grid/hybrid solar' },
+  { name: 'Electrical Diagnostics', key: 'diagnostics', group: 'Electrical, Solar & Diagnostics', level: 'EIM Certified', useCase: 'Multimeter fault tracing, load testing and preventive maintenance' },
 ]
 
 export const PROJECTS = [
@@ -80,6 +90,10 @@ export const PROJECTS = [
     tagline: 'Solo-built retail POS & stock control',
     description:
       'A solo full-stack point-of-sale and inventory management platform for retail operations. Sales automatically deduct stock in real time, low-stock items raise alerts, products can be filtered by category, and every transaction produces a downloadable sales receipt.',
+    problem:
+      'Small retailers tracked stock on paper, so sales and remaining stock drifted apart and low-stock items were missed.',
+    impact:
+      'One sale now updates stock in a single database transaction, so the count stays correct and low-stock items appear before they run out.',
     features: [
       'Solo full-stack build with Laravel, MySQL and JavaScript',
       'Real-time stock deductions on every sale',
@@ -109,6 +123,10 @@ export const PROJECTS = [
     tagline: 'Street-coffee POS & stock control',
     description:
       'A native PHP & MySQL point-of-sale and inventory management system wrapped in a warm Pinoy street-coffee aesthetic. Handles orders, stock deduction, low-stock alerts, daily sales reports, and receipt printing for a small coffee shop.',
+    problem:
+      'A street-coffee stall took orders by hand, so daily sales were hard to total and stock ran out without warning.',
+    impact:
+      'Orders, stock deduction and receipt printing now happen in one flow, and daily reports come out with no manual tally.',
     features: [
       'Customer ordering kiosk plus a counter POS view',
       'Real-time stock deduction with low-stock alerts',
@@ -138,6 +156,10 @@ export const PROJECTS = [
     tagline: 'Tenants, rooms & billing in one place',
     description:
       'A full-stack tenant, room, and billing management platform. Tracks occupancy, automates monthly invoices, records payments, and gives owners a clear dashboard of who is paid, due, or overdue.',
+    problem:
+      'A boardinghouse owner tracked rent, rooms and due dates in a notebook, which made overdue payments easy to miss.',
+    impact:
+      'Monthly invoices generate from active leases and each tenant shows as paid, due or overdue on one dashboard.',
     features: [
       'Tenant and room occupancy tracking',
       'Automated monthly billing and invoices',
@@ -167,6 +189,10 @@ export const PROJECTS = [
     tagline: 'Catalog, cart & order management',
     description:
       'An e-commerce web application with a browsable catalog, search and category filters, a persistent cart, checkout, and an admin view for managing stock and fulfilling orders.',
+    problem:
+      'A bookstore had no way to show stock online, so buyers had to ask for availability and orders were written by hand.',
+    impact:
+      'A searchable catalog, persistent cart and admin stock view let buyers order and staff fulfil from the same data.',
     features: [
       'Searchable catalog with category filters',
       'Persistent cart and checkout flow',
@@ -196,6 +222,10 @@ export const PROJECTS = [
     tagline: 'Hands-off social scheduling',
     description:
       'A Python automation utility that schedules and posts social content on a timer. Queues drafts, rotates captions, retries failed uploads, and logs every run so nothing gets posted twice.',
+    problem:
+      'Posting social content on a fixed schedule meant manual reminders and duplicate posts when a run failed.',
+    impact:
+      'A queue plus retry log posts on time without double posts, so the schedule runs with no manual nudges.',
     features: [
       'Draft queue with timed publishing',
       'Caption rotation per scheduled post',
@@ -231,9 +261,13 @@ export const PROJECTS = [
       'Collision detection, scoring and lives',
       'Keyboard and touch controls',
     ],
+    problem:
+      'A browser game needs smooth input and steady frames on both desktop and phones without any engine or assets.',
+    impact:
+      'A fixed-step canvas loop, wave scaling and shared touch/keyboard input keep the game playable at 60fps where supported.',
     tech: ['JavaScript', 'HTML5 Canvas'],
     category: ['JavaScript'],
-    groups: ['Mobile/Desktop'],
+    groups: ['Game Dev'],
     architecture: [
       'requestAnimationFrame game loop with fixed-step updates',
       'Entity arrays for enemies, projectiles and pickups',
@@ -319,7 +353,7 @@ export const FEATURED = PROJECTS.filter((p) => p.featured)
 
 export const PROJECT_FILTERS = ['All', 'PHP & Laravel', 'Python & Automation', 'JavaScript']
 
-export const PROJECT_GROUPS = ['All', 'Full-Stack Web', 'POS & Inventory', 'Automation', 'Mobile/Desktop']
+export const PROJECT_GROUPS = ['All', 'Full-Stack Web', 'POS & Inventory', 'Automation', 'Game Dev']
 
 /** Local repo ticker data; live GitHub results replace this when available. */
 export const REPOS = [

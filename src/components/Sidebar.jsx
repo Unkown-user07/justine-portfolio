@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Copy, Download, FolderGit2, Gamepad2, Home, Layers, Mail, MapPin, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Copy, Download, FolderGit2, Gamepad2, Home, Layers, Mail, MapPin, X } from 'lucide-react'
 import { NAV_ITEMS, PROFILE, SOCIALS, resolveLink } from '../data/content.js'
 import { copyText } from '../lib/clipboard.js'
 import { ProfileImage, SOCIAL_ICONS, VerifiedCheck } from './ui.jsx'
@@ -10,8 +10,8 @@ const NAV_ICONS = {
   folder: FolderGit2,
   github: SOCIAL_ICONS.github,
   gamepad: Gamepad2,
+  briefcase: Briefcase,
   layers: Layers,
-  user: UserRound,
   mail: Mail,
 }
 
@@ -89,7 +89,7 @@ export function SidebarBody({ active, onNavigate, onClose }) {
         <p className="mt-2 text-[11px] font-medium leading-snug text-muted/90">{PROFILE.roleShort}</p>
         <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[9px] uppercase tracking-[0.05em] text-muted/60">
           <MapPin className="h-2.5 w-2.5 shrink-0" />
-          Matanao, Davao del Sur
+          {PROFILE.locationShort}
         </p>
       </div>
 

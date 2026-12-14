@@ -242,7 +242,7 @@ export default function GridGuard({ audio, onHighScore }) {
         </div>
       </div>
 
-      <p className="mb-3 rounded-[10px] border border-line bg-[#FCFBF8] px-3 py-2 text-[11px] leading-relaxed text-muted">
+      <p className="mb-3 rounded-[10px] border border-line bg-[#FCFAF6] px-3 py-2 text-[11px] leading-relaxed text-muted">
         <span className="font-semibold text-ink">{data.name}:</span> {data.mission}
       </p>
 
@@ -334,7 +334,7 @@ export default function GridGuard({ audio, onHighScore }) {
                   className={`relative flex min-w-0 flex-col rounded-[11px] border p-2.5 text-left transition-all ${
                     on
                       ? 'border-accent/35 bg-white shadow-[0_4px_12px_-8px_rgba(234,88,12,0.5)]'
-                      : 'border-line bg-[#FAF9F5] opacity-75 hover:opacity-100'
+                      : 'border-line bg-[#FAF7F1] opacity-75 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-1">
@@ -375,7 +375,7 @@ export default function GridGuard({ audio, onHighScore }) {
           </div>
         </div>
 
-        <div className="flex flex-col rounded-[14px] border border-line bg-[#FAF9F5] p-3">
+        <div className="flex flex-col rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.12em] text-muted/65">Inverter load</p>
             <span className="rounded-full border border-line bg-white px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.04em] text-muted/60">

@@ -108,7 +108,7 @@ export default function ProjectPreview({ project }) {
                   {project.tech.map((tech) => (
                     <TechTag key={tech}>{tech}</TechTag>
                   ))}
-                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-[#FAF9F6] px-2 py-1 font-mono text-[10px] text-muted">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-[#FAF7F1] px-2 py-1 font-mono text-[10px] text-muted">
                     <ArrowUpRight className="h-3 w-3" />
                     {project.repo ? 'public repo' : 'private build'}
                   </span>

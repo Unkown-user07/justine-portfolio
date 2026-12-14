@@ -18,7 +18,7 @@ function splitRows(items) {
 
 function RepoPill({ repo, onOpen }) {
   const className =
-    'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-[#FAF9F5] px-2.5 py-[6px] font-mono text-[10px] text-ink/75 transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-ink'
+    'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-[#FAF7F1] px-2.5 py-[6px] font-mono text-[10px] text-ink/75 transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-ink'
   const content = (
     <>
       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: repo.color }} aria-hidden />
@@ -90,7 +90,7 @@ export default function GitHubCard({ className = '', onSelectProject }) {
         }
       />
 
-      <div className="mt-4 rounded-[12px] border border-line bg-[#FCFBF8] p-3">
+      <div className="mt-4 rounded-[12px] border border-line bg-[#FCFAF6] p-3">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted/80">Contribution activity</p>
           <span className="inline-flex items-center gap-1 font-mono text-[9px] text-muted/70">

@@ -68,7 +68,7 @@ export function TechTag({ children, tone = 'light' }) {
       className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[10px] font-medium tracking-tight ${
         tone === 'dark'
           ? 'border-white/10 bg-white/[0.06] text-white/80'
-          : 'border-line bg-[#FAF9F6] text-muted'
+          : 'border-line bg-[#FAF7F1] text-muted'
       }`}
     >
       <TechIcon name={String(children)} />

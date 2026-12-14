@@ -63,7 +63,7 @@ export default function ProjectDetail({ project, onClose, onOpenArchive }) {
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-accent">
-                      Case study · {data.status} · {data.year}
+                      Architecture · {data.status} · {data.year}
                     </p>
                     <h2
                       id="project-detail-title"
@@ -88,6 +88,27 @@ export default function ProjectDetail({ project, onClose, onOpenArchive }) {
                   <div>
                     <p className="text-[12.5px] leading-relaxed text-muted">{data.description}</p>
 
+                    {(data.problem || data.impact) && (
+                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {data.problem && (
+                          <div className="rounded-[10px] border border-line bg-[#FAF7F1] p-2.5">
+                            <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted/60">
+                              Problem
+                            </p>
+                            <p className="mt-1 text-[11px] leading-relaxed text-muted">{data.problem}</p>
+                          </div>
+                        )}
+                        {data.impact && (
+                          <div className="rounded-[10px] border border-accent/25 bg-accent-soft p-2.5">
+                            <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-accent">
+                              Impact
+                            </p>
+                            <p className="mt-1 text-[11px] leading-relaxed text-ink/80">{data.impact}</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <h3 className="mt-4 font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">
                       Key features built
                     </h3>
@@ -111,9 +132,9 @@ export default function ProjectDetail({ project, onClose, onOpenArchive }) {
                     {data.architecture?.length > 0 && (
                       <>
                         <h3 className="mt-4 font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">
-                          Architecture &amp; database
+                          Architecture, workflow &amp; stack
                         </h3>
-                        <ul className="mt-2 space-y-1.5 rounded-[12px] border border-line bg-[#FAF9F5] p-3">
+                        <ul className="mt-2 space-y-1.5 rounded-[12px] border border-line bg-[#FAF7F1] p-3">
                           {data.architecture.map((entry) => (
                             <li key={entry} className="flex items-start gap-2 font-mono text-[10px] leading-relaxed text-muted">
                               <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />

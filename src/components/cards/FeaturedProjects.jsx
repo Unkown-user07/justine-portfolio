@@ -54,7 +54,7 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
         Showing {project.title}, project {index + 1} of {FEATURED.length}
       </p>
 
-      <div className="relative mt-4 min-h-[284px] flex-1 overflow-hidden rounded-[14px] border border-line bg-[#FAF9F5] lg:min-h-[252px]">
+      <div className="relative mt-4 min-h-[284px] flex-1 overflow-hidden rounded-[14px] border border-line bg-[#FAF7F1] lg:min-h-[252px]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-700"

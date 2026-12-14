@@ -4,7 +4,7 @@ import { TechIcon } from './ui.jsx'
 
 function StackPill({ name }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-[#FAF9F5] px-3.5 py-2 font-mono text-[11px] font-medium text-ink/80 transition-colors hover:border-accent/40 hover:bg-accent-soft">
+    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-[#FAF7F1] px-3.5 py-2 font-mono text-[11px] font-medium text-ink/80 transition-colors hover:border-accent/40 hover:bg-accent-soft">
       <TechIcon name={name} />
       {name}
     </span>

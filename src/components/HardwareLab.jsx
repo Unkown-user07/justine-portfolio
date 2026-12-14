@@ -184,7 +184,7 @@ function PosSimulator() {
       )}
 
       <div className="grid gap-3 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-[14px] border border-line bg-[#FAF9F5] p-3">
+        <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-muted/70">Store catalog</p>
             <span className="font-mono text-[8.5px] uppercase tracking-[0.08em] text-muted/50">Tap add to sell</span>
@@ -247,7 +247,7 @@ function PosSimulator() {
               </div>
             ) : (
               lines.map((line) => (
-                <div key={line.id} className="flex items-center gap-2 rounded-[9px] bg-[#FAF9F5] px-2 py-1.5">
+                <div key={line.id} className="flex items-center gap-2 rounded-[9px] bg-[#FAF7F1] px-2 py-1.5">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[10.5px] font-semibold text-ink">{line.name}</p>
                     <p className="font-mono text-[8.5px] text-muted/60">
@@ -305,7 +305,7 @@ function PosSimulator() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mt-3 flex flex-col gap-3 rounded-[14px] border border-dashed border-line-strong bg-[#FCFBF8] p-3 sm:flex-row sm:items-center">
+            <div className="mt-3 flex flex-col gap-3 rounded-[14px] border border-dashed border-line-strong bg-[#FCFAF6] p-3 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1 font-mono text-[9px] leading-relaxed text-muted">
                 <p className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.12em] text-accent">
                   <Check className="h-2.5 w-2.5" /> Receipt ready · {receipt.id}
@@ -371,7 +371,7 @@ function SolarCalculator() {
 
   return (
     <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
-      <div className="rounded-[14px] border border-line bg-[#FAF9F5] p-3">
+      <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-muted/70">
             Appliance load
@@ -461,7 +461,7 @@ function SolarCalculator() {
           {tiles.map((tile) => {
             const Icon = tile.icon
             return (
-              <div key={tile.label} className="rounded-[11px] border border-line bg-[#FAF9F5] p-2.5">
+              <div key={tile.label} className="rounded-[11px] border border-line bg-[#FAF7F1] p-2.5">
                 <p className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.07em] text-muted/60">
                   <Icon className="h-2.5 w-2.5 text-accent" /> {tile.label}
                 </p>
@@ -472,7 +472,7 @@ function SolarCalculator() {
           })}
         </div>
 
-        <div className="mt-2.5 rounded-[10px] border border-line bg-[#FCFBF8] p-2.5">
+        <div className="mt-2.5 rounded-[10px] border border-line bg-[#FCFAF6] p-2.5">
           <p className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted/60">How it&apos;s sized</p>
           <p className="mt-1 font-mono text-[8.5px] leading-relaxed text-muted/75">
             Panel = {results.dailyWh.toLocaleString()} Wh ÷ (4.5 sun h × 0.75 losses). Battery = Wh ÷ (12 V × 0.5 DoD ×
@@ -516,7 +516,7 @@ export default function HardwareLab() {
       <div className="card-surface overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-line px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div
-            className="flex w-full gap-1 rounded-full border border-line bg-[#FAF9F5] p-1 sm:w-auto"
+            className="flex w-full gap-1 rounded-full border border-line bg-[#FAF7F1] p-1 sm:w-auto"
             role="tablist"
             aria-label="Lab demos"
           >

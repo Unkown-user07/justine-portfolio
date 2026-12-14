@@ -73,7 +73,7 @@ export default function ContactCTA() {
   }
 
   const inputClass =
-    'w-full rounded-[10px] border bg-[#FAF9F5] px-3 py-2.5 text-[12px] text-ink outline-none transition placeholder:text-muted/45 focus:border-accent/60 focus:bg-white'
+    'w-full rounded-[10px] border bg-[#FAF7F1] px-3 py-2.5 text-[12px] text-ink outline-none transition placeholder:text-muted/45 focus:border-accent/60 focus:bg-white'
   const labelClass = 'mb-1 block font-mono text-[8.5px] font-semibold uppercase tracking-[0.1em] text-muted/65'
 
   return (
@@ -91,7 +91,7 @@ export default function ContactCTA() {
         <div className="relative grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           <div className="flex flex-col">
             <p className="inline-flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-accent">
-              <Sparkles className="h-3 w-3" /> Contact &amp; collaboration
+              <Sparkles className="h-3 w-3" /> Contact &amp; hiring
             </p>
             <h2
               id="contact-title"

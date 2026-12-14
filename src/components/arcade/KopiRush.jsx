@@ -284,7 +284,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
           </div>
         </div>
 
-        <div className="rounded-[14px] border border-line bg-[#FAF9F5] p-3">
+        <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between">
             <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted/60">Menu · tap to serve</p>
             <span className="font-mono text-[8px] text-muted/40">Stock live</span>
@@ -360,7 +360,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
       </div>
 
       {state.status === 'idle' && (
-        <div className="absolute inset-0 z-20 grid place-items-center rounded-[14px] bg-[#FAF9F5]/85 p-4 backdrop-blur-[3px]">
+        <div className="absolute inset-0 z-20 grid place-items-center rounded-[14px] bg-[#FAF7F1]/85 p-4 backdrop-blur-[3px]">
           <div className="max-w-[340px] text-center">
             <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-ink text-accent">
               <Coffee className="h-5 w-5" />

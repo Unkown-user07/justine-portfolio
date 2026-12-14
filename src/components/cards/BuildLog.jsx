@@ -5,7 +5,7 @@ import Marquee from '../Marquee.jsx'
 
 function LogItem({ item }) {
   return (
-    <article className="w-full rounded-[12px] border border-line bg-[#FAF9F5] p-3 transition-colors hover:border-line-strong hover:bg-white">
+    <article className="w-full rounded-[12px] border border-line bg-[#FAF7F1] p-3 transition-colors hover:border-line-strong hover:bg-white">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${item.color}`} />

@@ -73,7 +73,7 @@ export default function Arcade() {
       </div>
 
       <div className="card-surface overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-line bg-[#FCFBF8] px-3 py-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-line bg-[#FCFAF6] px-3 py-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Arcade games"
@@ -161,7 +161,7 @@ export default function Arcade() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-1.5 border-t border-line bg-[#FCFBF8] px-4 py-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-1.5 border-t border-line bg-[#FCFAF6] px-4 py-3 sm:flex-row sm:items-center">
           <p className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.07em] text-muted/50">
             <Gamepad2 className="h-3 w-3 text-accent" />
             {active.short} · {reduce ? 'reduced motion' : '60fps where supported'}

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f8f7f3;
+  --color-canvas: #faf8f5;
   --color-card: #ffffff;
-  --color-line: #e8e6df;
-  --color-line-strong: #dcd9d0;
-  --color-ink: #141e30;
-  --color-ink-soft: #1f2c44;
-  --color-muted: #64748b;
-  --color-accent: #f97316;
-  --color-accent-soft: #fff1e7;
-  --color-pill: #efece6;
+  --color-line: #e9e5dd;
+  --color-line-strong: #dcd6cb;
+  --color-ink: #18181b;
+  --color-ink-soft: #27272a;
+  --color-muted: #71717a;
+  --color-accent: #ea580c;
+  --color-accent-soft: #fdf0e7;
+  --color-pill: #f0ece5;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -38,11 +38,11 @@
 
   ::selection {
     background: #fed7aa;
-    color: #141e30;
+    color: #18181b;
   }
 
   :focus-visible {
-    outline: 2px solid #f97316;
+    outline: 2px solid #d97706;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -55,8 +55,8 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #ddd9cf;
-    border: 3px solid #f8f7f3;
+    background: #ddd8cd;
+    border: 3px solid #faf8f5;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -73,8 +73,8 @@
     @apply transition-[box-shadow,border-color] duration-300;
   }
   .card-hover:hover {
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-    border-color: #dedbd2;
+    box-shadow: 0 12px 30px rgba(24, 24, 27, 0.06);
+    border-color: #ded8cd;
   }
 
   .icon-badge {
@@ -86,7 +86,46 @@
   }
 
   .nav-pill-active {
-    background-color: #efece6;
+    background-color: #f0ece5;
+  }
+}
+
+/* ATS print: only the resume sheet reaches the printer or the PDF. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .ats-sheet,
+  .ats-sheet * {
+    visibility: visible;
+  }
+
+  .ats-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    color: #18181b !important;
+  }
+
+  .ats-sheet a {
+    color: #18181b !important;
+    text-decoration: none;
+  }
+
+  .ats-sheet section {
+    break-inside: avoid;
   }
 }
 

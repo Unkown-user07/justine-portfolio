@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Menu } from 'lucide-react'
+import { Briefcase, FolderGit2, Gamepad2, Home, Layers, Mail, Menu } from 'lucide-react'
 import Sidebar, { SidebarBody } from './components/Sidebar.jsx'
 import Hero from './components/Hero.jsx'
 import StackBar from './components/StackBar.jsx'
@@ -19,17 +19,21 @@ import Arcade from './components/Arcade.jsx'
 import TechStackSection from './components/TechStackSection.jsx'
 import ExperienceTimeline from './components/ExperienceTimeline.jsx'
 import ContactCTA from './components/ContactCTA.jsx'
+import RecruiterView from './components/RecruiterView.jsx'
 import useDialog from './hooks/useDialog.js'
-import { PROFILE } from './data/content.js'
+import { NAV_ITEMS, PROFILE } from './data/content.js'
 import { ProfileImage, VerifiedCheck } from './components/ui.jsx'
 
 const SECTIONS = ['home', 'projects', 'arcade', 'github', 'stack', 'about', 'experience', 'contact']
+
+const BOTTOM_ICONS = { home: Home, folder: FolderGit2, gamepad: Gamepad2, briefcase: Briefcase, layers: Layers, mail: Mail }
 
 export default function App() {
   const [active, setActive] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
+  const [recruiterOpen, setRecruiterOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState(null)
   const [skillFilter, setSkillFilter] = useState(null)
   const reduce = useReducedMotion()
@@ -125,6 +129,11 @@ export default function App() {
     syncActiveFromScroll()
   }, [syncActiveFromScroll])
 
+  const closeRecruiter = useCallback(() => setRecruiterOpen(false), [])
+
+  const exploreProjects = useCallback(() => handleNavigate({ id: 'projects' }), [handleNavigate])
+  const playArcade = useCallback(() => handleNavigate({ id: 'arcade' }), [handleNavigate])
+
   return (
     <div className="min-h-svh bg-canvas">
       <a
@@ -169,8 +178,13 @@ export default function App() {
       </header>
 
       <main id="dashboard" className="lg:pl-[250px]">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-4 pb-10 pt-5 sm:px-6 sm:pt-7 lg:px-8">
-          <Hero onContact={openContact} />
+                  <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-4 pb-24 pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:pb-10">
+          <Hero
+            onContact={openContact}
+            onOpenRecruiter={() => setRecruiterOpen(true)}
+            onExploreProjects={exploreProjects}
+            onPlayArcade={playArcade}
+          />
 
           <StackBar />
 
@@ -258,6 +272,34 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      {/* Mobile bottom navigation */}
+      <nav
+        aria-label="Section navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 backdrop-blur-md lg:hidden print:hidden"
+      >
+        <ul className="mx-auto flex max-w-[560px] items-stretch justify-between px-2 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = BOTTOM_ICONS[item.icon]
+            const isActive = active === item.id
+            return (
+              <li key={item.id} className="flex-1">
+                <button
+                  type="button"
+                  onClick={() => handleNavigate(item)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`flex w-full flex-col items-center gap-1 rounded-[10px] px-1 py-1.5 text-[9px] font-semibold transition-colors ${
+                    isActive ? 'text-accent' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  <Icon className="h-[17px] w-[17px]" strokeWidth={isActive ? 2.3 : 1.8} />
+                  <span className="leading-none">{item.label}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+
       <ProjectsDrawer open={drawerOpen} onClose={closeDrawer} onSelectProject={openProjectDetail} />
       <ProjectDetail
         project={selectedProject}
@@ -265,6 +307,7 @@ export default function App() {
         onOpenArchive={openArchiveFromDetail}
       />
       <ContactModal open={contactOpen} onClose={closeContact} />
+      <RecruiterView open={recruiterOpen} onClose={closeRecruiter} />
     </div>
   )
 }

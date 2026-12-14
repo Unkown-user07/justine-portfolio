@@ -68,7 +68,7 @@ export default function CredentialsCard({ className = '' }) {
           return (
             <li
               key={credential.title}
-              className="flex items-start gap-2 rounded-[10px] border border-line bg-[#FAF9F5] px-2.5 py-2"
+              className="flex items-start gap-2 rounded-[10px] border border-line bg-[#FAF7F1] px-2.5 py-2"
             >
               <span className="mt-[1px] grid h-6 w-6 shrink-0 place-items-center rounded-[7px] bg-white text-accent">
                 <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />

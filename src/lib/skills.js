@@ -3,6 +3,7 @@ export function projectUsesSkill(project, skillName) {
   if (!skillName) return false
   const skill = skillName.toLowerCase()
   if (skill.includes('pec') || skill.includes('wiring') || skill.includes('solar')) return false
+  if (skill.includes('electrical') || skill.includes('diagnostic')) return false
   if (skill.includes('git')) return true
   if (skill.includes('postman')) return false
 

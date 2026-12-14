@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Wrench } from 'lucide-react'
-import { PROJECTS, STACK } from '../data/content.js'
+import { PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import { projectsForSkill } from '../lib/skills.js'
 import { TechIcon } from './ui.jsx'
 
@@ -12,7 +12,7 @@ export default function TechStackSection({
 }) {
   const skill = STACK.find((item) => item.name === selectedSkill) ?? null
   const matches = skill ? projectsForSkill(PROJECTS.filter((project) => project.featured), skill.name) : []
-  const isFieldSkill = Boolean(skill && /pec|wiring|solar/i.test(skill.name))
+  const isFieldSkill = Boolean(skill && /pec|wiring|solar|electrical|diagnostic/i.test(skill.name))
 
   return (
     <section id="stack" aria-labelledby="stack-title" className="scroll-mt-24">
@@ -25,36 +25,45 @@ export default function TechStackSection({
           Pick a tool, see the proof
         </h2>
         <p className="mt-1.5 max-w-[600px] text-[12.5px] leading-relaxed text-muted">
-          Tap any skill for how I use it in practice. Software skills highlight the shipped systems that use them; the
-          PEC/solar skill jumps to the field work.
+          Skills sit in four ATS-aligned groups. Tap any skill for how I use it in practice. Software skills highlight
+          the shipped systems that use them; PEC, solar and diagnostics jump to the field work.
         </p>
       </div>
 
       <div className="card-surface grid gap-3 p-3.5 sm:p-4 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <p className="px-1 font-mono text-[8.5px] uppercase tracking-[0.13em] text-muted/55">
-            {STACK.length} skills · click to inspect
+            {STACK.length} skills in {STACK_GROUPS.length} groups · click to inspect
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Technology skills">
-            {STACK.map((item) => {
-              const active = selectedSkill === item.name
-              return (
-                <button
-                  key={item.name}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onSelectSkill(active ? null : item.name)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[10px] font-medium transition-all duration-200 ${
-                    active
-                      ? 'border-ink bg-ink text-white shadow-[0_6px_16px_-10px_rgba(20,30,48,0.8)]'
-                      : 'border-line bg-[#FAF9F5] text-ink/75 hover:border-accent/45 hover:bg-accent-soft hover:text-ink'
-                  }`}
-                >
-                  <TechIcon name={item.name} />
-                  {item.name}
-                </button>
-              )
-            })}
+          <div className="mt-2.5 space-y-3">
+            {STACK_GROUPS.map((group) => (
+              <div key={group} role="group" aria-label={group}>
+                <p className="px-1 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-muted/70">
+                  {group}
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {STACK.filter((entry) => entry.group === group).map((item) => {
+                    const active = selectedSkill === item.name
+                    return (
+                      <button
+                        key={item.name}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => onSelectSkill(active ? null : item.name)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[10px] font-medium transition-all duration-200 ${
+                          active
+                            ? 'border-ink bg-ink text-white shadow-[0_6px_16px_-10px_rgba(24,24,27,0.8)]'
+                            : 'border-line bg-[#FAF7F1] text-ink/75 hover:border-accent/45 hover:bg-accent-soft hover:text-ink'
+                        }`}
+                      >
+                        <TechIcon name={item.name} />
+                        {item.name}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-3">
@@ -68,7 +77,7 @@ export default function TechStackSection({
           </div>
         </div>
 
-        <div className="flex min-h-[190px] flex-col rounded-[14px] border border-line bg-[#FAF9F5] p-3.5">
+        <div className="flex min-h-[190px] flex-col rounded-[14px] border border-line bg-[#FAF7F1] p-3.5">
           {skill ? (
             <>
               <div className="flex items-start justify-between gap-2">
@@ -79,6 +88,9 @@ export default function TechStackSection({
                   <div>
                     <h3 className="text-[13px] font-extrabold leading-tight tracking-[-0.01em] text-ink">{skill.name}</h3>
                     <p className="font-mono text-[8px] uppercase tracking-[0.09em] text-accent">{skill.level}</p>
+                    <p className="mt-0.5 font-mono text-[7.5px] uppercase tracking-[0.08em] text-muted/60">
+                      {skill.group}
+                    </p>
                   </div>
                 </div>
                 <button

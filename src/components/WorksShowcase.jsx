@@ -48,7 +48,16 @@ function ProjectCard({ project, index, onSelectProject }) {
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-[15.5px] font-extrabold leading-snug tracking-[-0.02em] text-ink">{project.title}</h3>
         <p className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.07em] text-muted/70">{project.tagline}</p>
-        <p className="mt-2.5 line-clamp-3 text-[12px] leading-relaxed text-muted">{project.description}</p>
+        <dl className="mt-2.5 space-y-1.5 text-[11.5px] leading-relaxed">
+          <div>
+            <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted/55">Problem</dt>
+            <dd className="line-clamp-2 text-muted">{project.problem ?? project.description}</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-accent/80">Impact</dt>
+            <dd className="line-clamp-2 text-ink/80">{project.impact ?? project.tagline}</dd>
+          </div>
+        </dl>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {project.tech.map((tech) => (
@@ -62,7 +71,7 @@ function ProjectCard({ project, index, onSelectProject }) {
             onClick={() => onSelectProject?.(project)}
             className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[11.5px] font-semibold text-white transition-colors hover:bg-ink-soft"
           >
-            Inspect System
+            Inspect Architecture
             <ArrowUpRight className="h-3 w-3 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
           <a
@@ -118,8 +127,8 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
             Systems I&apos;ve shipped
           </h2>
           <p className="mt-1.5 max-w-[520px] text-[12.5px] leading-relaxed text-muted">
-            Real builds with receipts — POS terminals, inventory control, billing portals and automation. Inspect any
-            system for the feature set and architecture.
+            Real builds with receipts — POS terminals, inventory control, billing portals, automation and a game. Every
+            card shows the problem, the impact, and the architecture behind it.
           </p>
         </div>
         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted/60">
@@ -171,7 +180,7 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search systems, tech, problems…"
               aria-label="Search projects"
-              className="w-full rounded-full border border-line bg-[#FAF9F5] py-2 pr-8 text-[12px] text-ink outline-none transition placeholder:text-muted/50 focus:border-accent/50 focus:bg-white"
+              className="w-full rounded-full border border-line bg-[#FAF7F1] py-2 pr-8 text-[12px] text-ink outline-none transition placeholder:text-muted/50 focus:border-accent/50 focus:bg-white"
               style={{ paddingLeft: '2.1rem' }}
             />
             {query && (
@@ -213,7 +222,7 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
         </motion.div>
 
         {projects.length === 0 && (
-          <div className="mt-4 flex flex-col items-center justify-center rounded-[14px] border border-dashed border-line-strong bg-[#FAF9F5] px-5 py-12 text-center">
+          <div className="mt-4 flex flex-col items-center justify-center rounded-[14px] border border-dashed border-line-strong bg-[#FAF7F1] px-5 py-12 text-center">
             <SearchX className="h-7 w-7 text-muted/40" strokeWidth={1.5} />
             <p className="mt-3 text-[13px] font-bold text-ink">No system matches that combination</p>
             <p className="mt-1 max-w-[320px] text-[11.5px] leading-relaxed text-muted">
