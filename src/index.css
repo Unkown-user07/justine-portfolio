@@ -31,9 +31,13 @@
   body {
     @apply bg-canvas font-sans text-ink antialiased;
     overflow-x: clip;
+    font-size: 16px;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     overscroll-behavior-y: none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(24, 24, 27, 0.055) 1px, transparent 0);
+    background-size: 22px 22px;
+    background-attachment: fixed;
   }
 
   ::selection {
@@ -67,14 +71,51 @@
 @layer components {
   .card-surface {
     @apply relative rounded-[20px] border border-line bg-card;
+    transition:
+      translate 0.28s ease,
+      box-shadow 0.28s ease,
+      border-color 0.28s ease;
   }
 
-  .card-hover {
-    @apply transition-[box-shadow,border-color] duration-300;
+  /* Pointer-tracked spotlight border glow. */
+  .card-surface::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(234, 88, 12, 0.55),
+      rgba(217, 119, 6, 0.18) 45%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
   }
+  .card-surface:hover::before {
+    opacity: 1;
+  }
+
   .card-hover:hover {
-    box-shadow: 0 12px 30px rgba(24, 24, 27, 0.06);
+    translate: 0 -4px;
+    box-shadow: 0 18px 40px rgba(24, 24, 27, 0.1);
     border-color: #ded8cd;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-surface,
+    .card-hover:hover {
+      transition: none;
+      translate: 0 0;
+    }
   }
 
   .icon-badge {

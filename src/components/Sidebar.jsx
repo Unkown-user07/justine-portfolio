@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Briefcase, Copy, Download, FolderGit2, Gamepad2, Home, Layers, Mail, MapPin, X } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Command, Copy, Download, FolderGit2, Gamepad2, Home, Layers, Mail, MapPin, X } from 'lucide-react'
 import { NAV_ITEMS, PROFILE, SOCIALS, resolveLink } from '../data/content.js'
 import { copyText } from '../lib/clipboard.js'
 import { ProfileImage, SOCIAL_ICONS, VerifiedCheck } from './ui.jsx'
@@ -43,7 +43,7 @@ function SocialRow() {
   )
 }
 
-export function SidebarBody({ active, onNavigate, onClose }) {
+export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
   const toast = useToast()
 
   async function handleCopyEmail() {
@@ -80,14 +80,14 @@ export function SidebarBody({ active, onNavigate, onClose }) {
         </div>
 
         <div className="mt-4 flex items-center gap-1.5">
-          <h1 className="text-center text-[16px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
+          <h1 className="text-center text-[21px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
             {PROFILE.name}
           </h1>
           <VerifiedCheck />
         </div>
-        <p className="mt-1 font-mono text-[11px] text-muted">{PROFILE.handle}</p>
-        <p className="mt-2 text-[11px] font-medium leading-snug text-muted/90">{PROFILE.roleShort}</p>
-        <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[9px] uppercase tracking-[0.05em] text-muted/60">
+        <p className="mt-1 font-mono text-[14px] text-muted">{PROFILE.handle}</p>
+        <p className="mt-2 text-[14px] font-medium leading-snug text-muted/90">{PROFILE.roleShort}</p>
+        <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[13px] uppercase tracking-[0.05em] text-muted/60">
           <MapPin className="h-2.5 w-2.5 shrink-0" />
           {PROFILE.locationShort}
         </p>
@@ -100,14 +100,27 @@ export function SidebarBody({ active, onNavigate, onClose }) {
       <a
         href={PROFILE.resume}
         download={PROFILE.resumeName}
-        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-white py-2.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
+        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-white py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
       >
         <Download className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-y-0.5" />
         Download Resume
       </a>
 
+      {onOpenPalette && (
+        <button
+          type="button"
+          onClick={onOpenPalette}
+          className="mt-2 flex w-full items-center justify-between gap-2 rounded-full border border-line bg-white px-3 py-2 font-mono text-[13px] font-semibold text-muted transition hover:border-accent/50 hover:text-accent"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Command className="h-3.5 w-3.5" /> Quick Jump
+          </span>
+          <span className="rounded border border-line bg-canvas px-1.5 py-0.5 text-[12px]">⌘K</span>
+        </button>
+      )}
+
       <nav className="mt-6" aria-label="Primary">
-        <p className="eyebrow mb-2.5 px-3 text-[9px] text-muted/60">Menu</p>
+        <p className="eyebrow mb-2.5 px-3 text-[13px] text-muted/60">Menu</p>
         <ul className="space-y-1">
           {NAV_ITEMS.map((item) => {
             const Icon = NAV_ICONS[item.icon]
@@ -118,7 +131,7 @@ export function SidebarBody({ active, onNavigate, onClose }) {
                   type="button"
                   onClick={() => onNavigate?.(item)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative flex w-full items-center gap-3 rounded-[11px] px-3 py-[9px] text-left text-[13px] transition-colors duration-200 ${
+                  className={`group relative flex w-full items-center gap-3 rounded-[11px] px-3 py-[9px] text-left text-[16px] transition-colors duration-200 ${
                     isActive
                       ? 'nav-pill-active font-semibold text-ink'
                       : 'font-medium text-muted hover:bg-black/[0.035] hover:text-ink'
@@ -153,17 +166,17 @@ export function SidebarBody({ active, onNavigate, onClose }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/70">
+            <span className="font-mono text-[13.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">
               Available for work
             </span>
           </div>
-          <p className="mt-2 text-[11.5px] leading-snug text-muted">Open to freelance builds and full-time roles.</p>
+          <p className="mt-2 text-[15px] leading-snug text-muted">Open to freelance builds and full-time roles.</p>
           <div className="mt-2.5 flex items-center justify-between gap-2">
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-w-0 items-center gap-1 font-mono text-[10.5px] font-semibold text-accent hover:underline"
+              className="inline-flex min-w-0 items-center gap-1 font-mono text-[14px] font-semibold text-accent hover:underline"
             >
               <span className="truncate">{PROFILE.handle}</span>
               <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -184,10 +197,10 @@ export function SidebarBody({ active, onNavigate, onClose }) {
   )
 }
 
-export default function Sidebar({ active, onNavigate }) {
+export default function Sidebar({ active, onNavigate, onOpenPalette }) {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[250px] overflow-y-auto border-r border-line bg-canvas lg:block">
-      <SidebarBody active={active} onNavigate={onNavigate} />
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[270px] overflow-y-auto border-r border-line bg-canvas lg:block">
+      <SidebarBody active={active} onNavigate={onNavigate} onOpenPalette={onOpenPalette} />
     </aside>
   )
 }

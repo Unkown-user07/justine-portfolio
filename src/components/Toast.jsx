@@ -47,7 +47,7 @@ export function ToastProvider({ children }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-              className="pointer-events-auto flex max-w-[92vw] items-center gap-2.5 rounded-full border border-white/10 bg-ink px-4 py-2.5 text-[12px] font-medium text-white shadow-[0_16px_36px_-16px_rgba(15,23,42,0.7)]"
+              className="pointer-events-auto flex max-w-[92vw] items-center gap-2.5 rounded-full border border-white/10 bg-ink px-4 py-2.5 text-[15px] font-medium text-white shadow-[0_16px_36px_-16px_rgba(15,23,42,0.7)]"
             >
               <span className="grid h-4 w-4 place-items-center rounded-full bg-accent">
                 <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />

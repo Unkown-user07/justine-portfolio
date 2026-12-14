@@ -82,10 +82,10 @@ function SchematicNode({ x, y, w, label, value, active }) {
         strokeWidth="1.2"
       />
       <circle cx={x + 12} cy={y + 14} r="3" fill={active ? '#ea580c' : '#cbd5e1'} />
-      <text x={x + 12} y={y + 36} fontSize="10" fontWeight="800" fill={nodeState(active)} letterSpacing="0.4">
+      <text x={x + 12} y={y + 36} fontSize="13" fontWeight="800" fill={nodeState(active)} letterSpacing="0.4">
         {label}
       </text>
-      <text x={x + 12} y={y + 48} fontSize="7.5" fill="#94a3b8" fontFamily="ui-monospace, monospace">
+      <text x={x + 12} y={y + 48} fontSize="11" fill="#94a3b8" fontFamily="ui-monospace, monospace">
         {value}
       </text>
     </g>
@@ -223,7 +223,7 @@ export default function GridGuard({ audio, onHighScore }) {
           {LEVELS.map((item, index) => (
             <span
               key={item.name}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.07em] ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[14px] font-semibold uppercase tracking-[0.07em] ${
                 index === level
                   ? 'border-ink bg-ink text-white'
                   : index < level
@@ -237,12 +237,12 @@ export default function GridGuard({ audio, onHighScore }) {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted/60">Score</span>
-          <span className="font-mono text-[13px] font-bold text-ink">{score}</span>
+          <span className="font-mono text-[14px] uppercase tracking-[0.08em] text-muted/60">Score</span>
+          <span className="font-mono text-[16px] font-bold text-ink">{score}</span>
         </div>
       </div>
 
-      <p className="mb-3 rounded-[10px] border border-line bg-[#FCFAF6] px-3 py-2 text-[11px] leading-relaxed text-muted">
+      <p className="mb-3 rounded-[10px] border border-line bg-[#FCFAF6] px-3 py-2 text-[14px] leading-relaxed text-muted">
         <span className="font-semibold text-ink">{data.name}:</span> {data.mission}
       </p>
 
@@ -299,7 +299,7 @@ export default function GridGuard({ audio, onHighScore }) {
                       x={x}
                       y={181.5}
                       textAnchor="middle"
-                      fontSize="8.5"
+                      fontSize="12"
                       fontWeight="700"
                       fill={on ? '#ea580c' : '#94a3b8'}
                       fontFamily="ui-monospace, monospace"
@@ -311,10 +311,10 @@ export default function GridGuard({ audio, onHighScore }) {
                 )
               })}
 
-              <text x="12" y="200" fontSize="7.5" fill="#94a3b8" fontFamily="ui-monospace, monospace">
+              <text x="12" y="200" fontSize="11" fill="#94a3b8" fontFamily="ui-monospace, monospace">
                 {energized ? 'CURRENT FLOWING · SYSTEM STABLE' : 'SYSTEM ISOLATED · BREAKERS OPEN'}
               </text>
-              <text x="768" y="200" textAnchor="end" fontSize="7.5" fill="#94a3b8" fontFamily="ui-monospace, monospace">
+              <text x="768" y="200" textAnchor="end" fontSize="11" fill="#94a3b8" fontFamily="ui-monospace, monospace">
                 SAFE LIMIT {safe} W
               </text>
             </svg>
@@ -357,14 +357,14 @@ export default function GridGuard({ audio, onHighScore }) {
                       />
                     </span>
                   </div>
-                  <p className="mt-1.5 truncate text-[10.5px] font-bold leading-tight text-ink">{item.name}</p>
-                  <p className="mt-0.5 font-mono text-[8px] text-muted/60">
+                  <p className="mt-1.5 truncate text-[14px] font-bold leading-tight text-ink">{item.name}</p>
+                  <p className="mt-0.5 font-mono text-[14px] text-muted/60">
                     {item.watts} W · {item.amps} A
                   </p>
                   <div className="mt-1 flex items-center gap-1">
-                    <span className="font-mono text-[7px] uppercase tracking-[0.05em] text-muted/40">Port {index + 1}</span>
+                    <span className="font-mono text-[14px] uppercase tracking-[0.05em] text-muted/40">Port {index + 1}</span>
                     {item.required && (
-                      <span className="rounded-full bg-ink px-1 py-0.5 font-mono text-[6.5px] font-semibold uppercase tracking-[0.04em] text-white">
+                      <span className="rounded-full bg-ink px-1 py-0.5 font-mono text-[14px] font-semibold uppercase tracking-[0.04em] text-white">
                         Critical
                       </span>
                     )}
@@ -377,8 +377,8 @@ export default function GridGuard({ audio, onHighScore }) {
 
         <div className="flex flex-col rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.12em] text-muted/65">Inverter load</p>
-            <span className="rounded-full border border-line bg-white px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.04em] text-muted/60">
+            <p className="font-mono text-[14px] font-semibold uppercase tracking-[0.12em] text-muted/65">Inverter load</p>
+            <span className="rounded-full border border-line bg-white px-1.5 py-0.5 font-mono text-[14px] uppercase tracking-[0.04em] text-muted/60">
               {meterLabel}
             </span>
           </div>
@@ -403,7 +403,7 @@ export default function GridGuard({ audio, onHighScore }) {
               <p className="text-[21px] font-extrabold leading-none tracking-[-0.04em]" style={{ color: meterColor }}>
                 {pct}%
               </p>
-              <p className="mt-0.5 font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/55">{load} W</p>
+              <p className="mt-0.5 font-mono text-[14px] uppercase tracking-[0.05em] text-muted/55">{load} W</p>
             </div>
           </div>
 
@@ -415,7 +415,7 @@ export default function GridGuard({ audio, onHighScore }) {
             ].map((row) => {
               const Icon = row.icon
               return (
-                <div key={row.label} className="flex items-center justify-between gap-2 font-mono text-[8.5px]">
+                <div key={row.label} className="flex items-center justify-between gap-2 font-mono text-[14px]">
                   <span className="flex items-center gap-1 text-muted/55">
                     <Icon className="h-2.5 w-2.5 text-accent" /> {row.label}
                   </span>
@@ -427,7 +427,7 @@ export default function GridGuard({ audio, onHighScore }) {
 
           <div
             role="status"
-            className={`mt-2 flex items-start gap-1.5 rounded-[9px] border px-2 py-1.5 text-[9.5px] leading-relaxed ${
+            className={`mt-2 flex items-start gap-1.5 rounded-[9px] border px-2 py-1.5 text-[14px] leading-relaxed ${
               message.tone === 'danger'
                 ? 'border-red-200 bg-red-50 text-red-700'
                 : message.tone === 'warning'
@@ -449,13 +449,13 @@ export default function GridGuard({ audio, onHighScore }) {
 
           {complete ? (
             <div className="mt-2">
-              <p className="rounded-[9px] border border-emerald-200 bg-emerald-50 px-2 py-2 text-center text-[10px] font-semibold text-emerald-700">
+              <p className="rounded-[9px] border border-emerald-200 bg-emerald-50 px-2 py-2 text-center text-[14px] font-semibold text-emerald-700">
                 All three grids online. Final score {score}.
               </p>
               <button
                 type="button"
                 onClick={reset}
-                className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-[10.5px] font-semibold text-white transition hover:bg-ink-soft"
+                className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
               >
                 <RotateCcw className="h-3 w-3 text-accent" /> Run the lab again
               </button>
@@ -464,7 +464,7 @@ export default function GridGuard({ audio, onHighScore }) {
             <button
               type="button"
               onClick={nextLevel}
-              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-[10.5px] font-semibold text-white transition hover:bg-ink-soft"
+              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
             >
               {level === LEVELS.length - 1 ? 'Finish' : 'Next level'}
               <ArrowRight className="h-3 w-3 text-accent" />
@@ -473,7 +473,7 @@ export default function GridGuard({ audio, onHighScore }) {
             <button
               type="button"
               onClick={energize}
-              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-accent py-2 text-[10.5px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(234,88,12,0.9)] transition hover:bg-[#c2410c]"
+              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-accent py-2 text-[14px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(234,88,12,0.9)] transition hover:bg-[#c2410c]"
             >
               <Zap className="h-3.5 w-3.5" /> Energize system
             </button>
@@ -483,11 +483,11 @@ export default function GridGuard({ audio, onHighScore }) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/45 transition hover:text-ink"
+              className="inline-flex items-center gap-1 font-mono text-[14px] uppercase tracking-[0.05em] text-muted/45 transition hover:text-ink"
             >
               <RotateCcw className="h-2.5 w-2.5" /> Reset
             </button>
-            <span className="inline-flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/40">
+            <span className="inline-flex items-center gap-1 font-mono text-[14px] uppercase tracking-[0.05em] text-muted/40">
               <motion.span
                 animate={energized && !reduce ? { opacity: [1, 0.35, 1] } : undefined}
                 transition={{ repeat: Infinity, duration: 1.8 }}

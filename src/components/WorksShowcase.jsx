@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Github, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Github, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { PROJECTS, PROJECT_GROUPS, resolveLink } from '../data/content.js'
 import { projectUsesSkill } from '../lib/skills.js'
 import { TechTag } from './ui.jsx'
@@ -24,12 +24,19 @@ function ProjectCard({ project, index, onSelectProject }) {
         style={{ background: `linear-gradient(135deg, ${project.accent}1f, ${project.accent}08 55%, transparent)` }}
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,#141e3010_1px,transparent_0)] [background-size:14px_14px]" />
-        <span className="absolute left-4 top-4 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/70">
+        <span className="absolute left-4 top-4 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-muted/70">
           {String(index + 1).padStart(2, '0')} · {project.status}
         </span>
-        <span
-          className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-2 py-1 font-mono text-[8.5px] font-medium uppercase tracking-[0.1em] text-ink/60 backdrop-blur"
-        >
+                {project.liveDeployed && (
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white/90 px-2.5 py-1 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-emerald-700 shadow-sm backdrop-blur">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Live deployed
+          </span>
+        )}
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-2 py-1 font-mono text-[12.5px] font-medium uppercase tracking-[0.1em] text-ink/60 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: project.accent }} />
           {project.category[0]}
         </span>
@@ -46,15 +53,15 @@ function ProjectCard({ project, index, onSelectProject }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-[15.5px] font-extrabold leading-snug tracking-[-0.02em] text-ink">{project.title}</h3>
-        <p className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.07em] text-muted/70">{project.tagline}</p>
-        <dl className="mt-2.5 space-y-1.5 text-[11.5px] leading-relaxed">
+        <h3 className="text-[20px] font-extrabold leading-snug tracking-[-0.02em] text-ink">{project.title}</h3>
+        <p className="mt-0.5 font-mono text-[13px] uppercase tracking-[0.07em] text-muted/70">{project.tagline}</p>
+        <dl className="mt-2.5 space-y-1.5 text-[15px] leading-relaxed">
           <div>
-            <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted/55">Problem</dt>
+            <dt className="font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-muted/55">Problem</dt>
             <dd className="line-clamp-2 text-muted">{project.problem ?? project.description}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-accent/80">Impact</dt>
+            <dt className="font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-accent/80">Impact</dt>
             <dd className="line-clamp-2 text-ink/80">{project.impact ?? project.tagline}</dd>
           </div>
         </dl>
@@ -66,39 +73,72 @@ function ProjectCard({ project, index, onSelectProject }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <button
-            type="button"
-            onClick={() => onSelectProject?.(project)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[11.5px] font-semibold text-white transition-colors hover:bg-ink-soft"
-          >
-            Inspect Architecture
-            <ArrowUpRight className="h-3 w-3 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </button>
-          <a
-            href={resolveLink(project.repo)}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={`${project.repo ? 'Open repository' : 'Open GitHub profile'} for ${project.title}`}
-            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white text-muted transition hover:border-ink/25 hover:text-ink"
-          >
-            <Github className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onSelectProject?.(project)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-ink-soft"
+            >
+              Inspect System
+              <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </button>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-2 text-[14px] font-semibold text-emerald-800 transition hover:border-emerald-500"
+              >
+                <ExternalLink className="h-3.5 w-3.5" /> Live app
+              </a>
+            )}
+            <a
+              href={resolveLink(project.repo)}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`${project.repo ? 'Open repository' : 'Open GitHub profile'} for ${project.title}`}
+              className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white text-muted transition hover:border-ink/25 hover:text-ink"
+            >
+              <Github className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </motion.article>
   )
 }
 
-export default function WorksShowcase({ onSelectProject, skillFilter, onClearSkill }) {
-  const [group, setGroup] = useState('All')
+export default function WorksShowcase({
+  onSelectProject,
+  skillFilter,
+  onClearSkill,
+  group: requestedGroup,
+  onGroupChange,
+}) {
+  const [groupState, setGroupState] = useState('All')
   const [query, setQuery] = useState('')
+  const group = requestedGroup ?? groupState
+
+  const setGroup = (value) => {
+    setGroupState(value)
+    onGroupChange?.(value)
+  }
+
+  useEffect(() => {
+    if (requestedGroup) setGroupState(requestedGroup)
+  }, [requestedGroup])
 
   const projects = useMemo(() => {
     const q = query.trim().toLowerCase()
     return PROJECTS.filter((project) => {
       if (project.featured !== true) return false
       const inSkill = skillFilter ? projectUsesSkill(project, skillFilter) : true
-      const inGroup = !skillFilter && group !== 'All' ? project.groups?.includes(group) : true
+      const inGroup =
+        !skillFilter && group !== 'All'
+          ? group === 'Live Deployed'
+            ? Boolean(project.liveDeployed)
+            : project.groups?.includes(group)
+          : true
       const inSearch =
         !q ||
         [project.title, project.tagline, project.description, ...project.tech, ...(project.groups ?? [])]
@@ -119,20 +159,21 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
     <section id="projects" aria-labelledby="works-title" className="scroll-mt-24">
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow text-[9px]">Selected works</p>
+          <p className="eyebrow text-[13px]">Selected works</p>
           <h2
             id="works-title"
-            className="mt-1.5 text-[26px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[30px]"
+            className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
           >
             Systems I&apos;ve shipped
           </h2>
-          <p className="mt-1.5 max-w-[520px] text-[12.5px] leading-relaxed text-muted">
-            Real builds with receipts — POS terminals, inventory control, billing portals, automation and a game. Every
-            card shows the problem, the impact, and the architecture behind it.
+          <p className="mt-1.5 max-w-[520px] text-[15.5px] leading-relaxed text-muted">
+            Two systems run live in production: DSSC Feedback Consolidator on Render and SK Management System on Vercel.
+            The rest are shipped POS, inventory, billing, automation and game builds. Every card shows the problem, the
+            impact, and the architecture behind it.
           </p>
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted/60">
-          {projects.length} of 6 systems
+        <p className="font-mono text-[13.5px] uppercase tracking-[0.12em] text-muted/60">
+          {projects.length} of {PROJECTS.filter((project) => project.featured).length} systems
         </p>
       </div>
 
@@ -155,7 +196,7 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
                     onClearSkill?.()
                   }}
                   aria-pressed={active}
-                  className={`relative shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                  className={`relative shrink-0 rounded-full px-3 py-1.5 text-[14px] font-semibold transition-colors ${
                     active ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -180,7 +221,7 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search systems, tech, problems…"
               aria-label="Search projects"
-              className="w-full rounded-full border border-line bg-[#FAF7F1] py-2 pr-8 text-[12px] text-ink outline-none transition placeholder:text-muted/50 focus:border-accent/50 focus:bg-white"
+              className="w-full rounded-full border border-line bg-[#FAF7F1] py-2 pr-8 text-[15px] text-ink outline-none transition placeholder:text-muted/50 focus:border-accent/50 focus:bg-white"
               style={{ paddingLeft: '2.1rem' }}
             />
             {query && (
@@ -198,15 +239,15 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
 
         {skillFilter && (
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-[10px] border border-accent/25 bg-accent-soft px-3 py-2">
-            <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-accent">Skill filter</span>
-            <span className="text-[11.5px] font-semibold text-ink">{skillFilter}</span>
-            <span className="text-[11px] text-muted">
+            <span className="font-mono text-[13px] uppercase tracking-[0.1em] text-accent">Skill filter</span>
+            <span className="text-[15px] font-semibold text-ink">{skillFilter}</span>
+            <span className="text-[14px] text-muted">
               · {projects.length} matching {projects.length === 1 ? 'system' : 'systems'}
             </span>
             <button
               type="button"
               onClick={onClearSkill}
-              className="ml-auto inline-flex items-center gap-1 rounded-full border border-accent/30 bg-white px-2 py-1 font-mono text-[9px] font-medium text-accent transition hover:border-accent"
+              className="ml-auto inline-flex items-center gap-1 rounded-full border border-accent/30 bg-white px-2 py-1 font-mono text-[13px] font-medium text-accent transition hover:border-accent"
             >
               <X className="h-2.5 w-2.5" /> Clear
             </button>
@@ -224,8 +265,8 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
         {projects.length === 0 && (
           <div className="mt-4 flex flex-col items-center justify-center rounded-[14px] border border-dashed border-line-strong bg-[#FAF7F1] px-5 py-12 text-center">
             <SearchX className="h-7 w-7 text-muted/40" strokeWidth={1.5} />
-            <p className="mt-3 text-[13px] font-bold text-ink">No system matches that combination</p>
-            <p className="mt-1 max-w-[320px] text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-3 text-[16px] font-bold text-ink">No system matches that combination</p>
+            <p className="mt-1 max-w-[320px] text-[15px] leading-relaxed text-muted">
               {skillFilter
                 ? `${skillFilter} is in the toolbox, but no public case study is tagged with it yet. Clear the skill filter to see everything.`
                 : 'Try a broader search term or a different category.'}
@@ -233,7 +274,7 @@ export default function WorksShowcase({ onSelectProject, skillFilter, onClearSki
             <button
               type="button"
               onClick={resetAll}
-              className="mt-4 rounded-full bg-ink px-3.5 py-2 text-[11.5px] font-semibold text-white transition hover:bg-ink-soft"
+              className="mt-4 rounded-full bg-ink px-3.5 py-2 text-[15px] font-semibold text-white transition hover:bg-ink-soft"
             >
               Reset filters
             </button>

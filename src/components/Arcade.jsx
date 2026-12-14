@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { CircuitBoard, Coffee, Gamepad2, RotateCcw, ShieldCheck, Trophy, Volume2, VolumeX } from 'lucide-react'
 import useArcadeAudio from '../hooks/useArcadeAudio.js'
@@ -31,11 +31,20 @@ const GAMES = [
   },
 ]
 
-export default function Arcade() {
+export default function Arcade({ requestedGame, onGameHandled }) {
   const [tab, setTab] = useState('gridguard')
   const [resetKey, setResetKey] = useState(0)
   const reduce = useReducedMotion()
   const audio = useArcadeAudio()
+
+  useEffect(() => {
+    if (!requestedGame) return
+    if (GAMES.some((game) => game.id === requestedGame)) {
+      setTab(requestedGame)
+      setResetKey((key) => key + 1)
+    }
+    onGameHandled?.()
+  }, [requestedGame, onGameHandled])
 
   const [gridBest, submitGrid] = useHighScore('gridguard')
   const [kopiBest, submitKopi] = useHighScore('kopi')
@@ -54,19 +63,19 @@ export default function Arcade() {
     <section id="arcade" aria-labelledby="arcade-title" className="scroll-mt-24">
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow text-[9px]">Interactive arcade &amp; simulation lab</p>
+          <p className="eyebrow text-[13px]">Interactive arcade &amp; simulation lab</p>
           <h2
             id="arcade-title"
-            className="mt-1.5 text-[26px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[30px]"
+            className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
           >
             Systems you can play with
           </h2>
-          <p className="mt-1.5 max-w-[620px] text-[12.5px] leading-relaxed text-muted">
+          <p className="mt-1.5 max-w-[620px] text-[15.5px] leading-relaxed text-muted">
             Three small builds pulled from the same work: solar load routing, a cafe POS rush, and a canvas defense game.
             Real interactions, synthesized sound, no external assets.
           </p>
         </div>
-        <p className="hidden shrink-0 items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted/50 sm:flex">
+        <p className="hidden shrink-0 items-center gap-1.5 font-mono text-[12.5px] uppercase tracking-[0.1em] text-muted/50 sm:flex">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
           Playable · keyboard + touch
         </p>
@@ -95,7 +104,7 @@ export default function Arcade() {
                     audio.play('click')
                   }}
                   title={game.label === 'Firewall' ? 'Firewall Defense' : game.label}
-                  className={`relative flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-semibold transition-colors ${
+                  className={`relative flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold transition-colors ${
                     selected ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -115,12 +124,12 @@ export default function Arcade() {
 
           <div className="flex items-center justify-between gap-2 sm:justify-end">
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[9px] font-semibold text-amber-800"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[13px] font-semibold text-amber-800"
               title={`Best ${active.label} score on this device`}
             >
               <Trophy className="h-3 w-3 text-amber-500" />
               High score
-              <span className="rounded-full bg-white px-1.5 py-0.5 text-[9px] tabular-nums">{activeBest}</span>
+              <span className="rounded-full bg-white px-1.5 py-0.5 text-[13px] tabular-nums">{activeBest}</span>
             </span>
 
             <button
@@ -139,7 +148,7 @@ export default function Arcade() {
               aria-pressed={audio.muted}
               aria-label={audio.muted ? 'Unmute arcade sound' : 'Mute arcade sound'}
               title={audio.muted ? 'Unmute arcade sound' : 'Mute arcade sound'}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.05em] transition ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
                 audio.muted
                   ? 'border-line bg-white text-muted/60 hover:text-ink'
                   : 'border-accent/30 bg-accent-soft text-accent'
@@ -162,7 +171,7 @@ export default function Arcade() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-1.5 border-t border-line bg-[#FCFAF6] px-4 py-3 sm:flex-row sm:items-center">
-          <p className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.07em] text-muted/50">
+          <p className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.07em] text-muted/50">
             <Gamepad2 className="h-3 w-3 text-accent" />
             {active.short} · {reduce ? 'reduced motion' : '60fps where supported'}
           </p>

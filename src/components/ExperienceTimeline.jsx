@@ -12,14 +12,14 @@ export default function ExperienceTimeline() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
       <div className="mb-4">
-        <p className="eyebrow text-[9px]">Experience &amp; credentials</p>
+        <p className="eyebrow text-[13px]">Experience &amp; credentials</p>
         <h2
           id="experience-title"
-          className="mt-1.5 text-[26px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[30px]"
+          className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
         >
           Field work meets coursework
         </h2>
-        <p className="mt-1.5 max-w-[600px] text-[12.5px] leading-relaxed text-muted">
+        <p className="mt-1.5 max-w-[600px] text-[15.5px] leading-relaxed text-muted">
           The same discipline runs through both lanes: plan it, wire it, test it, document it. Expand each entry for the
           actual duties.
         </p>
@@ -55,18 +55,18 @@ export default function ExperienceTimeline() {
 
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.1em] text-accent">
+                      <span className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-accent">
                         {item.period}
                       </span>
                       <span className="rounded-full border border-line bg-[#FAF7F1] px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-muted/60">
                         {item.kind === 'work' ? 'Contract' : item.kind}
                       </span>
                     </span>
-                    <span className="mt-1 block text-[13.5px] font-extrabold leading-snug tracking-[-0.015em] text-ink">
+                    <span className="mt-1 block text-[16px] font-extrabold leading-snug tracking-[-0.015em] text-ink">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[9.5px] text-muted/70">{item.org}</span>
-                    <span className="mt-1.5 block text-[11.5px] leading-relaxed text-muted">{item.summary}</span>
+                    <span className="mt-0.5 block font-mono text-[13px] text-muted/70">{item.org}</span>
+                    <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{item.summary}</span>
                   </span>
 
                   <ChevronDown
@@ -88,7 +88,7 @@ export default function ExperienceTimeline() {
                     >
                       <ul className="space-y-1.5 border-t border-line bg-[#FAF7F1] px-4 py-3">
                         {item.duties.map((duty) => (
-                          <li key={duty} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-muted">
+                          <li key={duty} className="flex items-start gap-2 text-[15px] leading-relaxed text-muted">
                             <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-white text-accent ring-1 ring-line">
                               <BadgeCheck className="h-2.5 w-2.5" />
                             </span>

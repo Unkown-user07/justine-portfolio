@@ -84,6 +84,95 @@ export const STACK = [
 
 export const PROJECTS = [
   {
+    id: 'dssc-feedback',
+    repoName: null,
+    title: 'DSSC Feedback Consolidator',
+    tagline: 'Live campus feedback platform',
+    description:
+      'A production web platform for Davao Del Sur State College that collects student and campus feedback, groups it by category, and turns the entries into readable reports. It runs live on Render.',
+    problem:
+      'Student feedback arrived in scattered forms, so staff spent hours copying entries into spreadsheets before any report could be made.',
+    impact:
+      'Feedback is now submitted in one place, grouped by category automatically, and reported in a single pass — live for the whole campus.',
+    features: [
+      'Institutional feedback collection with category grouping',
+      'Consolidated reports built from live submissions',
+      'Deployed and running on Render',
+      'Reduces manual spreadsheet cleanup to one pass',
+    ],
+    tech: ['Python', 'JavaScript', 'Render'],
+    category: ['Live Deployment'],
+    groups: ['Full-Stack Web'],
+    architecture: [
+      'Browser client: feedback form, category filters and report views',
+      'Application server on Render: request handling, grouping and report generation',
+      'Stored feedback entries grouped by category before export',
+      'Deploy pipeline: GitHub to Render, served at the live URL',
+    ],
+    workflow: ['Client', 'Feedback handlers', 'Render', 'Reports'],
+    code: `# Consolidate feedback entries by category
+def consolidate(entries):
+    grouped = {}
+    for entry in entries:
+        grouped.setdefault(entry.category, []).append(entry)
+    return {\n        category: sorted(items, key=lambda e: e.created_at)\n        for category, items in grouped.items()\n    }`,
+    repo: null,
+    live: 'https://dssc-feedback-consolidator.onrender.com/',
+    status: 'Live',
+    year: '2026',
+    accent: '#EA580C',
+    featured: true,
+    liveDeployed: true,
+    deployHost: 'Render',
+  },
+  {
+    id: 'sk-management',
+    repoName: null,
+    title: 'SK Management System',
+    tagline: 'Live youth governance platform',
+    description:
+      'A Sangguniang Kabataan management platform for youth governance: events, budget transparency and community records in one dashboard. It runs live on Vercel.',
+    problem:
+      'SK records lived in paper folders and group chats, so event history, budget spending and resident data were hard to check or share.',
+    impact:
+      'Events, budgets and community records are now visible in one dashboard, so officials and residents can check the same live data.',
+    features: [
+      'Event tracking with schedules and status',
+      'Budget records with spending transparency',
+      'Community and resident records in one place',
+      'Deployed and running on Vercel',
+    ],
+    tech: ['Next.js', 'React', 'Vercel'],
+    category: ['Live Deployment'],
+    groups: ['Full-Stack Web'],
+    architecture: [
+      'Client: React views inside a Next.js app with routed pages',
+      'Server routes handle event, budget and record actions',
+      'Budget and event records read from one shared data source',
+      'Deploy pipeline: GitHub to Vercel with preview builds',
+    ],
+    workflow: ['Client', 'Next.js routes', 'Vercel', 'Records'],
+    code: `// Summarise budget use for the transparency view
+export function budgetSummary(entries) {
+  return entries.reduce(
+    (acc, entry) => {
+      acc.allocated += Number(entry.allocated) || 0
+      acc.spent += Number(entry.spent) || 0
+      return acc
+    },
+    { allocated: 0, spent: 0 },
+  )
+}`,
+    repo: null,
+    live: 'https://sk-management-system.vercel.app/',
+    status: 'Live',
+    year: '2026',
+    accent: '#D97706',
+    featured: true,
+    liveDeployed: true,
+    deployHost: 'Vercel',
+  },
+  {
     id: 'smart-inventory',
     repoName: null,
     title: 'Smart Inventory & POS Management System',
@@ -267,7 +356,7 @@ export const PROJECTS = [
       'A fixed-step canvas loop, wave scaling and shared touch/keyboard input keep the game playable at 60fps where supported.',
     tech: ['JavaScript', 'HTML5 Canvas'],
     category: ['JavaScript'],
-    groups: ['Game Dev'],
+    groups: ['Games'],
     architecture: [
       'requestAnimationFrame game loop with fixed-step updates',
       'Entity arrays for enemies, projectiles and pickups',
@@ -353,7 +442,9 @@ export const FEATURED = PROJECTS.filter((p) => p.featured)
 
 export const PROJECT_FILTERS = ['All', 'PHP & Laravel', 'Python & Automation', 'JavaScript']
 
-export const PROJECT_GROUPS = ['All', 'Full-Stack Web', 'POS & Inventory', 'Automation', 'Game Dev']
+export const PROJECT_GROUPS = ['All', 'Live Deployed', 'Full-Stack Web', 'POS & Inventory', 'Automation', 'Games']
+
+export const LIVE_PROJECTS = PROJECTS.filter((project) => project.liveDeployed)
 
 /** Local repo ticker data; live GitHub results replace this when available. */
 export const REPOS = [

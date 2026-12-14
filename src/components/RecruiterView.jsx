@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Copy, Download, FileText, Printer, X } from 'lucide-react'
-import { CREDENTIALS, PROFILE, STACK, STACK_GROUPS, TIMELINE } from '../data/content.js'
+import { CREDENTIALS, LIVE_PROJECTS, PROFILE, STACK, STACK_GROUPS, TIMELINE } from '../data/content.js'
 import { buildAtsText, FEATURED_ATS } from '../lib/ats.js'
 import { copyText } from '../lib/clipboard.js'
 import useDialog from '../hooks/useDialog.js'
@@ -53,16 +53,16 @@ export default function RecruiterView({ open, onClose }) {
               <div className="flex flex-col gap-2.5 border-b border-line bg-canvas px-4 py-3 sm:px-5 print:hidden">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-accent">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">
                       <FileText className="h-3 w-3" /> Recruiter / ATS view
                     </p>
                     <h2
                       id="recruiter-title"
-                      className="mt-1 text-[17px] font-extrabold leading-tight tracking-[-0.025em] text-ink"
+                      className="mt-1 text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-ink"
                     >
                       Plain, parseable resume
                     </h2>
-                    <p className="mt-0.5 text-[11px] leading-snug text-muted">
+                    <p className="mt-0.5 text-[14px] leading-snug text-muted">
                       One column, standard headings, no graphics. Read it, copy it, or print it to PDF.
                     </p>
                   </div>
@@ -81,21 +81,21 @@ export default function RecruiterView({ open, onClose }) {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-ink-soft"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
                   >
                     <Printer className="h-3.5 w-3.5 text-accent" /> Print / Save as ATS PDF
                   </button>
                   <button
                     type="button"
                     onClick={copyCv}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-1.5 text-[14px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
                   >
                     <Copy className="h-3.5 w-3.5" /> Copy plain text
                   </button>
                   <a
                     href={PROFILE.resume}
                     download={PROFILE.resumeName}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-accent/60"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-[14px] font-semibold text-ink transition hover:border-accent/60"
                   >
                     <Download className="h-3.5 w-3.5 text-accent" /> Download resume PDF
                   </a>
@@ -105,9 +105,9 @@ export default function RecruiterView({ open, onClose }) {
               <div className="overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-8 print:overflow-visible print:p-0">
                 <article className="ats-sheet mx-auto max-w-[720px] text-[#18181B]">
                   <header>
-                    <h1 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">{PROFILE.name}</h1>
-                    <p className="mt-1 text-[13px] font-semibold">{PROFILE.role}</p>
-                    <p className="mt-1.5 text-[12px]">
+                    <h1 className="text-[38px] font-bold leading-tight tracking-[-0.02em]">{PROFILE.name}</h1>
+                    <p className="mt-1 text-[16px] font-semibold">{PROFILE.role}</p>
+                    <p className="mt-1.5 text-[15px]">
                       {PROFILE.locationShort} ·{' '}
                       <a href={PROFILE.email} className="underline">
                         {PROFILE.emailAddress}
@@ -120,20 +120,20 @@ export default function RecruiterView({ open, onClose }) {
                   </header>
 
                   <section className="mt-5">
-                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[13px] font-bold uppercase tracking-[0.08em]">
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
                       Professional Summary
                     </h2>
-                    <p className="mt-2 text-[12px] leading-relaxed">{PROFILE.bio}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed">{PROFILE.bio}</p>
                   </section>
 
                   <section className="mt-5">
-                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[13px] font-bold uppercase tracking-[0.08em]">
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
                       Technical Skills
                     </h2>
                     {STACK_GROUPS.map((group) => (
                       <div key={group} className="mt-2">
-                        <h3 className="text-[12px] font-bold">{group}</h3>
-                        <p className="text-[12px] leading-relaxed">
+                        <h3 className="text-[15px] font-bold">{group}</h3>
+                        <p className="text-[15px] leading-relaxed">
                           {STACK.filter((skill) => skill.group === group)
                             .map((skill) => skill.name)
                             .join(', ')}
@@ -143,16 +143,35 @@ export default function RecruiterView({ open, onClose }) {
                   </section>
 
                   <section className="mt-5">
-                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[13px] font-bold uppercase tracking-[0.08em]">
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
+                      Live Deployments
+                    </h2>
+                    {LIVE_PROJECTS.map((project) => (
+                      <div key={project.id} className="mt-2">
+                        <h3 className="text-[15px] font-bold">
+                          {project.title} — {project.deployHost}
+                        </h3>
+                        <p className="break-all text-[14px] leading-relaxed">
+                          <a href={project.live} className="underline">
+                            {project.live}
+                          </a>
+                        </p>
+                        {project.impact && <p className="text-[14px] leading-relaxed">{project.impact}</p>}
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="mt-5">
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
                       Experience
                     </h2>
                     {TIMELINE.filter((item) => item.kind === 'work').map((item) => (
                       <div key={item.id} className="mt-3">
-                        <h3 className="text-[12.5px] font-bold">{item.title}</h3>
-                        <p className="text-[11.5px]">
+                        <h3 className="text-[15.5px] font-bold">{item.title}</h3>
+                        <p className="text-[15px]">
                           {item.org} · {item.period}
                         </p>
-                        <ul className="mt-1 list-disc space-y-1 pl-5 text-[12px] leading-relaxed">
+                        <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px] leading-relaxed">
                           {item.duties.map((duty) => (
                             <li key={duty}>{duty}</li>
                           ))}
@@ -162,15 +181,15 @@ export default function RecruiterView({ open, onClose }) {
                   </section>
 
                   <section className="mt-5">
-                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[13px] font-bold uppercase tracking-[0.08em]">
-                      Selected Projects
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
+                      Live &amp; Selected Projects
                     </h2>
                     {FEATURED_ATS.map((project) => (
                       <div key={project.id} className="mt-3">
-                        <h3 className="text-[12.5px] font-bold">
+                        <h3 className="text-[15.5px] font-bold">
                           {project.title} — {project.tech.join(', ')}
                         </h3>
-                        <ul className="mt-1 list-disc space-y-1 pl-5 text-[12px] leading-relaxed">
+                        <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px] leading-relaxed">
                           {project.impact && <li>{project.impact}</li>}
                           {project.features.slice(0, 3).map((feature) => (
                             <li key={feature}>{feature}</li>
@@ -181,13 +200,13 @@ export default function RecruiterView({ open, onClose }) {
                   </section>
 
                   <section className="mt-5">
-                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[13px] font-bold uppercase tracking-[0.08em]">
+                    <h2 className="border-b border-[#18181B]/20 pb-1 text-[16px] font-bold uppercase tracking-[0.08em]">
                       Education &amp; Certifications
                     </h2>
                     {CREDENTIALS.map((item) => (
                       <div key={item.title} className="mt-2">
-                        <h3 className="text-[12.5px] font-bold">{item.title}</h3>
-                        <p className="text-[12px]">{item.detail}</p>
+                        <h3 className="text-[15.5px] font-bold">{item.title}</h3>
+                        <p className="text-[15px]">{item.detail}</p>
                       </div>
                     ))}
                   </section>

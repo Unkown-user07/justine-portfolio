@@ -24,7 +24,7 @@ export default function AboutCard({ className = '' }) {
     <BentoCard sectionId="about" className={`min-h-[300px] overflow-hidden ${className}`}>
       <SectionHeader icon={UserRound} title="About" subtitle="Who I am and how I build" />
 
-      <p className="mt-3.5 text-[11.5px] leading-relaxed text-muted">{ABOUT_INTRO}</p>
+      <p className="mt-3.5 text-[15px] leading-relaxed text-muted">{ABOUT_INTRO}</p>
 
       <motion.div
         initial="rest"
@@ -57,7 +57,7 @@ export default function AboutCard({ className = '' }) {
                 <Icon className="relative h-6 w-6 text-ink/60" strokeWidth={1.6} />
               </div>
               <div className="px-0.5 py-2 text-center">
-                <p className="text-[10px] font-bold leading-tight text-ink">{card.title}</p>
+                <p className="text-[13.5px] font-bold leading-tight text-ink">{card.title}</p>
                 <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/70">
                   {card.caption}
                 </p>

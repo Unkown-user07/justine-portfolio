@@ -425,7 +425,7 @@ export default function FirewallDefense({ audio, onHighScore, best = 0 }) {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
           <div className="rounded-[8px] border border-white/10 bg-black/30 px-2.5 py-1.5 backdrop-blur">
-            <p className="font-mono text-[7px] uppercase tracking-[0.1em] text-white/40">Server uptime</p>
+            <p className="font-mono text-[14px] uppercase tracking-[0.1em] text-white/40">Server uptime</p>
             <div className="mt-1 flex items-center gap-1.5">
               <div className="h-1.5 w-[92px] overflow-hidden rounded-full bg-white/10">
                 <div
@@ -435,26 +435,26 @@ export default function FirewallDefense({ audio, onHighScore, best = 0 }) {
                   style={{ width: `${hud.uptime}%` }}
                 />
               </div>
-              <span className="font-mono text-[8px] text-white/70">{hud.uptime}%</span>
+              <span className="font-mono text-[14px] text-white/70">{hud.uptime}%</span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[8px] text-amber-300 backdrop-blur">
+            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[14px] text-amber-300 backdrop-blur">
               WAVE {hud.wave}
             </span>
-            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[9px] font-semibold text-white backdrop-blur">
+            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[14px] font-semibold text-white backdrop-blur">
               {hud.score.toString().padStart(4, '0')}
             </span>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute bottom-2 right-3 font-mono text-[7px] uppercase tracking-[0.1em] text-white/25">
+        <div className="pointer-events-none absolute bottom-2 right-3 font-mono text-[14px] uppercase tracking-[0.1em] text-white/25">
           Click / tap · keys 1–4
         </div>
 
         {hud.combo >= 3 && hud.status === 'playing' && (
-          <div className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-1 font-mono text-[8px] font-bold text-amber-300">
+          <div className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-1 font-mono text-[14px] font-bold text-amber-300">
             {hud.combo} CHAIN
           </div>
         )}
@@ -471,15 +471,15 @@ export default function FirewallDefense({ audio, onHighScore, best = 0 }) {
                 <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-amber-400/25 bg-amber-400/10 text-amber-300">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
-                <h4 className="mt-3 text-[17px] font-extrabold tracking-[-0.02em] text-white">Firewall Defense</h4>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-white/50">
+                <h4 className="mt-3 text-[21px] font-extrabold tracking-[-0.02em] text-white">Firewall Defense</h4>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">
                   Threats are falling toward production. Tap a node or press its hotkey to sanitize it before it hits the
                   server. Every 10 kills raises the wave multiplier.
                 </p>
                 <button
                   type="button"
                   onClick={() => apiRef.current?.start()}
-                  className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-4 py-2 text-[11.5px] font-semibold text-[#1c1917] transition hover:bg-amber-400"
+                  className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-4 py-2 text-[15px] font-semibold text-[#1c1917] transition hover:bg-amber-400"
                 >
                   <Play className="h-3.5 w-3.5" /> Start defense
                 </button>
@@ -501,18 +501,18 @@ export default function FirewallDefense({ audio, onHighScore, best = 0 }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 className="w-full max-w-[300px] rounded-[12px] border border-white/10 bg-[#1B1B1F] p-4 text-center"
               >
-                <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-red-400">Server breached</p>
-                <p className="mt-1.5 text-[22px] font-extrabold tracking-[-0.03em] text-white">{hud.score} pts</p>
-                <p className="mt-0.5 font-mono text-[8.5px] text-white/40">
+                <p className="font-mono text-[14px] uppercase tracking-[0.16em] text-red-400">Server breached</p>
+                <p className="mt-1.5 text-[27px] font-extrabold tracking-[-0.03em] text-white">{hud.score} pts</p>
+                <p className="mt-0.5 font-mono text-[14px] text-white/40">
                   Reached wave {hud.wave} · {hud.uptime}% uptime
                 </p>
-                <p className="mt-2 inline-flex items-center gap-1 rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 font-mono text-[8px] text-amber-300">
+                <p className="mt-2 inline-flex items-center gap-1 rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 font-mono text-[14px] text-amber-300">
                   <Trophy className="h-2.5 w-2.5" /> Best {Math.max(best, hud.score)}
                 </p>
                 <button
                   type="button"
                   onClick={() => apiRef.current?.start()}
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-amber-500 py-2 text-[11px] font-semibold text-[#1c1917] transition hover:bg-amber-400"
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-amber-500 py-2 text-[14px] font-semibold text-[#1c1917] transition hover:bg-amber-400"
                 >
                   <RotateCcw className="h-3 w-3" /> Defend again
                 </button>
@@ -532,27 +532,27 @@ export default function FirewallDefense({ audio, onHighScore, best = 0 }) {
             className="group flex items-center gap-2 rounded-[9px] border border-line bg-white px-2 py-1.5 text-left transition hover:border-accent/45 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span
-              className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] font-mono text-[8px] font-bold text-white"
+              className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] font-mono text-[14px] font-bold text-white"
               style={{ background: threat.color }}
             >
               {threat.key}
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-[9.5px] font-semibold text-ink">{threat.action}</span>
-              <span className="block truncate font-mono text-[7px] text-muted/50">{threat.type}</span>
+              <span className="block truncate text-[14px] font-semibold text-ink">{threat.action}</span>
+              <span className="block truncate font-mono text-[14px] text-muted/50">{threat.type}</span>
             </span>
           </button>
         ))}
       </div>
 
       <div className="mt-1.5 flex items-center justify-between">
-        <p className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-muted/45">
+        <p className="font-mono text-[14px] uppercase tracking-[0.06em] text-muted/45">
           Tap threats or use hotkeys 1–4
         </p>
         <button
           type="button"
           onClick={() => apiRef.current?.reset()}
-          className="inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.05em] text-muted/50 transition hover:text-ink"
+          className="inline-flex items-center gap-1 font-mono text-[14px] uppercase tracking-[0.05em] text-muted/50 transition hover:text-ink"
         >
           <RotateCcw className="h-2.5 w-2.5" /> Reset arena
         </button>

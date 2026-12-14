@@ -28,7 +28,7 @@ function validate(values) {
 }
 
 const fieldClass =
-  'w-full rounded-[11px] border bg-[#FCFAF6] px-3 py-2.5 text-[12.5px] text-ink placeholder:text-muted/50 transition-colors focus:bg-white focus:outline-none'
+  'w-full rounded-[11px] border bg-[#FCFAF6] px-3 py-2.5 text-[15.5px] text-ink placeholder:text-muted/50 transition-colors focus:bg-white focus:outline-none'
 
 export default function ContactModal({ open, onClose }) {
   const reduce = useReducedMotion()
@@ -116,10 +116,10 @@ export default function ContactModal({ open, onClose }) {
                 <div className="flex items-start gap-2.5">
                   <IconBadge icon={Mail} />
                   <div>
-                    <h2 id="contact-title" className="text-[18px] font-extrabold tracking-[-0.03em] text-ink">
+                    <h2 id="contact-title" className="text-[22px] font-extrabold tracking-[-0.03em] text-ink">
                       {status === 'sent' ? 'Message received' : "Let's build something"}
                     </h2>
-                    <p className="mt-0.5 text-[12px] text-muted">
+                    <p className="mt-0.5 text-[15px] text-muted">
                       {status === 'sent' ? 'Saved to the inquiry inbox.' : 'Tell me about the system you need.'}
                     </p>
                   </div>
@@ -153,7 +153,7 @@ export default function ContactModal({ open, onClose }) {
                         <Check className="h-6 w-6 text-emerald-600" strokeWidth={2.5} />
                       </motion.span>
                     </div>
-                    <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
+                    <p className="mt-4 text-center text-[16px] leading-relaxed text-muted">
                       Thanks{saved?.name ? `, ${saved.name.split(' ')[0]}` : ''} — your inquiry is saved. I&apos;ll reply
                       to <span className="font-medium text-ink">{saved?.email}</span> soon.
                     </p>
@@ -164,14 +164,14 @@ export default function ContactModal({ open, onClose }) {
                           setValues(EMPTY)
                           setStatus('idle')
                         }}
-                        className="flex-1 rounded-full border border-line-strong py-2.5 text-[12px] font-semibold text-ink transition hover:border-ink/30"
+                        className="flex-1 rounded-full border border-line-strong py-2.5 text-[15px] font-semibold text-ink transition hover:border-ink/30"
                       >
                         Send another
                       </button>
                       <button
                         type="button"
                         onClick={onClose}
-                        className="flex-1 rounded-full bg-ink py-2.5 text-[12px] font-semibold text-white transition hover:bg-ink-soft"
+                        className="flex-1 rounded-full bg-ink py-2.5 text-[15px] font-semibold text-white transition hover:bg-ink-soft"
                       >
                         Close
                       </button>
@@ -189,7 +189,7 @@ export default function ContactModal({ open, onClose }) {
                   >
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block">
-                        <span className="mb-1.5 block font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+                        <span className="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">
                           Name
                         </span>
                         <input
@@ -205,7 +205,7 @@ export default function ContactModal({ open, onClose }) {
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-1.5 block font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+                        <span className="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">
                           Email
                         </span>
                         <input
@@ -222,7 +222,7 @@ export default function ContactModal({ open, onClose }) {
                     </div>
 
                     <label className="block">
-                      <span className="mb-1.5 block font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+                      <span className="mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">
                         What do you need?
                       </span>
                       <select
@@ -238,7 +238,7 @@ export default function ContactModal({ open, onClose }) {
                     </label>
 
                     <label className="block">
-                      <span className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+                      <span className="mb-1.5 flex items-center justify-between font-mono text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">
                         Project details
                         <span className="font-normal tracking-normal text-muted/60">{values.message.length}/600</span>
                       </span>
@@ -257,13 +257,13 @@ export default function ContactModal({ open, onClose }) {
                     </label>
 
                     {(errors.name || errors.email || errors.message) && (
-                      <p role="alert" className="text-[11px] font-medium text-red-500">
+                      <p role="alert" className="text-[14px] font-medium text-red-500">
                         {errors.name || errors.email || errors.message}
                       </p>
                     )}
 
                     {status === 'error' && (
-                      <p role="alert" className="text-[11px] font-medium text-red-500">
+                      <p role="alert" className="text-[14px] font-medium text-red-500">
                         Could not save the inquiry — please try again.
                       </p>
                     )}
@@ -271,7 +271,7 @@ export default function ContactModal({ open, onClose }) {
                     <button
                       type="submit"
                       disabled={status === 'saving'}
-                      className="group flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-[12.5px] font-semibold text-white transition hover:bg-ink-soft disabled:cursor-wait disabled:opacity-80"
+                      className="group flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-[15.5px] font-semibold text-white transition hover:bg-ink-soft disabled:cursor-wait disabled:opacity-80"
                     >
                       {status === 'saving' ? (
                         <>
@@ -286,7 +286,7 @@ export default function ContactModal({ open, onClose }) {
                       )}
                     </button>
 
-                    <div className="flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-muted/60">
+                    <div className="flex items-center justify-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted/60">
                       <span>Or email directly</span>
                       <span aria-hidden>·</span>
                       <a
@@ -307,7 +307,7 @@ export default function ContactModal({ open, onClose }) {
                     </div>
                     <a
                       href={PROFILE.phoneHref}
-                      className="block text-center font-mono text-[9px] uppercase tracking-[0.08em] text-muted/60 transition hover:text-accent"
+                      className="block text-center font-mono text-[13px] uppercase tracking-[0.08em] text-muted/60 transition hover:text-accent"
                     >
                       Or call {PROFILE.phone}
                     </a>

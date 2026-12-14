@@ -182,11 +182,11 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
     <div className="relative">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[9px] font-semibold text-ink/70">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[14px] font-semibold text-ink/70">
             <Timer className="h-3 w-3 text-accent" />
             {Math.ceil(state.time)}s
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted/55">Kopi Kalsada POS</span>
+          <span className="font-mono text-[14px] uppercase tracking-[0.08em] text-muted/55">Kopi Kalsada POS</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -195,12 +195,12 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
               key={multiplier}
               initial={reduce ? undefined : { scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 font-mono text-[8.5px] font-bold text-amber-800"
+              className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 font-mono text-[14px] font-bold text-amber-800"
             >
               <Flame className="h-2.5 w-2.5" /> {multiplier}x COMBO
             </motion.span>
           )}
-          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
+          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[14px] font-semibold text-white">
             {peso.format(state.score)}
           </span>
         </div>
@@ -216,8 +216,8 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
       <div className="grid gap-3 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="rounded-[14px] border border-line bg-[#141416] p-3 text-white">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/45">Live orders</p>
-            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[8px] text-white/50">
+            <p className="font-mono text-[14px] uppercase tracking-[0.12em] text-white/45">Live orders</p>
+            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[14px] text-white/50">
               {state.orders.length}/3
             </span>
           </div>
@@ -239,12 +239,12 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-amber-400/80">
+                        <p className="font-mono text-[14px] uppercase tracking-[0.1em] text-amber-400/80">
                           Ticket #{String(order.seq).padStart(3, '0')}
                         </p>
-                        <p className="truncate text-[11.5px] font-semibold text-white/90">{item.name}</p>
+                        <p className="truncate text-[15px] font-semibold text-white/90">{item.name}</p>
                       </div>
-                      <span className="shrink-0 font-mono text-[9.5px] text-white/45">{peso.format(item.price)}</span>
+                      <span className="shrink-0 font-mono text-[14px] text-white/45">{peso.format(item.price)}</span>
                     </div>
                     <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/10">
                       <div
@@ -263,7 +263,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
               <div className="grid min-h-[190px] place-items-center rounded-[9px] border border-dashed border-white/10 text-center">
                 <div>
                   <Coffee className="mx-auto h-5 w-5 text-white/20" />
-                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-white/35">
+                  <p className="mt-2 font-mono text-[14px] uppercase tracking-[0.1em] text-white/35">
                     {state.status === 'playing' ? 'Waiting for customers…' : 'Open the shift to take orders'}
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
             )}
           </div>
 
-          <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[8px] text-white/35">
+          <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[14px] text-white/35">
             <span>
               Served <span className="text-white/70">{state.served}</span>
             </span>
@@ -286,8 +286,8 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
 
         <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted/60">Menu · tap to serve</p>
-            <span className="font-mono text-[8px] text-muted/40">Stock live</span>
+            <p className="font-mono text-[14px] uppercase tracking-[0.12em] text-muted/60">Menu · tap to serve</p>
+            <span className="font-mono text-[14px] text-muted/40">Stock live</span>
           </div>
 
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -319,10 +319,10 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <p className="mt-1.5 text-[10.5px] font-bold leading-tight text-ink">{item.name}</p>
+                  <p className="mt-1.5 text-[14px] font-bold leading-tight text-ink">{item.name}</p>
                   <div className="mt-0.5 flex items-center justify-between">
-                    <span className="font-mono text-[8.5px] text-muted/65">{peso.format(item.price)}</span>
-                    <span className={`font-mono text-[8px] ${stock <= 2 ? 'text-amber-600' : 'text-muted/45'}`}>
+                    <span className="font-mono text-[14px] text-muted/65">{peso.format(item.price)}</span>
+                    <span className={`font-mono text-[14px] ${stock <= 2 ? 'text-amber-600' : 'text-muted/45'}`}>
                       {stock} left
                     </span>
                   </div>
@@ -335,7 +335,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
                   </div>
 
                   {stock === 0 && (
-                    <span className="arcade-stock-pulse absolute inset-x-1.5 bottom-1.5 rounded-full bg-red-600 px-1.5 py-1 text-center font-mono text-[6.5px] font-bold uppercase tracking-[0.04em] text-white">
+                    <span className="arcade-stock-pulse absolute inset-x-1.5 bottom-1.5 rounded-full bg-red-600 px-1.5 py-1 text-center font-mono text-[14px] font-bold uppercase tracking-[0.04em] text-white">
                       Low stock — restock
                     </span>
                   )}
@@ -343,7 +343,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
                   {floaters.map((floater) => (
                     <span
                       key={floater.id}
-                      className="arcade-float pointer-events-none absolute right-2 top-8 font-mono text-[10px] font-bold text-emerald-600"
+                      className="arcade-float pointer-events-none absolute right-2 top-8 font-mono text-[14px] font-bold text-emerald-600"
                     >
                       {floater.text}
                     </span>
@@ -353,7 +353,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
             })}
           </div>
 
-          <p className="mt-2 font-mono text-[7.5px] leading-relaxed text-muted/45">
+          <p className="mt-2 font-mono text-[14px] leading-relaxed text-muted/45">
             Match an active ticket to earn ₱. Serve 3 in a row for 2x, 6 for 3x. Missed tickets reset the streak.
           </p>
         </div>
@@ -365,15 +365,15 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
             <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-ink text-accent">
               <Coffee className="h-5 w-5" />
             </span>
-            <h4 className="mt-2.5 text-[16px] font-extrabold tracking-[-0.02em] text-ink">Kopi Rush</h4>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+            <h4 className="mt-2.5 text-[21px] font-extrabold tracking-[-0.02em] text-ink">Kopi Rush</h4>
+            <p className="mt-1 text-[14px] leading-relaxed text-muted">
               A 45-second rush. Tap a menu card that matches a live ticket, keep stock topped up, and chain serves for
               combo multipliers.
             </p>
             <button
               type="button"
               onClick={start}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[11.5px] font-semibold text-white transition hover:bg-[#c2410c]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[15px] font-semibold text-white transition hover:bg-[#c2410c]"
             >
               <Play className="h-3.5 w-3.5" /> Start shift
             </button>
@@ -395,15 +395,15 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
               className="w-full max-w-[310px] overflow-hidden rounded-[12px] border border-line bg-[#FFFDF8] shadow-[0_24px_50px_-20px_rgba(15,23,42,0.5)]"
             >
               <div className="border-b border-dashed border-line-strong px-4 pb-3 pt-4 text-center">
-                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-muted/55">Kopi Kalsada POS</p>
-                <p className="mt-1 text-[13px] font-extrabold tracking-[-0.01em] text-ink">SHIFT RECEIPT</p>
-                <p className="mt-0.5 font-mono text-[7.5px] text-muted/50">45-second speed challenge</p>
+                <p className="font-mono text-[14px] uppercase tracking-[0.2em] text-muted/55">Kopi Kalsada POS</p>
+                <p className="mt-1 text-[16px] font-extrabold tracking-[-0.01em] text-ink">SHIFT RECEIPT</p>
+                <p className="mt-0.5 font-mono text-[14px] text-muted/50">45-second speed challenge</p>
               </div>
 
-              <div className="px-4 py-3 font-mono text-[9.5px]">
+              <div className="px-4 py-3 font-mono text-[14px]">
                 <div className="flex items-center justify-between py-0.5">
                   <span className="text-muted/60">Total sales</span>
-                  <span className="text-[13px] font-extrabold text-ink">{peso.format(state.score)}</span>
+                  <span className="text-[16px] font-extrabold text-ink">{peso.format(state.score)}</span>
                 </div>
                 <div className="flex items-center justify-between py-0.5">
                   <span className="text-muted/60">Orders served</span>
@@ -429,7 +429,7 @@ export default function KopiRush({ audio, onHighScore, best = 0 }) {
                 <button
                   type="button"
                   onClick={start}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-full bg-ink py-2 text-[10.5px] font-semibold text-white transition hover:bg-ink-soft"
+                  className="flex flex-1 items-center justify-center gap-1 rounded-full bg-ink py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
                 >
                   <RotateCcw className="h-3 w-3 text-accent" /> Play again
                 </button>

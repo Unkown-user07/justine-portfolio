@@ -49,9 +49,9 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
             <div className="border-b border-line px-5 pb-4 pt-5 sm:px-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="eyebrow text-[9px]">Selected work</p>
-                  <h2 className="mt-1 text-[24px] font-extrabold tracking-[-0.035em] text-ink">Projects</h2>
-                  <p className="mt-1 text-[12px] text-muted">
+                  <p className="eyebrow text-[13px]">Selected work</p>
+                  <h2 className="mt-1 text-[28px] font-extrabold tracking-[-0.035em] text-ink">Projects</h2>
+                  <p className="mt-1 text-[15px] text-muted">
                     {PROJECTS.length} builds · POS, Laravel, Python & browser apps
                   </p>
                 </div>
@@ -75,7 +75,7 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                       type="button"
                       onClick={() => setFilter(item)}
                       aria-pressed={isActive}
-                      className={`relative shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                      className={`relative shrink-0 rounded-full px-3 py-1.5 text-[14px] font-semibold transition-colors ${
                         isActive ? 'text-ink' : 'text-muted hover:text-ink'
                       }`}
                     >
@@ -115,12 +115,12 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                           <button
                             type="button"
                             onClick={() => onSelectProject?.(project)}
-                            className="text-left text-[14px] font-bold leading-snug tracking-[-0.015em] text-ink transition-colors hover:text-accent"
+                            className="text-left text-[17px] font-bold leading-snug tracking-[-0.015em] text-ink transition-colors hover:text-accent"
                             aria-label={`Open case study for ${project.title}`}
                           >
                             {project.title}
                           </button>
-                          <p className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted/75">
+                          <p className="mt-0.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted/75">
                             {project.tagline}
                           </p>
                         </div>
@@ -135,7 +135,7 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                         </a>
                       </div>
 
-                      <p className="mt-2.5 line-clamp-3 text-[12px] leading-relaxed text-muted">{project.description}</p>
+                      <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-muted">{project.description}</p>
 
                       <div className="mt-3 flex flex-wrap items-center gap-1.5">
                         {project.tech.map((tag) => (
@@ -147,7 +147,7 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                         <button
                           type="button"
                           onClick={() => onSelectProject?.(project)}
-                          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold text-ink/70 transition-colors hover:text-accent"
+                          className="inline-flex items-center gap-1.5 font-mono text-[14px] font-semibold text-ink/70 transition-colors hover:text-accent"
                         >
                           Case study
                           <ArrowUpRight className="h-3 w-3" />
@@ -156,7 +156,7 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                           href={resolveLink(project.repo)}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-muted transition-colors hover:text-accent"
+                          className="inline-flex items-center gap-1.5 font-mono text-[14px] font-medium text-muted transition-colors hover:text-accent"
                         >
                           <Github className="h-3.5 w-3.5" />
                           {project.repo ? 'Repository' : 'GitHub profile'}
@@ -173,7 +173,7 @@ export default function ProjectsDrawer({ open, onClose, onSelectProject }) {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-ink-soft"
+                className="flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-[15.5px] font-semibold text-white transition-colors hover:bg-ink-soft"
               >
                 <Github className="h-4 w-4 text-accent" />
                 See everything on GitHub

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Briefcase, FolderGit2, Gamepad2, Home, Layers, Mail, Menu } from 'lucide-react'
+import { Briefcase, Command, FolderGit2, Gamepad2, Home, Layers, Mail, Menu } from 'lucide-react'
 import Sidebar, { SidebarBody } from './components/Sidebar.jsx'
 import Hero from './components/Hero.jsx'
 import StackBar from './components/StackBar.jsx'
@@ -20,7 +20,10 @@ import TechStackSection from './components/TechStackSection.jsx'
 import ExperienceTimeline from './components/ExperienceTimeline.jsx'
 import ContactCTA from './components/ContactCTA.jsx'
 import RecruiterView from './components/RecruiterView.jsx'
+import CommandPalette from './components/CommandPalette.jsx'
+import { useToast } from './components/Toast.jsx'
 import useDialog from './hooks/useDialog.js'
+import { copyText } from './lib/clipboard.js'
 import { NAV_ITEMS, PROFILE } from './data/content.js'
 import { ProfileImage, VerifiedCheck } from './components/ui.jsx'
 
@@ -36,6 +39,10 @@ export default function App() {
   const [recruiterOpen, setRecruiterOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState(null)
   const [skillFilter, setSkillFilter] = useState(null)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [arcadeGame, setArcadeGame] = useState('gridguard')
+  const [projectsGroup, setProjectsGroup] = useState('All')
+  const toast = useToast()
   const reduce = useReducedMotion()
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const menuRef = useDialog(menuOpen, closeMenu)
@@ -131,8 +138,50 @@ export default function App() {
 
   const closeRecruiter = useCallback(() => setRecruiterOpen(false), [])
 
-  const exploreProjects = useCallback(() => handleNavigate({ id: 'projects' }), [handleNavigate])
+  const exploreProjects = useCallback(() => {
+    setSkillFilter(null)
+    setProjectsGroup('Live Deployed')
+    handleNavigate({ id: 'projects' })
+  }, [handleNavigate])
   const playArcade = useCallback(() => handleNavigate({ id: 'arcade' }), [handleNavigate])
+
+  const playGame = useCallback(
+    (gameId) => {
+      setArcadeGame(gameId)
+      handleNavigate({ id: 'arcade' })
+    },
+    [handleNavigate],
+  )
+
+  const copyEmailFromPalette = useCallback(async () => {
+    const copied = await copyText(PROFILE.emailAddress)
+    toast(copied ? 'Email copied to clipboard' : `Copy blocked — ${PROFILE.emailAddress}`)
+  }, [toast])
+
+  // Ctrl / Cmd + K opens the command palette.
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  // Cards track the pointer for the spotlight border glow.
+  useEffect(() => {
+    const onPointerMove = (event) => {
+      const card = event.target instanceof Element ? event.target.closest('.card-surface') : null
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+    }
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onPointerMove)
+  }, [])
 
   return (
     <div className="min-h-svh bg-canvas">
@@ -143,7 +192,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <Sidebar active={active} onNavigate={handleNavigate} />
+      <Sidebar active={active} onNavigate={handleNavigate} onOpenPalette={() => setPaletteOpen(true)} />
 
       {/* Mobile / tablet header */}
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md lg:hidden">
@@ -157,33 +206,44 @@ export default function App() {
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1">
-                <p className="truncate text-[13px] font-extrabold leading-none tracking-[-0.02em] text-ink">
+                <p className="truncate text-[16px] font-extrabold leading-none tracking-[-0.02em] text-ink">
                   {PROFILE.name}
                 </p>
                 <VerifiedCheck className="h-3.5 w-3.5" />
               </div>
-              <p className="mt-1 truncate font-mono text-[10px] leading-none text-muted">{PROFILE.handle}</p>
+              <p className="mt-1 truncate font-mono text-[13.5px] leading-none text-muted">{PROFILE.handle}</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={menuOpen}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink/25"
-          >
-            <Menu className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 font-mono text-[13px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
+            >
+              <Command className="h-3.5 w-3.5" /> K
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink/25"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </header>
 
-      <main id="dashboard" className="lg:pl-[250px]">
+      <main id="dashboard" className="lg:pl-[270px]">
                   <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-4 pb-24 pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:pb-10">
           <Hero
             onContact={openContact}
             onOpenRecruiter={() => setRecruiterOpen(true)}
             onExploreProjects={exploreProjects}
             onPlayArcade={playArcade}
+            onOpenPalette={() => setPaletteOpen(true)}
           />
 
           <StackBar />
@@ -208,11 +268,13 @@ export default function App() {
             onSelectProject={openProjectDetail}
             skillFilter={skillFilter}
             onClearSkill={() => setSkillFilter(null)}
+            group={projectsGroup}
+            onGroupChange={setProjectsGroup}
           />
 
           <HardwareLab />
 
-          <Arcade />
+          <Arcade requestedGame={arcadeGame} onGameHandled={() => setArcadeGame(null)} />
 
           <TechStackSection
             selectedSkill={skillFilter}
@@ -227,10 +289,10 @@ export default function App() {
           <ContactCTA />
 
           <footer className="mt-1 flex flex-col items-center justify-between gap-2 border-t border-line pt-5 sm:flex-row">
-            <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted/70">
+            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/70">
               © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.handle}
             </p>
-            <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted/60">
+            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/60">
               React · Tailwind · Framer Motion
             </p>
           </footer>
@@ -267,7 +329,15 @@ export default function App() {
             transition={{ type: 'spring', stiffness: 340, damping: 34 }}
             className="fixed inset-y-0 left-0 z-50 w-[286px] max-w-[86vw] overflow-y-auto border-r border-line bg-canvas shadow-[24px_0_60px_-30px_rgba(15,23,42,0.3)] focus:outline-none lg:hidden"
           >
-            <SidebarBody active={active} onNavigate={handleNavigate} onClose={closeMenu} />
+            <SidebarBody
+              active={active}
+              onNavigate={handleNavigate}
+              onClose={closeMenu}
+              onOpenPalette={() => {
+                setMenuOpen(false)
+                setPaletteOpen(true)
+              }}
+            />
           </motion.aside>
         )}
       </AnimatePresence>
@@ -287,7 +357,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleNavigate(item)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`flex w-full flex-col items-center gap-1 rounded-[10px] px-1 py-1.5 text-[9px] font-semibold transition-colors ${
+                  className={`flex w-full flex-col items-center gap-1 rounded-[10px] px-1 py-1.5 text-[13px] font-semibold transition-colors ${
                     isActive ? 'text-accent' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -308,6 +378,14 @@ export default function App() {
       />
       <ContactModal open={contactOpen} onClose={closeContact} />
       <RecruiterView open={recruiterOpen} onClose={closeRecruiter} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={(id) => handleNavigate({ id })}
+        onOpenRecruiter={() => setRecruiterOpen(true)}
+        onPlayGame={playGame}
+        onCopyEmail={copyEmailFromPalette}
+      />
     </div>
   )
 }
