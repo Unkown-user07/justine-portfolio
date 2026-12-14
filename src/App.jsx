@@ -5,6 +5,8 @@ import WorksShowcase from './components/WorksShowcase.jsx'
 import Arcade from './components/Arcade.jsx'
 import ExperienceTimeline from './components/ExperienceTimeline.jsx'
 import TechStackSection from './components/TechStackSection.jsx'
+import Terminal from './components/Terminal.jsx'
+import GitHubTelemetry from './components/GitHubTelemetry.jsx'
 import ContactCTA from './components/ContactCTA.jsx'
 import ContactModal from './components/ContactModal.jsx'
 import ProjectDetail from './components/ProjectDetail.jsx'
@@ -130,6 +132,8 @@ export default function App() {
 
           <Arcade requestedGame={arcadeGame} onGameHandled={() => setArcadeGame(null)} />
 
+          <Terminal />
+
           <ExperienceTimeline />
 
           <TechStackSection
@@ -139,6 +143,8 @@ export default function App() {
             onViewProjects={() => handleNavigate('work')}
             onViewTimeline={() => handleNavigate('experience')}
           />
+
+          <GitHubTelemetry />
 
           <ContactCTA />
 

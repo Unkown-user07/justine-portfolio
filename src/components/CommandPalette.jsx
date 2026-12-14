@@ -17,6 +17,7 @@ const SECTION_ITEMS = [
   { id: 'home', label: 'Overview', hint: 'Hero and summary' },
   { id: 'work', label: 'Work', hint: 'Live systems and case studies' },
   { id: 'arcade', label: 'Arcade', hint: 'Three playable mini games' },
+  { id: 'terminal', label: 'Terminal', hint: 'Interactive developer CLI' },
   { id: 'experience', label: 'Experience', hint: 'Work, study and EIM certification' },
   { id: 'stack', label: 'Tech Stack', hint: 'Skills and matching projects' },
   { id: 'contact', label: 'Contact', hint: 'Hiring details and copy buttons' },
