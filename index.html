@@ -3,13 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Justine Dave V. Aguirre — Full Stack Software Developer</title>
+    <title>Justine.dev — Full-Stack Developer &amp; EIM Solar Technician</title>
     <meta
       name="description"
       content="Portfolio of Justine Dave V. Aguirre (@Unkown-user07): full stack software developer for web, desktop and mobile, plus electrical/solar systems technician based in Davao Del Sur, Philippines."
     />
     <meta name="author" content="Justine Dave V. Aguirre" />
-    <meta name="theme-color" content="#F8F7F3" />
+    <meta name="theme-color" content="#0B1120" />
+    <script>
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('justine-theme')
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark'
+        } catch {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
     <link rel="canonical" href="https://github.com/Unkown-user07/justine-portfolio" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%picture.jpg" />

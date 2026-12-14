@@ -1,213 +1,193 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ClipboardCopy,
-  Download,
-  FileText,
-  Gamepad2,
-  MapPin,
-  RadioTower,
-  Send,
-  Wrench,
-} from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, FileText, MapPin, Mouse } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
-import { buildAtsText } from '../lib/ats.js'
-import { copyText } from '../lib/clipboard.js'
-import { useToast } from './Toast.jsx'
+import { ProfileImage } from './ui.jsx'
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.08 } },
-}
+const MARQUEE = 'JUSTINE DAVE • FULL-STACK DEVELOPER • EIM SOLAR TECHNICIAN • '
 
-const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
-}
-
-const MODES = {
-  engineer: {
-    id: 'engineer',
-    label: 'Full-Stack Engineer',
-    icon: RadioTower,
-    headline: 'Ship systems that keep running.',
-    summary:
-      'I build full-stack web apps for real operations: POS terminals, inventory control, billing portals, campus feedback and youth governance. Two of them run live in production today.',
-    chips: ['Laravel', 'React', 'Next.js', 'PHP', 'MySQL', 'Python'],
-    proof: '2 live deployments · 8 shipped systems',
+const DISCIPLINES = {
+  software: {
+    id: 'software',
+    label: 'Software Engineering',
+    note: 'Laravel, React, Next.js and Python systems — two running live in production.',
   },
-  technician: {
-    id: 'technician',
-    label: 'EIM Solar Technician',
-    icon: Wrench,
-    headline: 'Wire it right the first time.',
-    summary:
-      'EIM-certified electrical and solar technician doing contract work in Davao Del Sur: PEC-compliant wiring, panel boards, off-grid and hybrid solar setups, plus multimeter fault tracing.',
-    chips: ['PEC wiring', 'Solar PV', 'Panel boards', 'Load testing', 'Fault tracing'],
-    proof: 'EIM certified 2024 · contract work 2025 – present',
+  solar: {
+    id: 'solar',
+    label: 'EIM / Solar Systems',
+    note: 'PEC-compliant wiring, panel boards, off-grid and hybrid solar, plus fault tracing.',
   },
 }
 
-const baseButton =
-  'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors'
-
-export default function Hero({ onOpenRecruiter, onExploreProjects, onPlayArcade, onContact, onOpenPalette }) {
+export default function Hero({ onExploreWork, onOpenAts }) {
   const reduce = useReducedMotion()
-  const toast = useToast()
-  const [mode, setMode] = useState(MODES.engineer)
-  const variants = reduce ? undefined : container
-  const child = reduce ? undefined : item
+  const [discipline, setDiscipline] = useState(DISCIPLINES.software)
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const frameRef = useRef(null)
 
-  const copyCv = async () => {
-    const copied = await copyText(buildAtsText())
-    toast(copied ? 'ATS plain-text CV copied' : 'Copy blocked — open the ATS Recruiter View')
+  const handleTilt = (event) => {
+    if (reduce) return
+    const rect = frameRef.current?.getBoundingClientRect()
+    if (!rect) return
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    setTilt({ x: py * -6, y: px * 8 })
   }
 
   return (
-    <motion.section
+    <section
       id="home"
-      variants={variants}
-      initial={reduce ? undefined : 'hidden'}
-      animate={reduce ? undefined : 'show'}
-      className="scroll-mt-24"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28"
     >
-      <motion.div variants={child} className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-emerald-800">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:hidden" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Available for Full-Stack &amp; Technical Roles
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
-          {PROFILE.locationShort}
-        </span>
-        <button
-          type="button"
-          onClick={onOpenPalette}
-          className="ml-auto inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-3 py-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-ink transition hover:border-accent/50 hover:text-accent"
-        >
-          Quick Jump <span className="rounded border border-line bg-canvas px-1.5 py-0.5">⌘K</span>
-        </button>
-      </motion.div>
+      {/* Studio glow behind the portrait */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.28),transparent_65%)] blur-2xl sm:h-[680px] sm:w-[680px]"
+      />
 
-      <div className="mt-5 grid gap-7 xl:grid-cols-[1.15fr_0.85fr] xl:items-start xl:gap-10">
-        <div>
-          {/* Dual-discipline switcher */}
-          <motion.div
-            variants={child}
-            role="tablist"
-            aria-label="Choose a discipline"
-            className="inline-flex rounded-full border border-line bg-white p-1"
+      {/* Oversized kinetic outline marquee */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[42%] z-0 -translate-y-1/2 select-none overflow-hidden"
+      >
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <span
+              key={copy}
+              className="marquee-outline shrink-0 whitespace-nowrap pr-6 text-6xl font-black tracking-tight md:text-8xl"
+            >
+              {MARQUEE}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Centered portrait stage */}
+      <div className="relative z-10 flex flex-1 items-center justify-center py-6">
+        <motion.div
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+        >
+          <div
+            ref={frameRef}
+            onPointerMove={handleTilt}
+            onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+            className="glass-panel portrait-glow rounded-[30px] p-2 transition-transform duration-300 ease-out"
+            style={{
+              transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            }}
           >
-            {Object.values(MODES).map((entry) => {
-              const Icon = entry.icon
-              const active = mode.id === entry.id
+            <div className="relative h-[min(52vh,460px)] w-[min(68vw,300px)] overflow-hidden rounded-[24px] bg-canvas sm:h-[min(56vh,520px)] sm:w-[min(34vw,340px)]">
+              <ProfileImage
+                alt={`Portrait of ${PROFILE.name}`}
+                loading="eager"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1120]/55 via-transparent to-transparent"
+              />
+              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-white/85">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Open to work
+                </span>
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/60">PH · UTC+8</span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom row: role block, scroll cue */}
+      <div className="relative z-20 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-[560px]">
+          <p className="flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-500">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            Available for work
+          </p>
+          <h1 className="mt-2 text-balance text-[clamp(2.4rem,5.4vw,4.2rem)] font-black leading-[0.98] tracking-[-0.05em] text-ink">
+            Full-Stack Developer
+            <span className="text-accent"> &amp; </span>
+            Solar Tech
+          </h1>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {Object.values(DISCIPLINES).map((entry) => {
+              const isActive = discipline.id === entry.id
               return (
                 <button
                   key={entry.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setMode(entry)}
-                  className={`relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[14px] font-semibold transition-colors ${
-                    active ? 'text-ink' : 'text-muted hover:text-ink'
+                  onClick={() => setDiscipline(entry)}
+                  aria-pressed={isActive}
+                  className={`rounded-full border px-3 py-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                    isActive
+                      ? 'border-accent bg-accent text-white'
+                      : 'border-line-strong bg-white/50 text-muted hover:border-accent/50 hover:text-ink'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="hero-mode-pill"
-                      className="absolute inset-0 rounded-full bg-accent-soft ring-1 ring-accent/30"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  <Icon className={`relative h-4 w-4 ${active ? 'text-accent' : ''}`} />
-                  <span className="relative">{entry.label}</span>
+                  {entry.label}
                 </button>
               )
             })}
-          </motion.div>
-
-          <motion.h1
-            variants={child}
-            className="mt-4 text-balance text-[clamp(2.4rem,5.6vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink"
-          >
-            {mode.headline}
-          </motion.h1>
-
-          <motion.p variants={child} className="mt-4 max-w-[600px] text-[17px] leading-relaxed text-muted">
-            {mode.summary}
-          </motion.p>
-
-          <motion.div variants={child} className="mt-4 flex flex-wrap items-center gap-2">
-            {mode.chips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border border-line bg-white/70 px-2.5 py-1 font-mono text-[13px] font-medium text-ink/75"
-              >
-                {chip}
-              </span>
-            ))}
-          </motion.div>
-          <motion.p variants={child} className="mt-2.5 font-mono text-[13px] uppercase tracking-[0.06em] text-accent">
-            {mode.proof}
-          </motion.p>
-        </div>
-
-        <motion.div variants={child} className="flex shrink-0 flex-col gap-2.5 xl:pt-1">
-          <button
-            type="button"
-            onClick={onExploreProjects}
-            className={`${baseButton} justify-center bg-ink text-white shadow-[0_10px_24px_-10px_rgba(24,24,27,0.6)] hover:bg-ink-soft`}
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none" />
-            Live Systems <ArrowRight className="h-4 w-4 text-accent" />
-          </button>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={onPlayArcade}
-              className={`${baseButton} justify-center border border-line-strong bg-white text-ink hover:border-ink/25`}
-            >
-              <Gamepad2 className="h-4 w-4 text-accent" /> Play Arcade
-            </button>
-            <button
-              type="button"
-              onClick={onOpenRecruiter}
-              className={`${baseButton} justify-center border border-accent/30 bg-accent-soft text-ink hover:border-accent/60`}
-            >
-              <FileText className="h-4 w-4 text-accent" /> ATS CV
-            </button>
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
+          <p className="mt-2.5 max-w-[480px] text-[16px] leading-relaxed text-muted">{discipline.note}</p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted">
+              <MapPin className="h-3.5 w-3.5 text-accent" /> {PROFILE.locationShort}
+            </span>
+            <button
+              type="button"
+              onClick={onOpenAts}
+              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
+            >
+              <FileText className="h-3.5 w-3.5" /> ATS CV
+            </button>
             <a
               href={PROFILE.resume}
               download={PROFILE.resumeName}
-              className={`${baseButton} justify-center border border-line-strong bg-white text-ink hover:border-ink/25`}
+              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
             >
-              <Download className="h-4 w-4 text-accent" /> Download PDF
+              <Download className="h-3.5 w-3.5" /> PDF
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-muted transition hover:text-accent"
+            >
+              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <button
               type="button"
-              onClick={copyCv}
-              className={`${baseButton} justify-center border border-line-strong bg-white text-ink hover:border-ink/25`}
+              onClick={onExploreWork}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/50 px-3.5 py-1.5 text-[14px] font-bold text-ink transition hover:border-accent/60 hover:text-accent"
             >
-              <ClipboardCopy className="h-4 w-4 text-accent" /> Copy ATS text
+              View Work
+              <ArrowDown className="h-4 w-4 text-accent transition-transform group-hover:translate-y-0.5" />
             </button>
           </div>
-          <button
-            type="button"
-            onClick={onContact}
-            className="group mt-1 inline-flex items-center justify-center gap-1.5 rounded-full py-1 text-[14px] font-semibold text-muted transition-colors hover:text-accent"
-          >
-            <Send className="h-4 w-4" /> Hire me / get in touch
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </button>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+
+      {/* Bottom-center scroll cue, clear of the quick-chat button. */}
+      <button
+        type="button"
+        onClick={onExploreWork}
+        aria-label="Scroll to work"
+        className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-muted transition-colors hover:text-accent md:flex"
+      >
+        <span className="grid h-9 w-6 place-items-start justify-center rounded-full border border-line-strong pt-1.5">
+          <Mouse className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" />
+        </span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em]">Scroll</span>
+      </button>
+    </section>
   )
 }

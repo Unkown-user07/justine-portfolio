@@ -79,7 +79,7 @@ function ProjectCard({ project, index, onSelectProject }) {
               onClick={() => onSelectProject?.(project)}
               className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-ink-soft"
             >
-              Inspect System
+              Inspect Architecture &amp; Code
               <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </button>
             {project.live && (
@@ -89,7 +89,7 @@ function ProjectCard({ project, index, onSelectProject }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-2 text-[14px] font-semibold text-emerald-800 transition hover:border-emerald-500"
               >
-                <ExternalLink className="h-3.5 w-3.5" /> Live app
+                <ExternalLink className="h-3.5 w-3.5" /> Open Live App
               </a>
             )}
             <a
@@ -156,15 +156,15 @@ export default function WorksShowcase({
   }
 
   return (
-    <section id="projects" aria-labelledby="works-title" className="scroll-mt-24">
+    <section id="work" aria-labelledby="works-title" className="scroll-mt-28">
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow text-[13px]">Selected works</p>
+          <p className="eyebrow text-[13px]">Selected work · Live systems</p>
           <h2
             id="works-title"
             className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
           >
-            Systems I&apos;ve shipped
+            Work that runs in production
           </h2>
           <p className="mt-1.5 max-w-[520px] text-[15.5px] leading-relaxed text-muted">
             Two systems run live in production: DSSC Feedback Consolidator on Render and SK Management System on Vercel.

@@ -15,7 +15,7 @@ import { PROFILE } from '../data/content.js'
 
 const SECTION_ITEMS = [
   { id: 'home', label: 'Overview', hint: 'Hero and summary' },
-  { id: 'projects', label: 'Projects', hint: 'Live systems and case studies' },
+  { id: 'work', label: 'Work', hint: 'Live systems and case studies' },
   { id: 'arcade', label: 'Arcade', hint: 'Three playable mini games' },
   { id: 'experience', label: 'Experience', hint: 'Work, study and EIM certification' },
   { id: 'stack', label: 'Tech Stack', hint: 'Skills and matching projects' },
