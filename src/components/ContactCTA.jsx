@@ -103,7 +103,7 @@ export default function ContactCTA() {
               <span className="h-2 w-2 rounded-full bg-emerald-400" /> Open to hire · full-stack and technical roles
             </p>
             <p className="mt-3 max-w-[440px] text-base leading-relaxed text-white/85">
-              Open to freelance builds, full-time roles, and electrical/solar work around Davao Del Sur. Tell me what
+              Open to freelance builds, full-time roles, and electrical/solar work around San Vicente, Matanao, Davao del Sur. Tell me what
               needs to exist — I&apos;ll tell you how I&apos;d ship it.
             </p>
 

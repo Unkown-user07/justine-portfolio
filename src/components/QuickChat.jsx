@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, Copy, Loader2, Mail, MessageCircle, Phone, Send, X } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
@@ -10,6 +10,7 @@ const EMPTY = { name: '', email: '', projectType: 'Full-Stack Web Application', 
 
 export default function QuickChat() {
   const [open, setOpen] = useState(false)
+  const rootRef = useRef(null)
   const [values, setValues] = useState(EMPTY)
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -21,8 +22,15 @@ export default function QuickChat() {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    const onPointerDown = (event) => {
+      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false)
+    }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [open])
 
   const copy = async (value, label) => {
@@ -53,7 +61,7 @@ export default function QuickChat() {
     'w-full rounded-[10px] border border-line bg-canvas px-2.5 py-2 text-sm text-ink outline-none transition placeholder:text-muted/75 focus:border-accent/60'
 
   return (
-    <div className="fixed bottom-4 right-4 z-[45] sm:bottom-6 sm:right-6">
+    <div ref={rootRef} className="fixed bottom-4 right-4 z-[45] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div

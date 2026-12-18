@@ -16,7 +16,7 @@ export const PROFILE = {
   roleShort: 'Full-Stack Software Developer • EIM-Certified Electrical & Solar Technician',
   availability: 'Open to full-time roles, freelance builds and contract electrical work',
   location: 'San Vicente, Matanao, Davao Del Sur, Philippines',
-  locationShort: 'Matanao, Davao Del Sur, Philippines',
+  locationShort: 'San Vicente, Matanao, Davao del Sur, Philippines',
   github: GITHUB_URL,
   email: `mailto:${EMAIL}`,
   emailAddress: EMAIL,
@@ -24,7 +24,7 @@ export const PROFILE = {
   phoneHref: `tel:${PHONE.replace(/[^\d+]/g, '')}`,
   avatar: `${import.meta.env.BASE_URL}picture.jpg`,
   avatarFallback: 'https://github.com/Unkown-user07.png?size=176',
-  resume: './justine_Resume_v3.pdf',
+  resume: `${import.meta.env.BASE_URL}justine_Resume_v3.pdf`,
   resumeName: 'Justine_Dave_Aguirre_Resume.pdf',
   // Verified fallbacks, used when the GitHub API is offline or rate-limited.
   stats: { repos: 7, followers: 0, contributions: 31 },
@@ -486,7 +486,7 @@ export const TIMELINE = [
     id: 'technician',
     period: '2025 – Present',
     title: 'Electrical & Solar Wiring Technician',
-    org: 'Contract · Davao Del Sur, Philippines',
+    org: 'Contract · San Vicente, Matanao, Davao del Sur, Philippines',
     kind: 'work',
     summary: 'Hands-on field work on residential and small commercial power systems.',
     duties: [
@@ -531,7 +531,7 @@ export const BUILD_LOG = [
     title: 'Electrical & Solar Wiring Technician',
     when: '2025–Present',
     description:
-      'Contract electrical & solar wiring work in Davao Del Sur: PEC-compliant wiring, panel board assembly, off-grid and hybrid solar setups, and multimeter diagnostics.',
+      'Contract electrical & solar wiring work in San Vicente, Matanao, Davao del Sur: PEC-compliant wiring, panel board assembly, off-grid and hybrid solar setups, and multimeter diagnostics.',
     tags: ['Electrical', 'Solar'],
     color: 'bg-amber-500',
   },

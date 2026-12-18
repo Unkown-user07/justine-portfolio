@@ -115,7 +115,7 @@ export default function TechStackSection({
 
                 {isFieldSkill ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-muted/90">
-                    Contract solar and electrical work across Davao Del Sur — see the duties in the experience timeline.
+                    Contract solar and electrical work across San Vicente, Matanao, Davao del Sur — see the duties in the experience timeline.
                   </p>
                 ) : matches.length > 0 ? (
                   <ul className="mt-1.5 space-y-1">

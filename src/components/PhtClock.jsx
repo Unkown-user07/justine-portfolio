@@ -32,7 +32,7 @@ export default function PhtClock({ className = '' }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
       </span>
-      <span>Bansalan / Davao Del Sur, PH · Active</span>
+      <span>San Vicente, Matanao, Davao del Sur · Online</span>
       <span aria-hidden>·</span>
       <time dateTime={now.toISOString()} className="tabular-nums text-ink/85">
         {formatPht(now)} PHT

@@ -83,6 +83,7 @@ export default function Terminal() {
       return [
         ...print(`${PROFILE.name} — ${PROFILE.role}`),
         ...print('BSIT at Davao Del Sur State College · EIM certified (2024)'),
+        ...print('San Vicente, Matanao, Davao del Sur, Philippines'),
         ...print('Builds Laravel, React, Next.js and Python systems, and wires PEC-compliant solar.'),
         ...print('Two live deployments in production today.', 'muted'),
       ]
@@ -154,6 +155,7 @@ export default function Terminal() {
             Phone: <a href={PROFILE.phoneHref} className={LINK}>{PROFILE.phone}</a>
           </span>,
         ),
+        ...print('Location: San Vicente, Matanao, Davao del Sur, Philippines'),
         ...print(
           <span>
             GitHub:{' '}
