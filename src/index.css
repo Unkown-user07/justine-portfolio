@@ -216,6 +216,17 @@
   }
 }
 
+/* Anchor jumps land clear of the floating sticky navbar. */
+#home,
+#work,
+#arcade,
+#experience,
+#stack,
+#terminal,
+#contact {
+  scroll-margin-top: 104px;
+}
+
 @layer utilities {
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
@@ -312,6 +323,10 @@
   .marquee-track:hover {
     animation-play-state: paused;
   }
+  .marquee-track-reverse {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
   .marquee-outline {
     color: transparent;
     -webkit-text-stroke: 1.5px var(--palette-ink);
@@ -322,7 +337,30 @@
     opacity: 0.2;
   }
 
-  /* Scroll-reveal entrance. Reveal.jsx toggles .is-visible via IntersectionObserver. */
+  /* ScrollReveal entrance: transform + opacity only, fade/lift once into view. */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+
+  /* Legacy reveal class kept for any older markup using Reveal.jsx. */
   .reveal {
     opacity: 0;
     transform: translateY(22px);

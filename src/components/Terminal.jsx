@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronRight, TerminalSquare } from 'lucide-react'
 import { LIVE_PROJECTS, PROFILE, PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
+import ScrollReveal from './ScrollReveal.jsx'
 
 const PROMPT = 'justine@davao-dev:~$'
 
@@ -236,7 +237,8 @@ export default function Terminal() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[20px] border border-[#24304A] bg-[#0B1120] shadow-[0_26px_70px_-34px_rgba(0,0,0,0.8)]">
+      <ScrollReveal delay={70}>
+        <div className="overflow-hidden rounded-[20px] border border-[#24304A] bg-[#0B1120] shadow-[0_26px_70px_-34px_rgba(0,0,0,0.8)]">
         <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]" />
@@ -254,7 +256,7 @@ export default function Terminal() {
         <div
           ref={outputRef}
           onClick={() => inputRef.current?.focus()}
-          className="h-[340px] cursor-text overflow-y-auto px-4 py-3.5 sm:h-[360px]"
+          className="h-[340px] cursor-text overflow-y-auto overscroll-contain px-4 py-3.5 sm:h-[360px]"
           aria-live="polite"
         >
           <Line tone="muted">Justine.dev developer console — type &quot;help&quot; to start.</Line>
@@ -299,7 +301,8 @@ export default function Terminal() {
             </button>
           ))}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   )
 }

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Github, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { PROJECTS, PROJECT_GROUPS, resolveLink } from '../data/content.js'
 import { projectUsesSkill } from '../lib/skills.js'
+import ScrollReveal from './ScrollReveal.jsx'
 import { TechTag } from './ui.jsx'
 
 function ProjectCard({ project, index, onSelectProject }) {
@@ -11,12 +12,8 @@ function ProjectCard({ project, index, onSelectProject }) {
   return (
     <motion.article
       layout
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       whileHover={reduce ? undefined : { y: -4 }}
-      className="card-surface card-hover group flex min-w-0 flex-col overflow-hidden"
+      className="card-surface card-hover group flex h-full min-w-0 flex-col overflow-hidden"
     >
       <div
         aria-hidden
@@ -254,13 +251,13 @@ export default function WorksShowcase({
           </div>
         )}
 
-        <motion.div layout className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {projects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} onSelectProject={onSelectProject} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project, index) => (
+            <ScrollReveal key={project.id} delay={Math.min(index, 5) * 65} className="h-full">
+              <ProjectCard project={project} index={index} onSelectProject={onSelectProject} />
+            </ScrollReveal>
+          ))}
+        </div>
 
         {projects.length === 0 && (
           <div className="mt-4 flex flex-col items-center justify-center rounded-[14px] border border-dashed border-line-strong bg-[#FAF7F1] px-5 py-12 text-center">

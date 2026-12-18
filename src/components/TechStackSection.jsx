@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Wrench } from 'lucide-react'
 import { PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import { projectsForSkill } from '../lib/skills.js'
+import ScrollReveal from './ScrollReveal.jsx'
 import { TechIcon } from './ui.jsx'
 
 export default function TechStackSection({
@@ -36,33 +37,35 @@ export default function TechStackSection({
             {STACK.length} skills in {STACK_GROUPS.length} groups · click to inspect
           </p>
           <div className="mt-2.5 space-y-3">
-            {STACK_GROUPS.map((group) => (
-              <div key={group} role="group" aria-label={group}>
-                <p className="px-1 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-muted/70">
-                  {group}
-                </p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {STACK.filter((entry) => entry.group === group).map((item) => {
-                    const active = selectedSkill === item.name
-                    return (
-                      <button
-                        key={item.name}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => onSelectSkill(active ? null : item.name)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[13.5px] font-medium transition-all duration-200 ${
-                          active
-                            ? 'border-ink bg-ink text-white shadow-[0_6px_16px_-10px_rgba(24,24,27,0.8)]'
-                            : 'border-line bg-[#FAF7F1] text-ink/75 hover:border-accent/45 hover:bg-accent-soft hover:text-ink'
-                        }`}
-                      >
-                        <TechIcon name={item.name} />
-                        {item.name}
-                      </button>
-                    )
-                  })}
+            {STACK_GROUPS.map((group, index) => (
+              <ScrollReveal key={group} delay={Math.min(index, 4) * 70}>
+                <div role="group" aria-label={group}>
+                  <p className="px-1 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-muted/70">
+                    {group}
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {STACK.filter((entry) => entry.group === group).map((item) => {
+                      const active = selectedSkill === item.name
+                      return (
+                        <button
+                          key={item.name}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => onSelectSkill(active ? null : item.name)}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[13.5px] font-medium transition-all duration-200 ${
+                            active
+                              ? 'border-ink bg-ink text-white shadow-[0_6px_16px_-10px_rgba(24,24,27,0.8)]'
+                              : 'border-line bg-[#FAF7F1] text-ink/75 hover:border-accent/45 hover:bg-accent-soft hover:text-ink'
+                          }`}
+                        >
+                          <TechIcon name={item.name} />
+                          {item.name}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 

@@ -1,13 +1,48 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, ChevronDown, GraduationCap, Zap } from 'lucide-react'
 import { TIMELINE } from '../data/content.js'
+import ScrollReveal from './ScrollReveal.jsx'
 
 const ICONS = { work: Zap, education: GraduationCap, certification: BadgeCheck }
 
 export default function ExperienceTimeline() {
   const [open, setOpen] = useState('technician')
   const reduce = useReducedMotion()
+  const trackRef = useRef(null)
+  const fillRef = useRef(null)
+
+  // Progressive scroll-drawn timeline line: scaleY only, rAF + passive scroll.
+  useEffect(() => {
+    if (reduce) {
+      if (fillRef.current) fillRef.current.style.transform = 'scaleY(1)'
+      return undefined
+    }
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const node = trackRef.current
+      if (!node || !fillRef.current) return
+      const rect = node.getBoundingClientRect()
+      const vh = window.innerHeight || 1
+      const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.32)))
+      fillRef.current.style.transform = `scaleY(${progress.toFixed(4)})`
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onScroll) : null
+    observer?.observe(trackRef.current)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      observer?.disconnect()
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [reduce])
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
@@ -25,12 +60,23 @@ export default function ExperienceTimeline() {
         </p>
       </div>
 
-      <div className="relative ml-2.5 border-l border-line pl-5 sm:ml-3 sm:pl-7">
-        {TIMELINE.map((item) => {
+      <div ref={trackRef} className="relative ml-2.5 border-l border-line pl-5 sm:ml-3 sm:pl-7">
+        <div
+          ref={fillRef}
+          aria-hidden
+          className="pointer-events-none absolute -left-[1px] top-0 h-full w-[2px] origin-top rounded-full bg-gradient-to-b from-accent via-amber-400 to-amber-300 will-change-transform"
+          style={{ transform: 'scaleY(0)' }}
+        />
+        {TIMELINE.map((item, index) => {
           const Icon = ICONS[item.kind]
           const expanded = open === item.id
           return (
-            <div key={item.id} className="relative pb-3 last:pb-0">
+            <ScrollReveal
+              key={item.id}
+              delay={Math.min(index, 4) * 70}
+              className="relative pb-3 last:pb-0"
+            >
+              <div className="relative">
               <span
                 aria-hidden
                 className={`absolute -left-[33px] top-4 grid h-4 w-4 place-items-center rounded-full border-2 border-canvas sm:-left-[41px] ${
@@ -98,9 +144,10 @@ export default function ExperienceTimeline() {
                       </ul>
                     </motion.div>
                   )}
-                </AnimatePresence>
+                                  </AnimatePresence>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           )
         })}
       </div>

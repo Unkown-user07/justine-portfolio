@@ -14,14 +14,16 @@ import RecruiterView from './components/RecruiterView.jsx'
 import CommandPalette from './components/CommandPalette.jsx'
 import QuickChat from './components/QuickChat.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
-import Reveal from './components/Reveal.jsx'
+import ScrollReveal from './components/ScrollReveal.jsx'
+import SectionRail from './components/SectionRail.jsx'
+import BackToTop from './components/BackToTop.jsx'
 import PhtClock from './components/PhtClock.jsx'
 import { useToast } from './components/Toast.jsx'
 import useTheme from './hooks/useTheme.js'
 import { copyText } from './lib/clipboard.js'
 import { PROFILE } from './data/content.js'
 
-const SECTIONS = ['home', 'work', 'arcade', 'experience', 'stack', 'contact']
+const SECTIONS = ['home', 'work', 'arcade', 'experience', 'stack', 'terminal', 'contact']
 
 export default function App() {
   const [active, setActive] = useState('home')
@@ -129,27 +131,25 @@ export default function App() {
         <Hero onExploreWork={() => handleNavigate('work')} onOpenAts={() => setRecruiterOpen(true)} />
 
         <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-4 pb-20 sm:gap-20 sm:px-6 lg:px-8">
-          <Reveal>
+          <ScrollReveal>
             <WorksShowcase
               onSelectProject={setSelectedProject}
               skillFilter={skillFilter}
               onClearSkill={() => setSkillFilter(null)}
             />
-          </Reveal>
+          </ScrollReveal>
 
-          <Reveal>
+          <ScrollReveal>
             <Arcade requestedGame={arcadeGame} onGameHandled={() => setArcadeGame(null)} />
-          </Reveal>
+          </ScrollReveal>
 
-          <Reveal>
-            <Terminal />
-          </Reveal>
+          <Terminal />
 
-          <Reveal>
+          <ScrollReveal>
             <ExperienceTimeline />
-          </Reveal>
+          </ScrollReveal>
 
-          <Reveal>
+          <ScrollReveal>
             <TechStackSection
               selectedSkill={skillFilter}
               onSelectSkill={setSkillFilter}
@@ -157,15 +157,15 @@ export default function App() {
               onViewProjects={() => handleNavigate('work')}
               onViewTimeline={() => handleNavigate('experience')}
             />
-          </Reveal>
+          </ScrollReveal>
 
-          <Reveal>
+          <ScrollReveal>
             <GitHubTelemetry />
-          </Reveal>
+          </ScrollReveal>
 
-          <Reveal>
+          <ScrollReveal>
             <ContactCTA />
-          </Reveal>
+          </ScrollReveal>
 
           <footer className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 pb-20 sm:pb-6 lg:flex-row lg:flex-wrap">
             <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/70">
@@ -179,6 +179,8 @@ export default function App() {
         </div>
       </main>
 
+      <SectionRail active={active} onNavigate={handleNavigate} />
+      <BackToTop />
       <QuickChat />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <ProjectDetail
