@@ -39,7 +39,7 @@ export default function CredentialsCard({ className = '' }) {
           />
           <div className="relative flex flex-col items-center">
             <span className="font-mono text-[21px] font-bold leading-none tracking-[-0.04em] text-white">JA</span>
-            <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.28em] text-white/45">dev</span>
+            <span className="mt-1 font-mono text-sm uppercase tracking-[0.28em] text-white/75">dev</span>
             <BadgeCheck className="mt-1 h-3 w-3 text-accent" />
           </div>
 
@@ -56,7 +56,7 @@ export default function CredentialsCard({ className = '' }) {
       </div>
 
       <div className="mt-3 flex flex-col items-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 font-mono text-[13.5px] font-medium tracking-wide text-white shadow-[0_6px_16px_-8px_rgba(20,30,48,0.7)]">
+        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 font-mono text-sm font-medium tracking-wide text-white shadow-[0_6px_16px_-8px_rgba(20,30,48,0.7)]">
           <span className="h-1 w-1 rounded-full bg-accent" />
           {CREDENTIAL_BADGE}
         </span>
@@ -74,8 +74,8 @@ export default function CredentialsCard({ className = '' }) {
                 <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
               </span>
               <span className="min-w-0">
-                <span className="block text-[14px] font-bold leading-snug text-ink">{credential.title}</span>
-                <span className="mt-0.5 block font-mono text-[12.5px] leading-snug text-muted/75">
+                <span className="block text-sm font-bold leading-snug text-ink">{credential.title}</span>
+                <span className="mt-0.5 block font-mono text-sm leading-snug text-muted/85">
                   {credential.detail}
                 </span>
               </span>

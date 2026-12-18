@@ -14,7 +14,26 @@ const LINKS = [
 
 export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, theme, onToggleTheme, onOpenContact }) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const reduce = useReducedMotion()
+
+  // Frosted opaque bar + hairline border once the page starts scrolling.
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setScrolled(window.scrollY > 8)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   // Escape closes the mobile navigation drawer.
   useEffect(() => {
@@ -33,7 +52,13 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[background-color,border-color,box-shadow] duration-300 sm:px-5 sm:pt-4 ${
+        scrolled
+          ? 'border-b border-line bg-canvas/90 shadow-[0_10px_30px_-26px_rgba(0,0,0,0.55)] backdrop-blur-md'
+          : 'border-b border-transparent'
+      }`}
+    >
       <div className="glass-panel mx-auto flex max-w-[1240px] items-center gap-2 rounded-full px-2.5 py-2 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.65)] sm:gap-3 sm:px-4">
         <button
           type="button"
@@ -46,7 +71,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
           </span>
           <span className="leading-none">
             <span className="block text-[17px] font-extrabold tracking-[-0.03em] text-ink">Justine.dev</span>
-            <span className="mt-1 hidden font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:block">
+            <span className="mt-1 hidden font-mono text-sm uppercase tracking-[0.12em] text-muted sm:block">
               Full-stack · solar
             </span>
           </span>
@@ -62,7 +87,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
                     type="button"
                     onClick={() => go(item)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative rounded-full px-3 py-2 font-mono text-[13px] font-semibold uppercase tracking-[0.09em] transition-colors ${
+                    className={`relative rounded-full px-3 py-2 font-mono text-sm font-semibold uppercase tracking-[0.09em] transition-colors ${
                       isActive ? 'text-ink' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -85,7 +110,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
           <button
             type="button"
             onClick={onOpenPalette}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/60 px-2.5 font-mono text-[13px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/60 px-2.5 font-mono text-sm font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
             aria-label="Open command palette"
           >
             <Command className="h-3.5 w-3.5" />
@@ -117,7 +142,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
           <button
             type="button"
             onClick={onOpenContact}
-            className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-[14px] font-bold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.95)] transition hover:bg-[#D97706] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.95)] transition hover:bg-[#D97706] sm:inline-flex"
           >
             Hire Me <ArrowUpRight className="h-4 w-4" />
           </button>
@@ -151,11 +176,11 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
                 onClick={() => go(item)}
                 className="flex items-center justify-between rounded-[12px] px-3.5 py-3 text-left text-[15px] font-semibold text-ink transition hover:bg-accent-soft"
               >
-                <span className="font-mono text-[13px] uppercase tracking-[0.1em]">{item.label}</span>
+                <span className="font-mono text-sm uppercase tracking-[0.1em]">{item.label}</span>
                 {item.id === 'ats' ? (
                   <FileText className="h-4 w-4 text-accent" />
                 ) : (
-                  <ArrowUpRight className="h-4 w-4 text-muted/60" />
+                  <ArrowUpRight className="h-4 w-4 text-muted/85" />
                 )}
               </button>
             ))}

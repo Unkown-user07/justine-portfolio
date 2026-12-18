@@ -34,16 +34,16 @@ export default function WhatIBuild({ onOpenProjects, className = '' }) {
                 transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                 className="group flex w-full items-center gap-2.5 rounded-[10px] border border-transparent px-2 py-[7px] text-left transition-colors hover:border-accent/15 hover:bg-accent-soft/70"
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#F5F2EB] text-ink/70 transition-colors group-hover:bg-white group-hover:text-accent">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#F5F2EB] text-ink/85 transition-colors group-hover:bg-white group-hover:text-accent">
                   <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-semibold leading-tight text-ink">{service.title}</span>
-                  <span className="mt-0.5 block truncate font-mono text-[13px] uppercase tracking-[0.06em] text-muted/70">
+                  <span className="mt-0.5 block truncate font-mono text-sm uppercase tracking-[0.06em] text-muted/85">
                     {service.detail}
                   </span>
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted/65 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent" />
               </motion.button>
             </li>
           )

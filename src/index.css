@@ -7,7 +7,7 @@
   --palette-line-strong: #dcd6cb;
   --palette-ink: #18181b;
   --palette-ink-soft: #27272a;
-  --palette-muted: #71717a;
+  --palette-muted: #52525b;
   --palette-accent: #ea580c;
   --palette-accent-soft: #fdf0e7;
   --palette-pill: #f0ece5;
@@ -22,7 +22,7 @@
   --palette-line-strong: #33415c;
   --palette-ink: #f8fafc;
   --palette-ink-soft: #e2e8f0;
-  --palette-muted: #94a3b8;
+  --palette-muted: #b4c0d2;
   --palette-accent: #f97316;
   --palette-accent-soft: rgba(249, 115, 22, 0.14);
   --palette-pill: #1b2740;
@@ -66,6 +66,7 @@
     @apply bg-canvas font-sans text-ink antialiased;
     overflow-x: clip;
     font-size: 16px;
+    line-height: 1.62;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     overscroll-behavior-y: none;
@@ -169,7 +170,7 @@
   }
 
   .eyebrow {
-    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent;
+    @apply font-mono text-sm font-semibold uppercase tracking-[0.16em] text-accent;
   }
 
   .nav-pill-active {
@@ -224,7 +225,7 @@
 #stack,
 #terminal,
 #contact {
-  scroll-margin-top: 104px;
+      scroll-margin-top: 112px;
 }
 
 @layer utilities {

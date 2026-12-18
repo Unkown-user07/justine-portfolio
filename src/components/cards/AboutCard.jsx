@@ -54,11 +54,11 @@ export default function AboutCard({ className = '' }) {
                   aria-hidden
                   className="absolute inset-0 opacity-40 [background-image:linear-gradient(#141e3008_1px,transparent_1px),linear-gradient(90deg,#141e3008_1px,transparent_1px)] [background-size:10px_10px]"
                 />
-                <Icon className="relative h-6 w-6 text-ink/60" strokeWidth={1.6} />
+                <Icon className="relative h-6 w-6 text-ink/75" strokeWidth={1.6} />
               </div>
               <div className="px-0.5 py-2 text-center">
-                <p className="text-[13.5px] font-bold leading-tight text-ink">{card.title}</p>
-                <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/70">
+                <p className="text-sm font-bold leading-tight text-ink">{card.title}</p>
+                <p className="mt-0.5 truncate font-mono text-sm uppercase tracking-[0.05em] text-muted/85">
                   {card.caption}
                 </p>
               </div>

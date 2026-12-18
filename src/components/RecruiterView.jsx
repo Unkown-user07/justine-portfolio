@@ -53,16 +53,16 @@ export default function RecruiterView({ open, onClose }) {
               <div className="flex flex-col gap-2.5 border-b border-line bg-canvas px-4 py-3 sm:px-5 print:hidden">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-accent">
                       <FileText className="h-3 w-3" /> Recruiter / ATS view
                     </p>
                     <h2
                       id="recruiter-title"
-                      className="mt-1 text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-ink"
+                      className="mt-1.5 text-2xl font-bold leading-tight tracking-[-0.025em] text-ink"
                     >
                       Plain, parseable resume
                     </h2>
-                    <p className="mt-0.5 text-[14px] leading-snug text-muted">
+                    <p className="mt-0.5 text-sm leading-snug text-muted">
                       One column, standard headings, no graphics. Read it, copy it, or print it to PDF.
                     </p>
                   </div>
@@ -81,21 +81,21 @@ export default function RecruiterView({ open, onClose }) {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-ink-soft"
                   >
                     <Printer className="h-3.5 w-3.5 text-accent" /> Print / Save as ATS PDF
                   </button>
                   <button
                     type="button"
                     onClick={copyCv}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-1.5 text-[14px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
                   >
                     <Copy className="h-3.5 w-3.5" /> Copy plain text
                   </button>
                   <a
                     href={PROFILE.resume}
                     download={PROFILE.resumeName}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-[14px] font-semibold text-ink transition hover:border-accent/60"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-accent/60"
                   >
                     <Download className="h-3.5 w-3.5 text-accent" /> Download resume PDF
                   </a>
@@ -151,12 +151,12 @@ export default function RecruiterView({ open, onClose }) {
                         <h3 className="text-[15px] font-bold">
                           {project.title} — {project.deployHost}
                         </h3>
-                        <p className="break-all text-[14px] leading-relaxed">
+                        <p className="break-all text-sm leading-relaxed">
                           <a href={project.live} className="underline">
                             {project.live}
                           </a>
                         </p>
-                        {project.impact && <p className="text-[14px] leading-relaxed">{project.impact}</p>}
+                        {project.impact && <p className="text-sm leading-relaxed">{project.impact}</p>}
                       </div>
                     ))}
                   </section>

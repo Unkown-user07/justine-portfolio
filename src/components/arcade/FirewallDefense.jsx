@@ -711,14 +711,14 @@ export default function FirewallDefense({
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted/55">
+        <p className="font-mono text-sm uppercase tracking-[0.08em] text-muted/80">
           Firewall Defense · {cfg.label}
         </p>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[13px] font-semibold text-ink/70">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-sm font-semibold text-ink/85">
             <ShieldCheck className="h-3 w-3 text-accent" /> Wave {hud.wave}
           </span>
-          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[13px] font-semibold text-white">
+          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-sm font-semibold text-white">
             {hud.score.toString().padStart(4, '0')} pts
           </span>
         </div>
@@ -735,7 +735,7 @@ export default function FirewallDefense({
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
           <div className="rounded-[8px] border border-white/10 bg-black/30 px-2.5 py-1.5 backdrop-blur">
-            <p className="font-mono text-[14px] uppercase tracking-[0.1em] text-white/40">Server uptime</p>
+            <p className="font-mono text-sm uppercase tracking-[0.1em] text-white/75">Server uptime</p>
             <div className="mt-1 flex items-center gap-1.5">
               <div className="h-1.5 w-[92px] overflow-hidden rounded-full bg-white/10">
                 <div
@@ -745,15 +745,15 @@ export default function FirewallDefense({
                   style={{ width: `${hud.uptime}%` }}
                 />
               </div>
-              <span className="font-mono text-[14px] text-white/70">{hud.uptime}%</span>
+              <span className="font-mono text-sm text-white/85">{hud.uptime}%</span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[14px] text-amber-300 backdrop-blur">
+            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-sm text-amber-300 backdrop-blur">
               WAVE {hud.wave}
             </span>
-            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-[14px] font-semibold text-white backdrop-blur">
+            <span className="rounded-full border border-white/10 bg-black/30 px-2 py-1 font-mono text-sm font-semibold text-white backdrop-blur">
               {hud.score.toString().padStart(4, '0')}
             </span>
           </div>
@@ -762,7 +762,7 @@ export default function FirewallDefense({
         {hud.status === 'playing' && (
           <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2">
             <div className="rounded-[8px] border border-white/10 bg-black/35 px-2 py-1.5 backdrop-blur">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/45">Combo meter</p>
+              <p className="font-mono text-sm uppercase tracking-[0.08em] text-white/75">Combo meter</p>
               <div className="mt-1 flex items-center gap-1.5">
                 <div className="h-1.5 w-[92px] overflow-hidden rounded-full bg-white/10">
                   <div
@@ -770,11 +770,11 @@ export default function FirewallDefense({
                     style={{ width: `${(hud.comboMeter / COMBO_FULL) * 100}%` }}
                   />
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-amber-300">
+                <span className="font-mono text-sm font-semibold text-amber-300">
                   {hud.comboMeter}/{COMBO_FULL}
                 </span>
                 {hud.combo >= 3 && (
-                  <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-amber-300">
+                  <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-mono text-sm font-bold text-amber-300">
                     {hud.combo} CHAIN
                   </span>
                 )}
@@ -783,17 +783,17 @@ export default function FirewallDefense({
 
             <div className="flex flex-wrap items-center gap-1.5">
               {hud.powerCharges > 0 && (
-                <span className="rounded-full border border-amber-400/40 bg-amber-400/15 px-2 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-amber-300">
+                <span className="rounded-full border border-amber-400/40 bg-amber-400/15 px-2 py-1 font-mono text-sm font-bold uppercase tracking-[0.06em] text-amber-300">
                   {hud.powerCharges} power charge{hud.powerCharges > 1 ? 's' : ''}
                 </span>
               )}
               {hud.empTime > 0 && (
-                <span className="rounded-full border border-cyan-400/40 bg-cyan-400/15 px-2 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-cyan-300">
+                <span className="rounded-full border border-cyan-400/40 bg-cyan-400/15 px-2 py-1 font-mono text-sm font-bold uppercase tracking-[0.06em] text-cyan-300">
                   EMP {hud.empTime.toFixed(1)}s
                 </span>
               )}
               {hud.shield && (
-                <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-2 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-emerald-300">
+                <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-2 py-1 font-mono text-sm font-bold uppercase tracking-[0.06em] text-emerald-300">
                   Auto-patch active
                 </span>
               )}
@@ -813,8 +813,8 @@ export default function FirewallDefense({
                 <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-amber-400/25 bg-amber-400/10 text-amber-300">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
-                <h4 className="mt-3 text-[21px] font-extrabold tracking-[-0.02em] text-white">Firewall Defense</h4>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">
+                <h4 className="mt-3 text-xl font-bold tracking-[-0.02em] text-white md:text-2xl">Firewall Defense</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/80">
                   Threats fall toward production. Tap a node or press 1–4 to neutralize it. Click a falling threat
                   directly, or fill the combo meter to earn a power-up charge: EMP Freeze [Q] slows every threat, and
                   Auto-Patch Shield [E] absorbs the next breach. Every 3 waves a multi-hit boss enters.
@@ -844,18 +844,18 @@ export default function FirewallDefense({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 className="w-full max-w-[300px] rounded-[12px] border border-white/10 bg-[#1B1B1F] p-4 text-center"
               >
-                <p className="font-mono text-[14px] uppercase tracking-[0.16em] text-red-400">Server breached</p>
+                <p className="font-mono text-sm uppercase tracking-[0.16em] text-red-400">Server breached</p>
                 <p className="mt-1.5 text-[27px] font-extrabold tracking-[-0.03em] text-white">{hud.score} pts</p>
-                <p className="mt-0.5 font-mono text-[14px] text-white/40">
+                <p className="mt-0.5 font-mono text-sm text-white/75">
                   Reached wave {hud.wave} · {hud.uptime}% uptime
                 </p>
-                <p className="mt-2 inline-flex items-center gap-1 rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 font-mono text-[14px] text-amber-300">
+                <p className="mt-2 inline-flex items-center gap-1 rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 font-mono text-sm text-amber-300">
                   <Trophy className="h-2.5 w-2.5" /> Best {Math.max(best, hud.score)}
                 </p>
                 <button
                   type="button"
                   onClick={() => apiRef.current?.start()}
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-amber-500 py-2 text-[14px] font-semibold text-[#1c1917] transition hover:bg-amber-400"
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-amber-500 py-2 text-sm font-semibold text-[#1c1917] transition hover:bg-amber-400"
                 >
                   <RotateCcw className="h-3 w-3" /> Defend again
                 </button>
@@ -877,14 +877,14 @@ export default function FirewallDefense({
             className="group flex min-h-[58px] touch-manipulation items-center gap-2.5 rounded-[12px] border border-line bg-white px-3 py-2.5 text-left transition hover:border-accent/45 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] font-mono text-[14px] font-black text-white shadow-sm"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] font-mono text-sm font-black text-white shadow-sm"
               style={{ background: threat.color }}
             >
               {threat.key}
             </span>
             <span className="min-w-0">
               <span className="block truncate text-[15px] font-bold leading-tight text-ink">{threat.action}</span>
-              <span className="block truncate font-mono text-[11.5px] text-muted/55">{threat.type}</span>
+              <span className="block truncate font-mono text-sm text-muted/80">{threat.type}</span>
             </span>
           </button>
         ))}
@@ -909,22 +909,22 @@ export default function FirewallDefense({
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5 text-[14.5px] font-bold text-ink">
               EMP Freeze
-              <kbd className="rounded border border-line bg-canvas px-1 font-mono text-[10.5px] font-semibold text-muted">
+              <kbd className="rounded border border-line bg-canvas px-1 font-mono text-xs font-semibold text-muted">
                 Q
               </kbd>
             </span>
-            <span className="block truncate font-mono text-[11.5px] text-muted/60">Slows all threats for 4s</span>
+            <span className="block truncate font-mono text-sm text-muted/85">Slows all threats for 4s</span>
           </span>
           {hud.empTime > 0 ? (
-            <span className="font-mono text-[12px] font-bold tabular-nums text-cyan-500">
+            <span className="font-mono text-sm font-bold tabular-nums text-cyan-500">
               {hud.empTime.toFixed(1)}s
             </span>
           ) : hud.powerCharges > 0 ? (
-            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-500 font-mono text-[11px] font-bold text-white">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-500 font-mono text-sm font-bold text-white">
               {hud.powerCharges}
             </span>
           ) : (
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.05em] text-muted/45">
+            <span className="shrink-0 font-mono text-sm uppercase tracking-[0.05em] text-muted/70">
               Fill combo
             </span>
           )}
@@ -947,22 +947,22 @@ export default function FirewallDefense({
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5 text-[14.5px] font-bold text-ink">
               Auto-Patch Shield
-              <kbd className="rounded border border-line bg-canvas px-1 font-mono text-[10.5px] font-semibold text-muted">
+              <kbd className="rounded border border-line bg-canvas px-1 font-mono text-xs font-semibold text-muted">
                 E
               </kbd>
             </span>
-            <span className="block truncate font-mono text-[11.5px] text-muted/60">Absorbs the next server hit</span>
+            <span className="block truncate font-mono text-sm text-muted/85">Absorbs the next server hit</span>
           </span>
           {hud.shield ? (
-            <span className="shrink-0 font-mono text-[10.5px] font-bold uppercase tracking-[0.05em] text-emerald-500">
+            <span className="shrink-0 font-mono text-sm font-bold uppercase tracking-[0.05em] text-emerald-500">
               Active
             </span>
           ) : hud.powerCharges > 0 ? (
-            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500 font-mono text-[11px] font-bold text-white">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500 font-mono text-sm font-bold text-white">
               {hud.powerCharges}
             </span>
           ) : (
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.05em] text-muted/45">
+            <span className="shrink-0 font-mono text-sm uppercase tracking-[0.05em] text-muted/70">
               Fill combo
             </span>
           )}
@@ -970,13 +970,13 @@ export default function FirewallDefense({
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[13px] uppercase tracking-[0.06em] text-muted/45">
+        <p className="font-mono text-sm uppercase tracking-[0.06em] text-muted/70">
           Tap threats or use 1–4 · Q / E power-ups
         </p>
         <button
           type="button"
           onClick={() => apiRef.current?.reset()}
-          className="inline-flex items-center gap-1 font-mono text-[13px] uppercase tracking-[0.05em] text-muted/50 transition hover:text-ink"
+          className="inline-flex items-center gap-1 font-mono text-sm uppercase tracking-[0.05em] text-muted/75 transition hover:text-ink"
         >
           <RotateCcw className="h-2.5 w-2.5" /> Reset arena
         </button>

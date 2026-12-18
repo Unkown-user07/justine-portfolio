@@ -173,7 +173,7 @@ function PosSimulator() {
       {lowStock.length > 0 && (
         <div
           role="status"
-          className="mb-3 flex flex-wrap items-center gap-2 rounded-[10px] border border-amber-300/70 bg-amber-50 px-3 py-2 text-[14px] text-amber-900"
+          className="mb-3 flex flex-wrap items-center gap-2 rounded-[10px] border border-amber-300/70 bg-amber-50 px-3 py-2 text-sm text-amber-900"
         >
           <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500" />
           <span className="font-semibold">
@@ -186,8 +186,8 @@ function PosSimulator() {
       <div className="grid gap-3 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.13em] text-muted/70">Store catalog</p>
-            <span className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-muted/50">Tap add to sell</span>
+            <p className="font-mono text-sm font-semibold uppercase tracking-[0.13em] text-muted/85">Store catalog</p>
+            <span className="font-mono text-sm uppercase tracking-[0.08em] text-muted/75">Tap add to sell</span>
           </div>
 
           <div className="mt-2.5 space-y-1.5">
@@ -201,16 +201,16 @@ function PosSimulator() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-bold text-ink">{product.name}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[13px] text-muted/70">
+                    <p className="mt-0.5 flex items-center gap-1.5 font-mono text-sm text-muted/85">
                       {peso.format(product.price)}
-                      <span className="text-muted/30">·</span>
+                      <span className="text-muted/55">·</span>
                       <span className={low ? 'font-semibold text-amber-600' : ''}>
                         {left === 0 ? 'out of stock' : `${left} left`}
                       </span>
                     </p>
                   </div>
                   {low && left > 0 && (
-                    <span className="hidden rounded-full bg-amber-100 px-1.5 py-0.5 font-mono text-[7.5px] font-semibold uppercase tracking-[0.06em] text-amber-700 sm:inline">
+                    <span className="hidden rounded-full bg-amber-100 px-1.5 py-0.5 font-mono text-sm font-semibold uppercase tracking-[0.06em] text-amber-700 sm:inline">
                       Low
                     </span>
                   )}
@@ -218,7 +218,7 @@ function PosSimulator() {
                     type="button"
                     onClick={() => addToCart(product.id)}
                     disabled={left === 0}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line-strong bg-white px-2.5 py-1.5 text-[13.5px] font-semibold text-ink transition hover:border-accent/60 hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line-strong bg-white px-2.5 py-1.5 text-sm font-semibold text-ink transition hover:border-accent/60 hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Plus className="h-3 w-3 text-accent" /> Add
                   </button>
@@ -230,10 +230,10 @@ function PosSimulator() {
 
         <div className="flex flex-col rounded-[14px] border border-line bg-white p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.13em] text-muted/70">
+            <p className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.13em] text-muted/85">
               <ShoppingCart className="h-3 w-3" /> Cart
             </p>
-            <span className="rounded-full bg-pill px-2 py-0.5 font-mono text-[13px] text-ink/60">
+            <span className="rounded-full bg-pill px-2 py-0.5 font-mono text-sm text-ink/75">
               {units} {units === 1 ? 'item' : 'items'}
             </span>
           </div>
@@ -241,20 +241,20 @@ function PosSimulator() {
           <div className="mt-2.5 min-h-[126px] flex-1 space-y-1.5">
             {lines.length === 0 ? (
               <div className="flex h-full min-h-[126px] flex-col items-center justify-center rounded-[10px] border border-dashed border-line-strong text-center">
-                <ScanLine className="h-5 w-5 text-muted/30" />
-                <p className="mt-1.5 text-[14px] font-medium text-muted/70">Cart is empty</p>
-                <p className="mt-0.5 font-mono text-[12.5px] text-muted/50">Add a product to test stock deduction</p>
+                <ScanLine className="h-5 w-5 text-muted/55" />
+                <p className="mt-1.5 text-sm font-medium text-muted/85">Cart is empty</p>
+                <p className="mt-0.5 font-mono text-sm text-muted/75">Add a product to test stock deduction</p>
               </div>
             ) : (
               lines.map((line) => (
                 <div key={line.id} className="flex items-center gap-2 rounded-[9px] bg-[#FAF7F1] px-2 py-1.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-semibold text-ink">{line.name}</p>
-                    <p className="font-mono text-[12.5px] text-muted/60">
+                    <p className="truncate text-sm font-semibold text-ink">{line.name}</p>
+                    <p className="font-mono text-sm text-muted/85">
                       {line.qty} × {peso.format(line.price)}
                     </p>
                   </div>
-                  <span className="font-mono text-[13.5px] font-semibold text-ink">{peso.format(line.qty * line.price)}</span>
+                  <span className="font-mono text-sm font-semibold text-ink">{peso.format(line.qty * line.price)}</span>
                   <button
                     type="button"
                     onClick={() => removeFromCart(line.id)}
@@ -270,14 +270,14 @@ function PosSimulator() {
 
           <div className="mt-2.5 border-t border-line pt-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[13px] uppercase tracking-[0.1em] text-muted/60">Total</span>
+              <span className="font-mono text-sm uppercase tracking-[0.1em] text-muted/85">Total</span>
               <span className="text-[22px] font-extrabold tracking-[-0.03em] text-ink">{peso.format(total)}</span>
             </div>
             <button
               type="button"
               onClick={generateReceipt}
               disabled={!lines.length}
-              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-sm font-semibold text-white transition hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ReceiptText className="h-3.5 w-3.5 text-accent" />
               Generate receipt
@@ -286,11 +286,11 @@ function PosSimulator() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1 font-mono text-[12.5px] text-muted/60 transition hover:text-ink"
+                className="inline-flex items-center gap-1 font-mono text-sm text-muted/85 transition hover:text-ink"
               >
                 <RotateCcw className="h-2.5 w-2.5" /> Reset demo
               </button>
-              <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-muted/40">No real sales</span>
+              <span className="font-mono text-sm uppercase tracking-[0.06em] text-muted/65">No real sales</span>
             </div>
           </div>
         </div>
@@ -306,11 +306,11 @@ function PosSimulator() {
             className="overflow-hidden"
           >
             <div className="mt-3 flex flex-col gap-3 rounded-[14px] border border-dashed border-line-strong bg-[#FCFAF6] p-3 sm:flex-row sm:items-center">
-              <div className="min-w-0 flex-1 font-mono text-[13px] leading-relaxed text-muted">
-                <p className="flex items-center gap-1.5 text-[12px] uppercase tracking-[0.12em] text-accent">
+              <div className="min-w-0 flex-1 font-mono text-sm leading-relaxed text-muted">
+                <p className="flex items-center gap-1.5 text-sm uppercase tracking-[0.12em] text-accent">
                   <Check className="h-2.5 w-2.5" /> Receipt ready · {receipt.id}
                 </p>
-                <p className="mt-1 truncate text-ink/80">
+                <p className="mt-1 truncate text-ink/90">
                   {receipt.lines.map((line) => `${line.qty}× ${line.name}`).join(', ')}
                 </p>
                 <p className="mt-0.5">
@@ -321,14 +321,14 @@ function PosSimulator() {
                 <button
                   type="button"
                   onClick={downloadReceipt}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-2 text-[14px] font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-2 text-sm font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
                 >
                   <Download className="h-3 w-3" /> Download
                 </button>
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-2 text-sm font-semibold text-white transition hover:bg-ink-soft"
                 >
                   <Printer className="h-3 w-3 text-accent" /> Print
                 </button>
@@ -373,10 +373,10 @@ function SolarCalculator() {
     <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
       <div className="rounded-[14px] border border-line bg-[#FAF7F1] p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.13em] text-muted/70">
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.13em] text-muted/85">
             Appliance load
           </p>
-          <span className="font-mono text-[12.5px] text-muted/50">{results.connectedW} W connected</span>
+          <span className="font-mono text-sm text-muted/75">{results.connectedW} W connected</span>
         </div>
 
         <div className="mt-2.5 space-y-1.5">
@@ -403,14 +403,14 @@ function SolarCalculator() {
                     <Check className="h-2.5 w-2.5" strokeWidth={3} />
                   </button>
                   <div className="min-w-0 flex-1">
-                    <p className={`text-[14px] font-semibold leading-tight ${on ? 'text-ink' : 'text-muted'}`}>
+                    <p className={`text-sm font-semibold leading-tight ${on ? 'text-ink' : 'text-muted'}`}>
                       {item.name}
                     </p>
-                    <p className="mt-0.5 font-mono text-[12px] text-muted/55">
+                    <p className="mt-0.5 font-mono text-sm text-muted/80">
                       {item.detail} · {item.watts} W
                     </p>
                   </div>
-                  <span className="font-mono text-[12.5px] text-muted/60">
+                  <span className="font-mono text-sm text-muted/85">
                     {on ? `${hours[item.id]}h` : 'off'}
                   </span>
                 </div>
@@ -428,7 +428,7 @@ function SolarCalculator() {
                     className="w-full cursor-pointer"
                     style={{ accentColor: '#f97316' }}
                   />
-                  <span className="w-12 shrink-0 text-right font-mono text-[12px] text-muted/60">
+                  <span className="w-12 shrink-0 text-right font-mono text-sm text-muted/85">
                     {(item.watts * hours[item.id]).toLocaleString()} Wh
                   </span>
                 </div>
@@ -441,18 +441,18 @@ function SolarCalculator() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1 font-mono text-[12.5px] text-muted/60 transition hover:text-ink"
+            className="inline-flex items-center gap-1 font-mono text-sm text-muted/85 transition hover:text-ink"
           >
             <RotateCcw className="h-2.5 w-2.5" /> Reset calculator
           </button>
-          <span className="font-mono text-[12px] uppercase tracking-[0.05em] text-muted/40">Off-grid estimate</span>
+          <span className="font-mono text-sm uppercase tracking-[0.05em] text-muted/65">Off-grid estimate</span>
         </div>
       </div>
 
       <div className="flex flex-col rounded-[14px] border border-line bg-white p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.13em] text-muted/70">System sizing</p>
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[12px] font-semibold text-accent">
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.13em] text-muted/85">System sizing</p>
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-sm font-semibold text-accent">
             Live
           </span>
         </div>
@@ -462,25 +462,25 @@ function SolarCalculator() {
             const Icon = tile.icon
             return (
               <div key={tile.label} className="rounded-[11px] border border-line bg-[#FAF7F1] p-2.5">
-                <p className="flex items-center gap-1 font-mono text-[12px] uppercase tracking-[0.07em] text-muted/60">
+                <p className="flex items-center gap-1 font-mono text-sm uppercase tracking-[0.07em] text-muted/85">
                   <Icon className="h-2.5 w-2.5 text-accent" /> {tile.label}
                 </p>
                 <p className="mt-1 text-[22px] font-extrabold leading-none tracking-[-0.035em] text-ink">{tile.value}</p>
-                <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.04em] text-muted/45">{tile.note}</p>
+                <p className="mt-1 font-mono text-sm uppercase tracking-[0.04em] text-muted/70">{tile.note}</p>
               </div>
             )
           })}
         </div>
 
         <div className="mt-2.5 rounded-[10px] border border-line bg-[#FCFAF6] p-2.5">
-          <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-muted/60">How it&apos;s sized</p>
-          <p className="mt-1 font-mono text-[12.5px] leading-relaxed text-muted/75">
+          <p className="font-mono text-sm uppercase tracking-[0.1em] text-muted/85">How it&apos;s sized</p>
+          <p className="mt-1 font-mono text-sm leading-relaxed text-muted/85">
             Panel = {results.dailyWh.toLocaleString()} Wh ÷ (4.5 sun h × 0.75 losses). Battery = Wh ÷ (12 V × 0.5 DoD ×
             0.9 inverter). Inverter adds 25% headroom.
           </p>
         </div>
 
-        <p className="mt-auto pt-2 font-mono text-[7.5px] leading-relaxed text-muted/45">
+        <p className="mt-auto pt-2 font-mono text-sm leading-relaxed text-muted/70">
           Planning estimate only. Final sizing must be verified on site by a licensed electrical practitioner.
         </p>
       </div>
@@ -500,10 +500,10 @@ export default function HardwareLab() {
   return (
     <section id="lab" aria-labelledby="lab-title" className="scroll-mt-24">
       <div className="mb-4">
-        <p className="eyebrow text-[13px]">Hardware &amp; software lab</p>
+        <p className="eyebrow text-sm">Hardware &amp; software lab</p>
         <h2
           id="lab-title"
-          className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
+          className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
         >
           Two disciplines, one workbench
         </h2>
@@ -532,7 +532,7 @@ export default function HardwareLab() {
                   aria-controls={`lab-panel-${item.id}`}
                   id={`lab-tab-${item.id}`}
                   onClick={() => setTab(item.id)}
-                  className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-semibold transition-colors sm:flex-none ${
+                  className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold transition-colors sm:flex-none ${
                     active ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -550,7 +550,7 @@ export default function HardwareLab() {
             })}
           </div>
 
-          <span className="hidden items-center gap-1.5 font-mono text-[12.5px] uppercase tracking-[0.1em] text-muted/50 sm:flex">
+          <span className="hidden items-center gap-1.5 font-mono text-sm uppercase tracking-[0.1em] text-muted/75 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
             Interactive demo
           </span>

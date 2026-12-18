@@ -26,7 +26,7 @@ export default function PhtClock({ className = '' }) {
 
   return (
     <span
-      className={`inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-[13px] uppercase tracking-[0.1em] text-muted/70 ${className}`}
+      className={`inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-sm uppercase tracking-[0.1em] text-muted/85 ${className}`}
     >
       <span className="relative flex h-2 w-2" aria-hidden>
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
@@ -34,7 +34,7 @@ export default function PhtClock({ className = '' }) {
       </span>
       <span>Bansalan / Davao Del Sur, PH · Active</span>
       <span aria-hidden>·</span>
-      <time dateTime={now.toISOString()} className="tabular-nums text-ink/70">
+      <time dateTime={now.toISOString()} className="tabular-nums text-ink/85">
         {formatPht(now)} PHT
       </time>
     </span>

@@ -42,7 +42,7 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
           <button
             type="button"
             onClick={onOpenProjects}
-            className="group hidden shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1 font-mono text-[13.5px] font-medium text-muted transition hover:border-ink/25 hover:text-ink xl:inline-flex"
+            className="group hidden shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1 font-mono text-sm font-medium text-muted transition hover:border-ink/25 hover:text-ink xl:inline-flex"
           >
             All
             <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -74,7 +74,7 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
             className="absolute inset-0 flex flex-col p-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
+              <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Featured · {String(index + 1).padStart(2, '0')}
               </span>
@@ -104,11 +104,11 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
               className="mt-3 block text-left"
               aria-label={`Open the ${project.title} case study`}
             >
-              <h4 className="line-clamp-2 text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-ink hover:text-ink/80">
+              <h4 className="text-xl font-bold leading-tight tracking-[-0.025em] text-ink hover:text-ink/90 md:text-2xl">
                 {project.title}
               </h4>
-              <p className="mt-1 font-mono text-[13.5px] uppercase tracking-[0.08em] text-muted/80">{project.tagline}</p>
-              <p className="mt-2.5 line-clamp-2 text-[15px] leading-relaxed text-muted">{project.description}</p>
+              <p className="mt-1 font-mono text-sm uppercase tracking-[0.08em] text-muted/90">{project.tagline}</p>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{project.description}</p>
             </button>
 
             <div className="mt-auto pt-3.5">
@@ -167,7 +167,7 @@ export default function FeaturedProjects({ onOpenProjects, onSelectProject, clas
         <button
           type="button"
           onClick={onOpenProjects}
-          className="group inline-flex items-center gap-1 font-mono text-[14px] font-medium text-muted transition hover:text-accent"
+          className="group inline-flex items-center gap-1 font-mono text-sm font-medium text-muted transition hover:text-accent"
         >
           Browse all
           <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />

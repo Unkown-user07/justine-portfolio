@@ -33,7 +33,7 @@ function SocialRow() {
             whileHover={reduce ? undefined : { scale: 1.12, y: -2 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-white/60 text-ink/70 transition-colors hover:border-accent hover:text-accent"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-white/60 text-ink/85 transition-colors hover:border-accent hover:text-accent"
           >
             <Icon className="h-[15px] w-[15px]" />
           </motion.a>
@@ -85,9 +85,9 @@ export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
           </h1>
           <VerifiedCheck />
         </div>
-        <p className="mt-1 font-mono text-[14px] text-muted">{PROFILE.handle}</p>
-        <p className="mt-2 text-[14px] font-medium leading-snug text-muted/90">{PROFILE.roleShort}</p>
-        <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[13px] uppercase tracking-[0.05em] text-muted/60">
+        <p className="mt-1 font-mono text-sm text-muted">{PROFILE.handle}</p>
+        <p className="mt-2 text-sm font-medium leading-snug text-muted/95">{PROFILE.roleShort}</p>
+        <p className="mt-1.5 flex items-center justify-center gap-1 font-mono text-sm uppercase tracking-[0.05em] text-muted/85">
           <MapPin className="h-2.5 w-2.5 shrink-0" />
           {PROFILE.locationShort}
         </p>
@@ -110,17 +110,17 @@ export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
         <button
           type="button"
           onClick={onOpenPalette}
-          className="mt-2 flex w-full items-center justify-between gap-2 rounded-full border border-line bg-white px-3 py-2 font-mono text-[13px] font-semibold text-muted transition hover:border-accent/50 hover:text-accent"
+          className="mt-2 flex w-full items-center justify-between gap-2 rounded-full border border-line bg-white px-3 py-2 font-mono text-sm font-semibold text-muted transition hover:border-accent/50 hover:text-accent"
         >
           <span className="inline-flex items-center gap-1.5">
             <Command className="h-3.5 w-3.5" /> Quick Jump
           </span>
-          <span className="rounded border border-line bg-canvas px-1.5 py-0.5 text-[12px]">⌘K</span>
+          <span className="rounded border border-line bg-canvas px-1.5 py-0.5 text-sm">⌘K</span>
         </button>
       )}
 
       <nav className="mt-6" aria-label="Primary">
-        <p className="eyebrow mb-2.5 px-3 text-[13px] text-muted/60">Menu</p>
+        <p className="eyebrow mb-2.5 px-3 text-sm text-muted/85">Menu</p>
         <ul className="space-y-1">
           {NAV_ITEMS.map((item) => {
             const Icon = NAV_ICONS[item.icon]
@@ -139,7 +139,7 @@ export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
                 >
                   <Icon
                     className={`h-[16px] w-[16px] transition-colors ${
-                      isActive ? 'text-accent' : 'text-muted/80 group-hover:text-ink/70'
+                      isActive ? 'text-accent' : 'text-muted/90 group-hover:text-ink/85'
                     }`}
                     strokeWidth={2}
                   />
@@ -166,7 +166,7 @@ export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="font-mono text-[13.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">
+            <span className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink/85">
               Available for work
             </span>
           </div>
@@ -176,7 +176,7 @@ export function SidebarBody({ active, onNavigate, onClose, onOpenPalette }) {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-w-0 items-center gap-1 font-mono text-[14px] font-semibold text-accent hover:underline"
+              className="inline-flex min-w-0 items-center gap-1 font-mono text-sm font-semibold text-accent hover:underline"
             >
               <span className="truncate">{PROFILE.handle}</span>
               <ArrowUpRight className="h-3 w-3 shrink-0" />

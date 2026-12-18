@@ -97,7 +97,7 @@ function GameLoading({ label }) {
   return (
     <div className="flex h-[360px] flex-col items-center justify-center gap-2 text-muted">
       <Loader2 className="h-5 w-5 animate-spin text-accent motion-reduce:animate-none" aria-hidden />
-      <p role="status" className="font-mono text-[13px] uppercase tracking-[0.1em]">
+      <p role="status" className="font-mono text-sm uppercase tracking-[0.1em]">
         Loading {label}…
       </p>
     </div>
@@ -232,19 +232,19 @@ export default function Arcade({ requestedGame, onGameHandled }) {
       <div className={expanded ? 'mx-auto w-full max-w-[1200px]' : ''}>
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow text-[13px]">Interactive arcade &amp; simulation lab</p>
+            <p className="eyebrow text-sm">Interactive arcade &amp; simulation lab</p>
             <h2
               id="arcade-title"
-              className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
+              className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
             >
               Systems you can play with
             </h2>
-            <p className="mt-1.5 max-w-[620px] text-[15.5px] leading-relaxed text-muted">
+            <p className="mt-3 max-w-[680px] text-base leading-relaxed text-muted">
               Three small builds pulled from the same work: solar load routing, a cafe POS rush, and a canvas defense
               game. Real interactions, synthesized sound, no external assets.
             </p>
           </div>
-          <p className="hidden shrink-0 items-center gap-1.5 font-mono text-[12.5px] uppercase tracking-[0.1em] text-muted/50 sm:flex">
+          <p className="hidden shrink-0 items-center gap-1.5 font-mono text-sm uppercase tracking-[0.1em] text-muted/75 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
             Playable · keyboard + touch
           </p>
@@ -271,7 +271,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                       id={`arcade-tab-${game.id}`}
                       onClick={() => switchTab(game.id)}
                       title={game.label === 'Firewall' ? 'Firewall Defense' : game.label}
-                      className={`relative flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold transition-colors ${
+                      className={`relative flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                         selected ? 'text-ink' : 'text-muted hover:text-ink'
                       }`}
                     >
@@ -291,12 +291,12 @@ export default function Arcade({ requestedGame, onGameHandled }) {
 
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[13px] font-semibold text-amber-800"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-sm font-semibold text-amber-800"
                   title={`Best ${active.label} score on this device`}
                 >
                   <Trophy className="h-3 w-3 text-amber-500" />
                   High score
-                  <span className="rounded-full bg-white px-1.5 py-0.5 text-[13px] tabular-nums">{activeBest}</span>
+                  <span className="rounded-full bg-white px-1.5 py-0.5 text-sm tabular-nums">{activeBest}</span>
                 </span>
 
                 <button
@@ -308,7 +308,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                   aria-pressed={paused}
                   aria-label={paused ? 'Resume arcade' : 'Pause arcade'}
                   title={paused ? 'Resume (P or Space)' : 'Pause (P or Space)'}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-sm font-semibold uppercase tracking-[0.05em] transition ${
                     paused
                       ? 'border-accent/40 bg-accent-soft text-accent'
                       : 'border-line bg-white text-muted hover:border-ink/25 hover:text-ink'
@@ -316,7 +316,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                 >
                   {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                   <span className="hidden sm:inline">{paused ? 'Resume' : 'Pause'}</span>
-                  <kbd className="hidden rounded border border-current/20 px-1 text-[10px] md:inline">P</kbd>
+                  <kbd className="hidden rounded border border-current/20 px-1 text-xs md:inline">P</kbd>
                 </button>
 
                 <button
@@ -328,7 +328,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                   aria-pressed={expanded}
                   aria-label={expanded ? 'Exit expanded arcade view' : 'Open expanded arcade view'}
                   title={expanded ? 'Exit fullscreen view (Esc)' : 'Fullscreen view'}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 font-mono text-[12.5px] font-semibold uppercase tracking-[0.05em] text-muted transition hover:border-ink/25 hover:text-ink"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 font-mono text-sm font-semibold uppercase tracking-[0.05em] text-muted transition hover:border-ink/25 hover:text-ink"
                 >
                   {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                   <span className="hidden sm:inline">{expanded ? 'Exit' : 'Expand'}</span>
@@ -350,9 +350,9 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                   aria-pressed={audio.muted}
                   aria-label={audio.muted ? 'Unmute arcade sound' : 'Mute arcade sound'}
                   title={audio.muted ? 'Unmute arcade sound' : 'Mute arcade sound'}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[12.5px] font-semibold uppercase tracking-[0.05em] transition ${
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-mono text-sm font-semibold uppercase tracking-[0.05em] transition ${
                     audio.muted
-                      ? 'border-line bg-white text-muted/60 hover:text-ink'
+                      ? 'border-line bg-white text-muted/85 hover:text-ink'
                       : 'border-accent/30 bg-accent-soft text-accent'
                   }`}
                 >
@@ -368,7 +368,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                 aria-label="Difficulty"
                 className="inline-flex items-center gap-0.5 rounded-full border border-line bg-white p-0.5"
               >
-                <span className="px-2 font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted/55">
+                <span className="px-2 font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted/80">
                   Difficulty
                 </span>
                 {DIFFICULTIES.map((entry) => {
@@ -380,7 +380,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                       onClick={() => changeDifficulty(entry.id)}
                       aria-pressed={selected}
                       title={entry.hint}
-                      className={`rounded-full px-2.5 py-1 font-mono text-[12.5px] font-semibold uppercase tracking-[0.05em] transition-colors ${
+                      className={`rounded-full px-2.5 py-1 font-mono text-sm font-semibold uppercase tracking-[0.05em] transition-colors ${
                         selected ? 'bg-ink text-white' : 'text-muted hover:text-ink'
                       }`}
                     >
@@ -390,8 +390,8 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                 })}
               </div>
 
-              <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted/55">
-                Last played: <span className="text-ink/65">{formatLastPlayed(activeStats.lastPlayed)}</span>
+              <p className="font-mono text-sm uppercase tracking-[0.08em] text-muted/80">
+                Last played: <span className="text-ink/80">{formatLastPlayed(activeStats.lastPlayed)}</span>
                 <span aria-hidden> · </span>
                 {activeStats.plays || 0} {activeStats.plays === 1 ? 'run' : 'runs'}
               </p>
@@ -401,15 +401,15 @@ export default function Arcade({ requestedGame, onGameHandled }) {
           <div className="relative p-3 sm:p-5">
             {/* How to play legend chip bar */}
             <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-[12px] border border-line bg-[#FCFAF6] px-2.5 py-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.12em] text-accent">
+              <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-accent">
                 <Gamepad2 className="h-3.5 w-3.5" /> How to play
               </span>
               {active.howTo.map((item) => (
                 <span
                   key={`${item.keys}-${item.text}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-1 text-[12.5px] leading-none text-muted"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-1 text-sm leading-none text-muted"
                 >
-                  <kbd className="rounded bg-ink px-1.5 py-0.5 font-mono text-[11px] font-semibold leading-none text-white">
+                  <kbd className="rounded bg-ink px-1.5 py-0.5 font-mono text-xs font-semibold leading-none text-white">
                     {item.keys}
                   </kbd>
                   {item.text}
@@ -462,13 +462,13 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                     <Pause className="h-5 w-5" />
                   </span>
                   <p className="text-[19px] font-extrabold tracking-[-0.02em] text-ink">Arcade paused</p>
-                  <p className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-muted/70">
+                  <p className="font-mono text-sm uppercase tracking-[0.08em] text-muted/85">
                     Press P or Space to resume
                   </p>
                   <button
                     type="button"
                     onClick={() => setPaused(false)}
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-ink-soft"
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-soft"
                   >
                     <Play className="h-3.5 w-3.5 text-accent" /> Resume
                   </button>
@@ -487,7 +487,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
                 transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-                className="pointer-events-none absolute left-1/2 top-[128px] z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-4 py-2 font-mono text-[12.5px] font-bold uppercase tracking-[0.08em] text-accent shadow-[0_18px_40px_-18px_rgba(234,88,12,0.75)]"
+                className="pointer-events-none absolute left-1/2 top-[128px] z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-4 py-2 font-mono text-sm font-bold uppercase tracking-[0.08em] text-accent shadow-[0_18px_40px_-18px_rgba(234,88,12,0.75)]"
               >
                 <motion.span
                   animate={reduce ? undefined : { rotate: [0, -14, 14, 0], scale: [1, 1.18, 1] }}
@@ -503,11 +503,11 @@ export default function Arcade({ requestedGame, onGameHandled }) {
           </AnimatePresence>
 
           <div className="flex flex-col items-start justify-between gap-1.5 border-t border-line bg-[#FCFAF6] px-4 py-3 sm:flex-row sm:items-center">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.07em] text-muted/50">
+            <p className="inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.07em] text-muted/75">
               <Gamepad2 className="h-3 w-3 text-accent" />
               {active.short} · {reduce ? 'reduced motion' : '60fps where supported'}
             </p>
-            <p className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-muted/35">
+            <p className="font-mono text-sm uppercase tracking-[0.06em] text-muted/60">
               Web Audio synth · high scores saved locally · no external assets
             </p>
           </div>

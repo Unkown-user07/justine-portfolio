@@ -110,7 +110,7 @@ export default function App() {
     <div className="min-h-svh bg-canvas">
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[95] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-[14px] focus:font-semibold focus:text-canvas"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[95] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
       >
         Skip to content
       </a>
@@ -130,7 +130,7 @@ export default function App() {
       <main>
         <Hero onExploreWork={() => handleNavigate('work')} onOpenAts={() => setRecruiterOpen(true)} />
 
-        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-4 pb-20 sm:gap-20 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-4 pb-20 pt-24 sm:gap-20 sm:px-6 lg:px-8">
           <ScrollReveal>
             <WorksShowcase
               onSelectProject={setSelectedProject}
@@ -168,11 +168,11 @@ export default function App() {
           </ScrollReveal>
 
           <footer className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 pb-20 sm:pb-6 lg:flex-row lg:flex-wrap">
-            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/70">
+            <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted/85">
               © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.handle}
             </p>
             <PhtClock />
-            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/60">
+            <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted/85">
               React · Tailwind · Framer Motion
             </p>
           </footer>

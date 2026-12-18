@@ -161,10 +161,10 @@ export default function Hero({ onExploreWork, onOpenAts }) {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1120]/55 via-transparent to-transparent"
               />
               <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 backdrop-blur-md">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-white/85">
+                <span className="inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.1em] text-white/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Open to work
                 </span>
-                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/60">PH · UTC+8</span>
+                <span className="font-mono text-sm uppercase tracking-[0.1em] text-white/85">PH · UTC+8</span>
               </div>
             </div>
             </div>
@@ -178,7 +178,7 @@ export default function Hero({ onExploreWork, onOpenAts }) {
           <p
             ref={statusRef}
             style={{ willChange: 'transform, opacity' }}
-            className="flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-500"
+            className="flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-emerald-500"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70 motion-reduce:hidden" />
@@ -201,7 +201,7 @@ export default function Hero({ onExploreWork, onOpenAts }) {
                   type="button"
                   onClick={() => setDiscipline(entry)}
                   aria-pressed={isActive}
-                  className={`rounded-full border px-3 py-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                  className={`rounded-full border px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                     isActive
                       ? 'border-accent bg-accent text-white'
                       : 'border-line-strong bg-white/50 text-muted hover:border-accent/50 hover:text-ink'
@@ -215,20 +215,20 @@ export default function Hero({ onExploreWork, onOpenAts }) {
           <p className="mt-2.5 max-w-[480px] text-[16px] leading-relaxed text-muted">{discipline.note}</p>
 
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted">
+            <span className="inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.08em] text-muted">
               <MapPin className="h-3.5 w-3.5 text-accent" /> {PROFILE.locationShort}
             </span>
             <button
               type="button"
               onClick={onOpenAts}
-              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
+              className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
             >
               <FileText className="h-3.5 w-3.5" /> ATS CV
             </button>
             <a
               href={PROFILE.resume}
               download={PROFILE.resumeName}
-              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
+              className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.08em] text-accent transition hover:text-ink"
             >
               <Download className="h-3.5 w-3.5" /> PDF
             </a>
@@ -236,14 +236,14 @@ export default function Hero({ onExploreWork, onOpenAts }) {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-muted transition hover:text-accent"
+              className="inline-flex items-center gap-1 font-mono text-sm font-semibold uppercase tracking-[0.08em] text-muted transition hover:text-accent"
             >
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <button
               type="button"
               onClick={onExploreWork}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/50 px-3.5 py-1.5 text-[14px] font-bold text-ink transition hover:border-accent/60 hover:text-accent"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/50 px-3.5 py-1.5 text-sm font-bold text-ink transition hover:border-accent/60 hover:text-accent"
             >
               View Work
               <ArrowDown className="h-4 w-4 text-accent transition-transform group-hover:translate-y-0.5" />
@@ -264,7 +264,7 @@ export default function Hero({ onExploreWork, onOpenAts }) {
         <span className="grid h-9 w-6 place-items-start justify-center rounded-full border border-line-strong pt-1.5">
           <Mouse className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" />
         </span>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em]">Scroll</span>
+        <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em]">Scroll</span>
       </button>
     </section>
   )

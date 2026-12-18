@@ -210,9 +210,9 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
                 }}
                 placeholder="Jump to a section, open a live app, launch a game…"
                 aria-label="Search commands"
-                className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted/60"
+                className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted/85"
               />
-              <span className="hidden items-center gap-1 rounded-md border border-line bg-canvas px-1.5 py-1 font-mono text-[12px] text-muted sm:inline-flex">
+              <span className="hidden items-center gap-1 rounded-md border border-line bg-canvas px-1.5 py-1 font-mono text-sm text-muted sm:inline-flex">
                 Esc
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
               {filtered.length === 0 ? (
                 <div className="px-3 py-8 text-center">
                   <p className="text-[15px] font-semibold text-ink">No command matches “{query}”</p>
-                  <p className="mt-1 text-[14px] text-muted">Try “live”, “arcade”, “resume” or “project”.</p>
+                  <p className="mt-1 text-sm text-muted">Try “live”, “arcade”, “resume” or “project”.</p>
                 </div>
               ) : (
                 filtered.map((item, index) => {
@@ -231,7 +231,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
                   return (
                     <div key={item.key}>
                       {showGroup && (
-                        <p className="px-2.5 pb-1 pt-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-muted/60">
+                        <p className="px-2.5 pb-1 pt-2.5 font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted/85">
                           {item.group}
                         </p>
                       )}
@@ -243,12 +243,12 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
                           cursor === index ? 'bg-accent-soft text-ink' : 'text-muted hover:bg-canvas'
                         }`}
                       >
-                        <Icon className={`h-4 w-4 shrink-0 ${cursor === index ? 'text-accent' : 'text-muted/70'}`} />
+                        <Icon className={`h-4 w-4 shrink-0 ${cursor === index ? 'text-accent' : 'text-muted/85'}`} />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15px] font-semibold text-ink">{item.label}</span>
-                          <span className="block truncate text-[13px]">{item.hint}</span>
+                          <span className="block truncate text-sm">{item.hint}</span>
                         </span>
-                        {cursor === index && <span className="font-mono text-[12px] text-muted/60">Enter</span>}
+                        {cursor === index && <span className="font-mono text-sm text-muted/85">Enter</span>}
                       </button>
                     </div>
                   )
@@ -256,7 +256,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-line bg-canvas px-4 py-2.5 font-mono text-[12px] text-muted/70">
+            <div className="flex items-center justify-between gap-2 border-t border-line bg-canvas px-4 py-2.5 font-mono text-sm text-muted/85">
               <span className="inline-flex items-center gap-1.5">
                 <Command className="h-3.5 w-3.5" /> K to open anywhere
               </span>

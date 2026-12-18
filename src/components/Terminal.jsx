@@ -12,7 +12,7 @@ const LINK = 'text-[#7DD3FC] underline decoration-[#7DD3FC]/40 underline-offset-
 function Line({ children, tone = 'output' }) {
   return (
     <div
-      className={`whitespace-pre-wrap break-words font-mono text-[14px] leading-relaxed ${
+      className={`whitespace-pre-wrap break-words font-mono text-sm leading-relaxed ${
         tone === 'input'
           ? 'text-[#FDE68A]'
           : tone === 'error'
@@ -225,14 +225,14 @@ export default function Terminal() {
   return (
     <section id="terminal" aria-labelledby="terminal-title" className="scroll-mt-28">
       <div className="mb-4">
-        <p className="eyebrow text-[13px]">Developer console</p>
+        <p className="eyebrow text-sm">Developer console</p>
         <h2
           id="terminal-title"
-          className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
+          className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
         >
           Talk to the machine
         </h2>
-        <p className="mt-1.5 max-w-[620px] text-[16px] leading-relaxed text-muted">
+        <p className="mt-3 max-w-[640px] text-base leading-relaxed text-muted">
           A small shell for recruiters in a hurry. Type a command, press Enter, and use the arrow keys for history.
         </p>
       </div>
@@ -245,10 +245,10 @@ export default function Terminal() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
           </span>
-          <span className="ml-1 inline-flex items-center gap-1.5 font-mono text-[13px] text-[#CBD5E1]">
+          <span className="ml-1 inline-flex items-center gap-1.5 font-mono text-sm text-[#CBD5E1]">
             <TerminalSquare className="h-3.5 w-3.5 text-[#F97316]" /> justine@davao-dev — zsh
           </span>
-          <span className="ml-auto font-mono text-[12px] uppercase tracking-[0.1em] text-[#64748B]">
+          <span className="ml-auto font-mono text-sm uppercase tracking-[0.1em] text-slate-400">
             interactive · not a real shell
           </span>
         </div>
@@ -269,7 +269,7 @@ export default function Terminal() {
           ))}
 
           <form onSubmit={submit} className="mt-1 flex items-center gap-2">
-            <span className="shrink-0 font-mono text-[14px] font-semibold text-[#34D399]">{PROMPT}</span>
+            <span className="shrink-0 font-mono text-sm font-semibold text-[#34D399]">{PROMPT}</span>
             <input
               ref={inputRef}
               value={input}
@@ -279,7 +279,7 @@ export default function Terminal() {
               autoComplete="off"
               aria-label="Terminal command"
               placeholder="help"
-              className="min-w-0 flex-1 bg-transparent font-mono text-[14px] text-white caret-[#F97316] outline-none placeholder:text-white/25"
+              className="min-w-0 flex-1 bg-transparent font-mono text-sm text-white caret-[#F97316] outline-none placeholder:text-white/60"
             />
             <span className="h-4 w-2 shrink-0 animate-pulse bg-[#F97316] motion-reduce:animate-none" aria-hidden />
             <button type="submit" className="sr-only">
@@ -294,7 +294,7 @@ export default function Terminal() {
               key={command}
               type="button"
               onClick={() => quick(command)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1.5 font-mono text-[13px] text-[#CBD5E1] transition hover:border-[#F97316]/70 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1.5 font-mono text-sm text-[#CBD5E1] transition hover:border-[#F97316]/70 hover:text-white"
             >
               <ChevronRight className="h-3 w-3 text-[#F97316]" />
               {command}

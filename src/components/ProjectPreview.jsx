@@ -24,9 +24,9 @@ export default function ProjectPreview({ project }) {
         </div>
         <div className="ml-1 flex min-w-0 flex-1 items-center gap-1 rounded-md bg-[#F4F2EC] px-2 py-1">
           <Circle className="h-2 w-2 shrink-0 fill-emerald-500 text-emerald-500" />
-          <span className="truncate font-mono text-[12.5px] text-muted">{repo.replace('https://', '')}</span>
+          <span className="truncate font-mono text-sm text-muted">{repo.replace('https://', '')}</span>
         </div>
-        <span className="hidden shrink-0 rounded-full border border-line bg-white px-1.5 py-[1px] font-mono text-[12px] uppercase tracking-[0.08em] text-muted sm:inline">
+        <span className="hidden shrink-0 rounded-full border border-line bg-white px-1.5 py-[1px] font-mono text-sm uppercase tracking-[0.08em] text-muted sm:inline">
           preview
         </span>
       </div>
@@ -37,11 +37,11 @@ export default function ProjectPreview({ project }) {
       >
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">interactive concept</p>
+            <p className="font-mono text-sm uppercase tracking-[0.14em] text-accent">interactive concept</p>
             <p className="mt-0.5 truncate text-[15.5px] font-bold tracking-[-0.01em] text-ink">{project.title}</p>
           </div>
           <span
-            className="shrink-0 rounded-full px-1.5 py-[2px] font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-white"
+            className="shrink-0 rounded-full px-1.5 py-[2px] font-mono text-sm font-semibold uppercase tracking-[0.08em] text-white"
             style={{ backgroundColor: project.accent ?? '#F97316' }}
           >
             {project.status}
@@ -56,8 +56,8 @@ export default function ProjectPreview({ project }) {
               role="tab"
               aria-selected={tab === index}
               onClick={() => setTab(index)}
-              className={`relative rounded-full px-2 py-1 font-mono text-[12.5px] font-semibold uppercase tracking-[0.06em] transition-colors ${
-                tab === index ? 'text-ink' : 'text-muted/70 hover:text-ink'
+              className={`relative rounded-full px-2 py-1 font-mono text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
+                tab === index ? 'text-ink' : 'text-muted/85 hover:text-ink'
               }`}
             >
               {tab === index && (
@@ -83,8 +83,8 @@ export default function ProjectPreview({ project }) {
             >
               {tab === 0 && (
                 <div>
-                  <p className="line-clamp-3 text-[14px] leading-relaxed text-muted">{project.description}</p>
-                  <div className="mt-2 flex items-center gap-2 font-mono text-[12.5px] uppercase tracking-[0.08em] text-muted/70">
+                  <p className="line-clamp-3 text-sm leading-relaxed text-muted">{project.description}</p>
+                  <div className="mt-2 flex items-center gap-2 font-mono text-sm uppercase tracking-[0.08em] text-muted/85">
                     <span>{project.year}</span>
                     <span className="h-1 w-1 rounded-full bg-line-strong" />
                     <span>{project.category.join(' · ')}</span>
@@ -95,7 +95,7 @@ export default function ProjectPreview({ project }) {
               {tab === 1 && (
                 <ul className="space-y-1.5">
                   {project.features.slice(0, 3).map((feature) => (
-                    <li key={feature} className="flex items-start gap-1.5 text-[14px] leading-snug text-muted">
+                    <li key={feature} className="flex items-start gap-1.5 text-sm leading-snug text-muted">
                       <span className="mt-[4px] h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: project.accent }} />
                       {feature}
                     </li>
@@ -108,7 +108,7 @@ export default function ProjectPreview({ project }) {
                   {project.tech.map((tech) => (
                     <TechTag key={tech}>{tech}</TechTag>
                   ))}
-                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-[#FAF7F1] px-2 py-1 font-mono text-[13.5px] text-muted">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-[#FAF7F1] px-2 py-1 font-mono text-sm text-muted">
                     <ArrowUpRight className="h-3 w-3" />
                     {project.repo ? 'public repo' : 'private build'}
                   </span>
@@ -118,7 +118,7 @@ export default function ProjectPreview({ project }) {
           </AnimatePresence>
         </div>
 
-        <p className="mt-2 text-center font-mono text-[7.5px] uppercase tracking-[0.12em] text-muted/50">
+        <p className="mt-2 text-center font-mono text-sm uppercase tracking-[0.12em] text-muted/75">
           Concept preview · tab through the panes
         </p>
       </div>

@@ -50,7 +50,7 @@ export default function QuickChat() {
   }
 
   const inputClass =
-    'w-full rounded-[10px] border border-line bg-canvas px-2.5 py-2 text-[14px] text-ink outline-none transition placeholder:text-muted/50 focus:border-accent/60'
+    'w-full rounded-[10px] border border-line bg-canvas px-2.5 py-2 text-sm text-ink outline-none transition placeholder:text-muted/75 focus:border-accent/60'
 
   return (
     <div className="fixed bottom-4 right-4 z-[45] sm:bottom-6 sm:right-6">
@@ -68,7 +68,7 @@ export default function QuickChat() {
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">
+                <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-accent">
                   Quick message
                 </p>
                 <p className="mt-0.5 text-[15px] font-bold text-ink">Hire me or ask a question</p>
@@ -90,8 +90,8 @@ export default function QuickChat() {
                 className="group flex w-full items-center gap-2 rounded-[10px] border border-line bg-white/50 px-2.5 py-2 text-left transition hover:border-accent/50"
               >
                 <Mail className="h-4 w-4 shrink-0 text-accent" />
-                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{PROFILE.emailAddress}</span>
-                <Copy className="h-3.5 w-3.5 shrink-0 text-muted/60 group-hover:text-accent" />
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{PROFILE.emailAddress}</span>
+                <Copy className="h-3.5 w-3.5 shrink-0 text-muted/85 group-hover:text-accent" />
               </button>
               <button
                 type="button"
@@ -99,13 +99,13 @@ export default function QuickChat() {
                 className="group flex w-full items-center gap-2 rounded-[10px] border border-line bg-white/50 px-2.5 py-2 text-left transition hover:border-accent/50"
               >
                 <Phone className="h-4 w-4 shrink-0 text-accent" />
-                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{PROFILE.phone}</span>
-                <Copy className="h-3.5 w-3.5 shrink-0 text-muted/60 group-hover:text-accent" />
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{PROFILE.phone}</span>
+                <Copy className="h-3.5 w-3.5 shrink-0 text-muted/85 group-hover:text-accent" />
               </button>
             </div>
 
             {status === 'sent' ? (
-              <div className="mt-2.5 flex items-center gap-2 rounded-[10px] border border-emerald-300 bg-emerald-50 p-2.5 text-[14px] text-emerald-800">
+              <div className="mt-2.5 flex items-center gap-2 rounded-[10px] border border-emerald-300 bg-emerald-50 p-2.5 text-sm text-emerald-800">
                 <Check className="h-4 w-4 shrink-0" /> Message saved. I&apos;ll reply to your email.
               </div>
             ) : (
@@ -138,11 +138,11 @@ export default function QuickChat() {
                   aria-label="Message"
                   className={`${inputClass} resize-none`}
                 />
-                {error && <p className="text-[13px] font-medium text-red-500">{error}</p>}
+                {error && <p className="text-sm font-medium text-red-500">{error}</p>}
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="flex items-center justify-center gap-1.5 rounded-full bg-accent py-2.5 text-[14px] font-bold text-white transition hover:bg-[#D97706] disabled:opacity-70"
+                  className="flex items-center justify-center gap-1.5 rounded-full bg-accent py-2.5 text-sm font-bold text-white transition hover:bg-[#D97706] disabled:opacity-70"
                 >
                   {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   {status === 'sending' ? 'Sending…' : 'Send quick message'}
@@ -160,7 +160,7 @@ export default function QuickChat() {
         whileTap={{ scale: 0.96 }}
         aria-expanded={open}
         aria-label={open ? 'Close quick message' : 'Open quick message and contact'}
-        className="ml-auto flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-[14px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(249,115,22,0.9)]"
+        className="ml-auto flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-bold text-white shadow-[0_18px_40px_-16px_rgba(249,115,22,0.9)]"
       >
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
         <span className="hidden sm:inline">{open ? 'Close' : 'Hire Me'}</span>

@@ -65,9 +65,9 @@ export function TechIcon({ name }) {
 export function TechTag({ children, tone = 'light' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[13.5px] font-medium tracking-tight ${
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-sm font-medium tracking-tight ${
         tone === 'dark'
-          ? 'border-white/10 bg-white/[0.06] text-white/80'
+          ? 'border-white/10 bg-white/[0.06] text-white/90'
           : 'border-line bg-[#FAF7F1] text-muted'
       }`}
     >
@@ -92,7 +92,7 @@ export function SectionHeader({ icon: Icon, title, subtitle, action }) {
       <div className="flex items-start gap-2.5">
         <IconBadge icon={Icon} />
         <div className="min-w-0">
-          <h3 className="text-[14px] font-extrabold uppercase leading-none tracking-[0.09em] text-ink">{title}</h3>
+          <h3 className="text-sm font-extrabold uppercase leading-none tracking-[0.09em] text-ink">{title}</h3>
           <p className="mt-1.5 text-[15px] leading-snug text-muted">{subtitle}</p>
         </div>
       </div>

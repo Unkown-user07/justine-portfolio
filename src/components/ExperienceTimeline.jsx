@@ -47,14 +47,14 @@ export default function ExperienceTimeline() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
       <div className="mb-4">
-        <p className="eyebrow text-[13px]">Experience &amp; credentials</p>
+        <p className="eyebrow text-sm">Experience &amp; credentials</p>
         <h2
           id="experience-title"
-          className="mt-1.5 text-[38px] font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-[42px]"
+          className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
         >
           Field work meets coursework
         </h2>
-        <p className="mt-1.5 max-w-[600px] text-[15.5px] leading-relaxed text-muted">
+        <p className="mt-3 max-w-[640px] text-base leading-relaxed text-muted">
           The same discipline runs through both lanes: plan it, wire it, test it, document it. Expand each entry for the
           actual duties.
         </p>
@@ -89,7 +89,7 @@ export default function ExperienceTimeline() {
                   onClick={() => setOpen(expanded ? null : item.id)}
                   aria-expanded={expanded}
                   aria-controls={`timeline-${item.id}`}
-                  className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-[#FCFAF6]"
+                  className="flex w-full items-start gap-4 p-5 text-left transition-colors hover:bg-[#FCFAF6] sm:p-6"
                 >
                   <span
                     className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[9px] ${
@@ -101,22 +101,22 @@ export default function ExperienceTimeline() {
 
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-accent">
+                      <span className="font-mono text-sm font-semibold uppercase tracking-[0.1em] text-accent">
                         {item.period}
                       </span>
-                      <span className="rounded-full border border-line bg-[#FAF7F1] px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-muted/60">
+                      <span className="rounded-full border border-line bg-[#FAF7F1] px-1.5 py-0.5 font-mono text-sm uppercase tracking-[0.06em] text-muted/85">
                         {item.kind === 'work' ? 'Contract' : item.kind}
                       </span>
                     </span>
-                    <span className="mt-1 block text-[16px] font-extrabold leading-snug tracking-[-0.015em] text-ink">
+                    <span className="mt-1.5 block text-xl font-bold leading-snug tracking-[-0.015em] text-ink md:text-2xl">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[13px] text-muted/70">{item.org}</span>
-                    <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{item.summary}</span>
+                    <span className="mt-0.5 block font-mono text-sm text-muted">{item.org}</span>
+                    <span className="mt-2 block text-base leading-relaxed text-muted">{item.summary}</span>
                   </span>
 
                   <ChevronDown
-                    className={`mt-1 h-4 w-4 shrink-0 text-muted/50 transition-transform duration-300 ${
+                    className={`mt-1 h-4 w-4 shrink-0 text-muted/75 transition-transform duration-300 ${
                       expanded ? 'rotate-180 text-accent' : ''
                     }`}
                   />

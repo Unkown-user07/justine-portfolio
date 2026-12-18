@@ -73,8 +73,8 @@ export default function ContactCTA() {
   }
 
   const inputClass =
-    'w-full rounded-[10px] border bg-[#FAF7F1] px-3 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-muted/45 focus:border-accent/60 focus:bg-white'
-  const labelClass = 'mb-1 block font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-muted/65'
+    'w-full rounded-[10px] border bg-[#FAF7F1] px-3 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-accent/60 focus:bg-white'
+  const labelClass = 'mb-1 block font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted/85'
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
@@ -90,19 +90,19 @@ export default function ContactCTA() {
 
         <div className="relative grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           <div className="flex flex-col">
-            <p className="inline-flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">
+            <p className="inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-accent">
               <Sparkles className="h-3 w-3" /> Contact &amp; hiring
             </p>
             <h2
               id="contact-title"
-              className="mt-2.5 text-balance text-[38px] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-[44px]"
+              className="mt-3 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-5xl"
             >
               Let&apos;s build something that keeps running.
             </h2>
-            <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-emerald-300">
+            <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.08em] text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" /> Open to hire · full-stack and technical roles
             </p>
-            <p className="mt-2.5 max-w-[380px] text-[15.5px] leading-relaxed text-white/60">
+            <p className="mt-3 max-w-[440px] text-base leading-relaxed text-white/85">
               Open to freelance builds, full-time roles, and electrical/solar work around Davao Del Sur. Tell me what
               needs to exist — I&apos;ll tell you how I&apos;d ship it.
             </p>
@@ -117,12 +117,12 @@ export default function ContactCTA() {
                   <Mail className="h-3.5 w-3.5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[7.5px] uppercase tracking-[0.12em] text-white/40">Email</span>
+                  <span className="block font-mono text-sm uppercase tracking-[0.12em] text-white/75">Email</span>
                   <span className="mt-0.5 block truncate text-[15px] font-semibold text-white/90">
                     {PROFILE.emailAddress}
                   </span>
                 </span>
-                <Copy className="h-3.5 w-3.5 shrink-0 text-white/35 transition group-hover:text-accent" />
+                <Copy className="h-3.5 w-3.5 shrink-0 text-white/70 transition group-hover:text-accent" />
               </button>
 
               <button
@@ -134,29 +134,29 @@ export default function ContactCTA() {
                   <Phone className="h-3.5 w-3.5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[7.5px] uppercase tracking-[0.12em] text-white/40">Phone</span>
+                  <span className="block font-mono text-sm uppercase tracking-[0.12em] text-white/75">Phone</span>
                   <span className="mt-0.5 block truncate text-[15px] font-semibold text-white/90">
                     {PROFILE.phone}
                   </span>
                 </span>
-                <Copy className="h-3.5 w-3.5 shrink-0 text-white/35 transition group-hover:text-accent" />
+                <Copy className="h-3.5 w-3.5 shrink-0 text-white/70 transition group-hover:text-accent" />
               </button>
             </div>
 
             <div className="mt-3 space-y-2">
-              <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/40">Live systems</p>
+              <p className="font-mono text-sm uppercase tracking-[0.1em] text-white/75">Live systems</p>
               {LIVE_PROJECTS.map((project) => (
                 <a
                   key={project.id}
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 rounded-[10px] border border-white/10 bg-white/[0.04] px-3 py-2 text-[14px] font-medium text-white/80 transition hover:border-emerald-400/50 hover:text-white"
+                  className="group flex items-center gap-2 rounded-[10px] border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-medium text-white/90 transition hover:border-emerald-400/50 hover:text-white"
                 >
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
                   <span className="min-w-0 flex-1 truncate">{project.title}</span>
-                  <span className="font-mono text-[12px] text-white/40">{project.deployHost}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/40 transition group-hover:text-emerald-300" />
+                  <span className="font-mono text-sm text-white/75">{project.deployHost}</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/75 transition group-hover:text-emerald-300" />
                 </a>
               ))}
             </div>
@@ -172,7 +172,7 @@ export default function ContactCTA() {
                     rel="noreferrer noopener"
                     aria-label={item.label}
                     title={item.note ? `${item.label} — ${item.note}` : item.label}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-white/60 transition hover:border-accent/50 hover:text-accent"
+                    className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-white/85 transition hover:border-accent/50 hover:text-accent"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -181,13 +181,13 @@ export default function ContactCTA() {
               <a
                 href={PROFILE.resume}
                 download={PROFILE.resumeName}
-                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[13px] font-medium text-white/70 transition hover:border-accent/60 hover:text-white"
+                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-mono text-sm font-medium text-white/85 transition hover:border-accent/60 hover:text-white"
               >
                 <Download className="h-3 w-3 text-accent" /> Resume
               </a>
             </div>
 
-            <p className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-[12px] uppercase tracking-[0.08em] text-white/35">
+            <p className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-sm uppercase tracking-[0.08em] text-white/70">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Available for work · Philippines (UTC+8)
             </p>
@@ -203,7 +203,7 @@ export default function ContactCTA() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
                   <Check className="h-6 w-6" strokeWidth={2.5} />
                 </span>
-                <h3 className="mt-3 text-[21px] font-extrabold tracking-[-0.02em] text-ink">Inquiry saved</h3>
+                <h3 className="mt-3 text-xl font-bold tracking-[-0.02em] text-ink md:text-2xl">Inquiry saved</h3>
                 <p className="mt-1.5 max-w-[280px] text-[15px] leading-relaxed text-muted">
                   Thanks for reaching out. This demo stores the message in your browser — for a guaranteed reply, email{' '}
                   <a href={PROFILE.email} className="font-semibold text-accent hover:underline">
@@ -223,7 +223,7 @@ export default function ContactCTA() {
               <form onSubmit={submit} noValidate>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[15.5px] font-extrabold tracking-[-0.01em] text-ink">Start an inquiry</p>
-                  <span className="inline-flex items-center gap-1 font-mono text-[12px] uppercase tracking-[0.06em] text-muted/50">
+                  <span className="inline-flex items-center gap-1 font-mono text-sm uppercase tracking-[0.06em] text-muted/75">
                     <ShieldCheck className="h-2.5 w-2.5 text-emerald-500" /> No spam
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function ContactCTA() {
                       aria-invalid={Boolean(errors.name)}
                       className={`${inputClass} ${errors.name ? 'border-red-300' : 'border-line'}`}
                     />
-                    {errors.name && <p className="mt-1 font-mono text-[12.5px] text-red-500">{errors.name}</p>}
+                    {errors.name && <p className="mt-1 font-mono text-sm text-red-500">{errors.name}</p>}
                   </div>
                   <div>
                     <label htmlFor="cta-email" className={labelClass}>
@@ -259,7 +259,7 @@ export default function ContactCTA() {
                       aria-invalid={Boolean(errors.email)}
                       className={`${inputClass} ${errors.email ? 'border-red-300' : 'border-line'}`}
                     />
-                    {errors.email && <p className="mt-1 font-mono text-[12.5px] text-red-500">{errors.email}</p>}
+                    {errors.email && <p className="mt-1 font-mono text-sm text-red-500">{errors.email}</p>}
                   </div>
                 </div>
 
@@ -294,7 +294,7 @@ export default function ContactCTA() {
                     aria-invalid={Boolean(errors.message)}
                     className={`${inputClass} resize-none ${errors.message ? 'border-red-300' : 'border-line'}`}
                   />
-                  {errors.message && <p className="mt-1 font-mono text-[12.5px] text-red-500">{errors.message}</p>}
+                  {errors.message && <p className="mt-1 font-mono text-sm text-red-500">{errors.message}</p>}
                 </div>
 
                 <button
@@ -310,7 +310,7 @@ export default function ContactCTA() {
                   {status === 'sending' ? 'Sending…' : 'Send inquiry'}
                 </button>
 
-                <p className="mt-2 flex items-center justify-between gap-2 font-mono text-[7.5px] uppercase tracking-[0.05em] text-muted/45">
+                <p className="mt-2 flex items-center justify-between gap-2 font-mono text-sm uppercase tracking-[0.05em] text-muted/70">
                   <span>Stored locally · demo form</span>
                   <a href={`mailto:${PROFILE.emailAddress}`} className="inline-flex items-center gap-0.5 hover:text-accent">
                     Email directly <ArrowUpRight className="h-2 w-2" />

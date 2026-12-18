@@ -27,7 +27,7 @@ export default function SectionRail({ active, onNavigate }) {
             className="group relative flex h-6 items-center justify-end pl-3 pr-1"
           >
             <span
-              className={`pointer-events-none absolute right-8 translate-x-1.5 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] opacity-0 shadow-sm transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${
+              className={`pointer-events-none absolute right-8 translate-x-1.5 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1 font-mono text-sm font-semibold uppercase tracking-[0.08em] opacity-0 shadow-sm transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${
                 isActive ? 'text-accent' : 'text-ink'
               }`}
             >

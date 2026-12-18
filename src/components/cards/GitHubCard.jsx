@@ -18,12 +18,12 @@ function splitRows(items) {
 
 function RepoPill({ repo, onOpen }) {
   const className =
-    'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-[#FAF7F1] px-2.5 py-[6px] font-mono text-[13.5px] text-ink/75 transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-ink'
+    'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-[#FAF7F1] px-2.5 py-[6px] font-mono text-sm text-ink/85 transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-ink'
   const content = (
     <>
       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: repo.color }} aria-hidden />
       {repo.name}
-      <span className="text-muted/50">•</span>
+      <span className="text-muted/75">•</span>
       <span className="text-muted">{repo.lang}</span>
     </>
   )
@@ -92,8 +92,8 @@ export default function GitHubCard({ className = '', onSelectProject }) {
 
       <div className="mt-4 rounded-[12px] border border-line bg-[#FCFAF6] p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted/80">Contribution activity</p>
-          <span className="inline-flex items-center gap-1 font-mono text-[13px] text-muted/70">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted/90">Contribution activity</p>
+          <span className="inline-flex items-center gap-1 font-mono text-sm text-muted/85">
             <Star className="h-2.5 w-2.5 text-accent" />
             {PROFILE.stats.contributions}+ this year
           </span>
@@ -126,21 +126,21 @@ export default function GitHubCard({ className = '', onSelectProject }) {
         </div>
 
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 font-mono text-[12.5px] text-muted/60">
+          <p className="flex items-center gap-1.5 font-mono text-sm text-muted/85">
             <span
               className={`h-1.5 w-1.5 rounded-full ${source === 'live' ? 'bg-emerald-500' : 'bg-line-strong'}`}
               aria-hidden
             />
             {sourceLabel}
-            <span className="text-muted/40">·</span>
+            <span className="text-muted/65">·</span>
             last 20 weeks
           </p>
           <div className="flex items-center gap-1">
-            <span className="font-mono text-[12.5px] text-muted/60">Less</span>
+            <span className="font-mono text-sm text-muted/85">Less</span>
             {LEVELS.map((color) => (
               <span key={color} className="h-[7px] w-[7px] rounded-[1.5px]" style={{ backgroundColor: color }} />
             ))}
-            <span className="font-mono text-[12.5px] text-muted/60">More</span>
+            <span className="font-mono text-sm text-muted/85">More</span>
           </div>
         </div>
       </div>
@@ -156,7 +156,7 @@ export default function GitHubCard({ className = '', onSelectProject }) {
             className={`px-2 py-2 text-center ${index > 0 ? 'border-l border-line' : ''}`}
           >
             <p className="text-[16px] font-bold leading-none tracking-[-0.02em] text-ink">{stat.value}</p>
-            <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.1em] text-muted/70">{stat.label}</p>
+            <p className="mt-1 font-mono text-sm uppercase tracking-[0.1em] text-muted/85">{stat.label}</p>
           </div>
         ))}
       </div>
