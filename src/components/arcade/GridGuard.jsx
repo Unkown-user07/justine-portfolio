@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   AlertTriangle,
   ArrowRight,
   BatteryCharging,
   Check,
+  CloudSun,
   Lightbulb,
   Monitor,
   PlugZap,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
   Router,
   Snowflake,
+  Star,
   Sun,
   Zap,
 } from 'lucide-react'
@@ -61,6 +63,33 @@ const LEVELS = [
   },
 ]
 
+// Weather cycles per difficulty: interval in ms, irradiance factors (% of inverter rating), battery drain rate.
+const WEATHER_CONFIG = {
+  chill: { interval: 7000, factors: [100, 92, 108, 96, 104], drain: 0.7 },
+  standard: { interval: 5200, factors: [100, 68, 115, 82, 95], drain: 1 },
+  pro: { interval: 3900, factors: [100, 58, 116, 70, 48], drain: 1.3 },
+}
+
+const WIRE_COLORS = {
+  emerald: '#10B981',
+  amber: '#F59E0B',
+  crimson: '#EF4444',
+}
+
+function weatherLabel(pct) {
+  if (pct >= 110) return 'Peak Noon'
+  if (pct >= 95) return 'Sunny'
+  if (pct >= 80) return 'Mostly Sunny'
+  if (pct >= 60) return 'Partly Cloudy'
+  return 'Overcast'
+}
+
+function shedCandidates(appliances, breakerMap) {
+  const active = appliances.filter((item) => breakerMap[item.id])
+  const optional = active.filter((item) => !item.required).sort((a, b) => b.watts - a.watts)
+  return optional.length ? optional : active.slice().sort((a, b) => b.watts - a.watts)
+}
+
 const PORT_X = [72, 224, 376, 528, 680]
 const NEUTRAL_MESSAGE = { tone: 'neutral', text: 'Toggle branch breakers, then energize the system.' }
 
@@ -92,66 +121,162 @@ function SchematicNode({ x, y, w, label, value, active }) {
   )
 }
 
-function FlowPath({ d, active }) {
+function FlowPath({ d, active, status = 'emerald' }) {
+  const color = WIRE_COLORS[status] ?? WIRE_COLORS.emerald
   return (
     <>
       <path d={d} fill="none" stroke="#E2DFD6" strokeWidth="2" strokeLinecap="round" />
       {active && (
-        <path
-          d={d}
-          fill="none"
-          stroke="#EA580C"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeDasharray="3 11"
-          className="arcade-flow"
-          filter="url(#arcadeGlow)"
-        />
+        <>
+          <path d={d} fill="none" stroke={color} strokeOpacity="0.22" strokeWidth="5" strokeLinecap="round" />
+          <path
+            d={d}
+            fill="none"
+            stroke={color}
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeDasharray="2 12"
+            className="arcade-flow"
+            filter="url(#arcadeGlow)"
+          />
+        </>
       )}
     </>
   )
 }
 
-export default function GridGuard({ audio, onHighScore }) {
+function StarRow({ count, size = 'h-3.5 w-3.5' }) {
+  return (
+    <span className="inline-flex items-center gap-0.5 text-amber-500" aria-label={`${count} of 3 stars`}>
+      {[1, 2, 3].map((n) => (
+        <Star key={n} className={`${size} ${n <= count ? 'fill-current' : 'text-line-strong'}`} />
+      ))}
+    </span>
+  )
+}
+
+export default function GridGuard({ audio, onHighScore, paused = false, difficulty = 'standard' }) {
   const [level, setLevel] = useState(0)
   const [breakers, setBreakers] = useState(() => Object.fromEntries(LEVELS[0].appliances.map((item) => [item.id, true])))
   const [energized, setEnergized] = useState(false)
   const [trip, setTrip] = useState(false)
+  const [offending, setOffending] = useState([])
   const [message, setMessage] = useState(NEUTRAL_MESSAGE)
   const [score, setScore] = useState(0)
   const [complete, setComplete] = useState(false)
+  const [weatherFactor, setWeatherFactor] = useState(100)
+  const [battery, setBattery] = useState(100)
+  const [levelTrips, setLevelTrips] = useState(0)
+  const [levelStars, setLevelStars] = useState(() => LEVELS.map(() => 0))
   const tripTimer = useRef(null)
+  const winTimer = useRef(null)
+  const batteryRef = useRef(100)
+  const weatherIndex = useRef(0)
   const reduce = useReducedMotion()
 
   const data = LEVELS[level]
+  const weatherCfg = WEATHER_CONFIG[difficulty] ?? WEATHER_CONFIG.standard
   const safe = Math.round(data.inverter * 0.8)
   const load = data.appliances.reduce((sum, item) => sum + (breakers[item.id] ? item.watts : 0), 0)
   const pct = Math.round((load / data.inverter) * 100)
   const criticalOffline = data.appliances.filter((item) => item.required && !breakers[item.id])
+  const pvOutput = Math.round((data.inverter * weatherFactor) / 100)
+  const weather = weatherLabel(weatherFactor)
 
   const meterColor = pct > 100 ? '#DC2626' : pct > 75 ? '#D97706' : '#059669'
   const meterLabel = pct > 100 ? 'Overload' : pct > 75 ? 'High load' : 'Healthy'
   const circumference = 2 * Math.PI * 46
 
-  useEffect(() => () => window.clearTimeout(tripTimer.current), [])
+  const busStatus = trip ? 'crimson' : pct >= 88 || battery < 30 ? 'amber' : 'emerald'
+  const branchStatus = trip ? 'amber' : pct >= 88 || battery < 30 ? 'amber' : 'emerald'
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(tripTimer.current)
+      window.clearTimeout(winTimer.current)
+    },
+    [],
+  )
+
+  // Reset the sky when a level or difficulty starts.
+  useEffect(() => {
+    const config = WEATHER_CONFIG[difficulty] ?? WEATHER_CONFIG.standard
+    weatherIndex.current = 0
+    setWeatherFactor(config.factors[0])
+  }, [level, difficulty])
+
+  // Dynamic day / cloud cycle: PV output fluctuates while the level is active.
+  useEffect(() => {
+    if (paused || complete) return undefined
+    const config = WEATHER_CONFIG[difficulty] ?? WEATHER_CONFIG.standard
+    const id = window.setInterval(() => {
+      weatherIndex.current = (weatherIndex.current + 1) % config.factors.length
+      setWeatherFactor(config.factors[weatherIndex.current])
+    }, config.interval)
+    return () => window.clearInterval(id)
+  }, [paused, difficulty, level, complete])
+
+  const tripBreaker = useCallback(
+    (diagnostic, offenderIds = []) => {
+      setEnergized(false)
+      setTrip(true)
+      setOffending(offenderIds)
+      setLevelTrips((count) => count + 1)
+      setMessage({ tone: 'danger', text: diagnostic })
+      audio?.play('buzz')
+      window.clearTimeout(tripTimer.current)
+      tripTimer.current = window.setTimeout(() => {
+        setTrip(false)
+        setOffending([])
+      }, 1000)
+    },
+    [audio],
+  )
+
+  // Live battery balance while energized: surplus PV charges, deficit drains.
+  useEffect(() => {
+    if (!energized || paused || complete) return undefined
+    const config = WEATHER_CONFIG[difficulty] ?? WEATHER_CONFIG.standard
+    const tickMs = 200
+    const id = window.setInterval(() => {
+      const deficit = load - pvOutput
+      const rate =
+        deficit > 0
+          ? -(deficit / data.inverter) * 26 * config.drain
+          : ((pvOutput - load) / data.inverter) * 16
+      const next = Math.max(0, Math.min(100, batteryRef.current + rate * (tickMs / 1000)))
+      batteryRef.current = next
+      setBattery(next)
+      if (next <= 0) {
+        window.clearInterval(id)
+        const offenders = shedCandidates(data.appliances, breakers)
+        tripBreaker(
+          `Battery depleted — PV supplies only ${pvOutput} W of ${load} W. Shed ${offenders
+            .map((item) => item.name)
+            .join(' / ')} or wait for the sun to recover the bank.`,
+          offenders.map((item) => item.id),
+        )
+      }
+    }, tickMs)
+    return () => window.clearInterval(id)
+  }, [energized, paused, complete, load, pvOutput, data, difficulty, breakers, tripBreaker])
 
   const toggleBreaker = (id) => {
+    if (complete) return
+    window.clearTimeout(tripTimer.current)
     setBreakers((current) => ({ ...current, [id]: !current[id] }))
     setEnergized(false)
+    setTrip(false)
+    setOffending([])
+    setBattery(100)
+    batteryRef.current = 100
     setMessage(NEUTRAL_MESSAGE)
     audio?.play('click')
   }
 
-  const tripBreaker = (diagnostic) => {
-    setEnergized(false)
-    setTrip(true)
-    setMessage({ tone: 'danger', text: diagnostic })
-    audio?.play('buzz')
-    window.clearTimeout(tripTimer.current)
-    tripTimer.current = window.setTimeout(() => setTrip(false), 650)
-  }
-
   const energize = () => {
+    if (complete) return
+
     if (criticalOffline.length) {
       setMessage({
         tone: 'warning',
@@ -161,60 +286,88 @@ export default function GridGuard({ audio, onHighScore }) {
       return
     }
 
-    if (load > safe) {
-      tripBreaker(
-        `Breaker trip: ${load} W demand exceeds the ${safe} W safe ceiling (80% of ${data.inverter} W). Shed ${
-          load - safe
-        } W and retry.`,
-      )
-      return
-    }
-
     if (load === 0) {
       setMessage({ tone: 'warning', text: 'Nothing is routed. Close at least one branch breaker first.' })
       audio?.play('error')
       return
     }
 
-    setEnergized(true)
-    const gained = 100 + Math.max(0, Math.round((1 - load / data.inverter) * 150))
-    setScore((current) => {
-      const next = current + gained
-      onHighScore?.(next)
+    if (load > safe) {
+      const offenders = shedCandidates(data.appliances, breakers)
+      tripBreaker(
+        `EIM tip: Inverter overloaded by ${load - safe} W — shed ${offenders
+          .map((item) => item.name)
+          .join(' / ')} or shift heavy loads to Battery.`,
+        offenders.map((item) => item.id),
+      )
+      return
+    }
+
+    const marginOk = load <= safe * 0.92
+    const stars = 1 + (levelTrips === 0 ? 1 : 0) + (marginOk ? 1 : 0)
+    setLevelStars((prev) => {
+      const next = [...prev]
+      next[level] = stars
       return next
     })
+
+    setEnergized(true)
+    setBattery(100)
+    batteryRef.current = 100
+    const gained = 100 + Math.max(0, Math.round((1 - load / data.inverter) * 150)) + stars * 40
+    const total = score + gained
+    setScore(total)
+    onHighScore?.(total)
     setMessage({
       tone: 'success',
-      text: `${data.name} energized — ${load} W stable at ${pct}% inverter load. +${gained} pts.`,
+      text: `${data.name} energized — ${load} W stable at ${pct}% load · ${stars}/3 stars. +${gained} pts.`,
     })
     audio?.play('chime')
+
     if (level === LEVELS.length - 1) {
       setComplete(true)
-      window.setTimeout(() => audio?.play('win'), 220)
+      winTimer.current = window.setTimeout(() => audio?.play('win'), 220)
     }
   }
 
   const nextLevel = () => {
     if (level >= LEVELS.length - 1) return
     const next = level + 1
+    window.clearTimeout(tripTimer.current)
     setLevel(next)
     setBreakers(Object.fromEntries(LEVELS[next].appliances.map((item) => [item.id, true])))
     setEnergized(false)
     setTrip(false)
+    setOffending([])
+    setLevelTrips(0)
     setMessage(NEUTRAL_MESSAGE)
+    setBattery(100)
+    batteryRef.current = 100
     audio?.play('click')
   }
 
   const reset = () => {
+    window.clearTimeout(tripTimer.current)
+    window.clearTimeout(winTimer.current)
+    weatherIndex.current = 0
     setLevel(0)
     setBreakers(Object.fromEntries(LEVELS[0].appliances.map((item) => [item.id, true])))
     setEnergized(false)
     setTrip(false)
+    setOffending([])
     setComplete(false)
     setScore(0)
     setMessage(NEUTRAL_MESSAGE)
+    setBattery(100)
+    batteryRef.current = 100
+    setWeatherFactor(weatherCfg.factors[0])
+    setLevelTrips(0)
+    setLevelStars(LEVELS.map(() => 0))
     audio?.play('click')
   }
+
+  const totalStars = levelStars.reduce((sum, value) => sum + value, 0)
+  const currentStars = levelStars[level] || 0
 
   return (
     <div>
@@ -231,14 +384,30 @@ export default function GridGuard({ audio, onHighScore }) {
                     : 'border-line bg-white text-muted/60'
               }`}
             >
-              {index < level ? <Check className="h-2.5 w-2.5" /> : <span>{index + 1}</span>}
+              {levelStars[index] > 0 ? (
+                <span className="inline-flex items-center gap-0.5 text-amber-400">
+                  {Array.from({ length: levelStars[index] }, (_, starIndex) => (
+                    <Star key={starIndex} className="h-2.5 w-2.5 fill-current" />
+                  ))}
+                </span>
+              ) : index < level ? (
+                <Check className="h-2.5 w-2.5" />
+              ) : (
+                <span>{index + 1}</span>
+              )}
               {item.name}
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[14px] uppercase tracking-[0.08em] text-muted/60">Score</span>
-          <span className="font-mono text-[16px] font-bold text-ink">{score}</span>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1 font-mono text-[14px] text-amber-600">
+            <Star className="h-3 w-3 fill-current" />
+            {totalStars}/9
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="font-mono text-[14px] uppercase tracking-[0.08em] text-muted/60">Score</span>
+            <span className="font-mono text-[16px] font-bold text-ink">{score}</span>
+          </span>
         </div>
       </div>
 
@@ -269,31 +438,38 @@ export default function GridGuard({ audio, onHighScore }) {
 
               <rect width="780" height="210" fill="url(#gridguardGrid)" />
 
-              <FlowPath d="M138 45H166" active={energized} />
-              <FlowPath d="M286 45H314" active={energized} />
-              <FlowPath d="M440 45H468" active={energized} />
-              <FlowPath d="M594 45H622" active={energized} />
-              <FlowPath d="M697 74V112H72" active={energized} />
+              <FlowPath d="M138 45H166" active={energized || trip} status={busStatus} />
+              <FlowPath d="M286 45H314" active={energized || trip} status={busStatus} />
+              <FlowPath d="M440 45H468" active={energized || trip} status={busStatus} />
+              <FlowPath d="M594 45H622" active={energized || trip} status={busStatus} />
+              <FlowPath d="M697 74V112H72" active={energized || trip} status={busStatus} />
 
               <SchematicNode x={8} y={16} w={130} label="SOLAR ARRAY" value={data.solar} active={energized} />
-              <SchematicNode x={166} y={16} w={120} label="MPPT" value="Charge control" active={energized} />
-              <SchematicNode x={314} y={16} w={126} label="BATTERY" value={data.battery} active={energized} />
+              <SchematicNode x={166} y={16} w={120} label="MPPT" value={`PV ${pvOutput} W`} active={energized} />
+              <SchematicNode x={314} y={16} w={126} label="BATTERY" value={`${Math.round(battery)}% reserve`} active={energized} />
               <SchematicNode x={468} y={16} w={126} label="INVERTER" value={`${data.inverter} W`} active={energized} />
               <SchematicNode x={622} y={16} w={150} label="BREAKERS" value="20 A / 30 A bus" active={energized} />
 
               {data.appliances.map((item, index) => {
                 const x = PORT_X[index]
                 const on = breakers[item.id]
+                const isOffending = trip && offending.includes(item.id)
+                const flowing = (energized && on) || isOffending
+                const status = isOffending
+                  ? 'crimson'
+                  : energized && on
+                    ? branchStatus
+                    : 'emerald'
                 return (
                   <g key={item.id}>
-                    <FlowPath d={`M${x} 112V170`} active={energized && on} />
+                    <FlowPath d={`M${x} 112V170`} active={flowing} status={status} />
                     <circle
                       cx={x}
                       cy={178}
                       r="10"
-                      fill={on ? '#fff7ed' : '#ffffff'}
-                      stroke={on ? '#fdba74' : '#e2dfd6'}
-                      strokeWidth="1.3"
+                      fill={isOffending ? '#fee2e2' : on ? '#fff7ed' : '#ffffff'}
+                      stroke={isOffending ? '#ef4444' : on ? '#fdba74' : '#e2dfd6'}
+                      strokeWidth={isOffending ? '2' : '1.3'}
                     />
                     <text
                       x={x}
@@ -301,7 +477,7 @@ export default function GridGuard({ audio, onHighScore }) {
                       textAnchor="middle"
                       fontSize="12"
                       fontWeight="700"
-                      fill={on ? '#ea580c' : '#94a3b8'}
+                      fill={isOffending ? '#dc2626' : on ? '#ea580c' : '#94a3b8'}
                       fontFamily="ui-monospace, monospace"
                     >
                       {index + 1}
@@ -312,7 +488,13 @@ export default function GridGuard({ audio, onHighScore }) {
               })}
 
               <text x="12" y="200" fontSize="11" fill="#94a3b8" fontFamily="ui-monospace, monospace">
-                {energized ? 'CURRENT FLOWING · SYSTEM STABLE' : 'SYSTEM ISOLATED · BREAKERS OPEN'}
+                {trip
+                  ? 'BREAKER TRIPPED · FAULT ON HIGHLIGHTED CIRCUIT'
+                  : energized
+                    ? load > pvOutput
+                      ? 'CURRENT FLOWING · BATTERY COVERING DEFICIT'
+                      : 'CURRENT FLOWING · PV SURPLUS CHARGING'
+                    : 'SYSTEM ISOLATED · BREAKERS OPEN'}
               </text>
               <text x="768" y="200" textAnchor="end" fontSize="11" fill="#94a3b8" fontFamily="ui-monospace, monospace">
                 SAFE LIMIT {safe} W
@@ -324,23 +506,27 @@ export default function GridGuard({ audio, onHighScore }) {
             {data.appliances.map((item, index) => {
               const Icon = item.icon
               const on = breakers[item.id]
+              const isOffending = trip && offending.includes(item.id)
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => toggleBreaker(item.id)}
+                  disabled={complete}
                   aria-pressed={on}
                   aria-label={`${on ? 'Open' : 'Close'} ${item.name} breaker`}
-                  className={`relative flex min-w-0 flex-col rounded-[11px] border p-2.5 text-left transition-all ${
-                    on
-                      ? 'border-accent/35 bg-white shadow-[0_4px_12px_-8px_rgba(234,88,12,0.5)]'
-                      : 'border-line bg-[#FAF7F1] opacity-75 hover:opacity-100'
+                  className={`relative flex min-w-0 flex-col rounded-[11px] border p-2.5 text-left transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+                    isOffending
+                      ? `border-red-400 bg-red-50 ring-2 ring-red-300/60 ${reduce ? '' : 'arcade-shake'}`
+                      : on
+                        ? 'border-accent/35 bg-white shadow-[0_4px_12px_-8px_rgba(234,88,12,0.5)]'
+                        : 'border-line bg-[#FAF7F1] opacity-75 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-1">
                     <span
                       className={`grid h-6 w-6 place-items-center rounded-[7px] ${
-                        on ? 'bg-accent-soft text-accent' : 'bg-pill text-muted'
+                        isOffending ? 'bg-red-100 text-red-600' : on ? 'bg-accent-soft text-accent' : 'bg-pill text-muted'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
@@ -376,6 +562,38 @@ export default function GridGuard({ audio, onHighScore }) {
         </div>
 
         <div className="flex flex-col rounded-[14px] border border-line bg-[#FAF7F1] p-3">
+          <div className="mb-2 rounded-[9px] border border-line bg-white px-2.5 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/75">
+                {weatherFactor >= 90 ? (
+                  <Sun
+                    className={`h-3.5 w-3.5 text-amber-500 ${reduce ? '' : 'animate-[spin_14s_linear_infinite]'}`}
+                  />
+                ) : (
+                  <CloudSun className="h-3.5 w-3.5 text-sky-500" />
+                )}
+                {weather} {weatherFactor}%
+              </span>
+              <span className="font-mono text-[12px] text-muted/70">PV {pvOutput} W</span>
+            </div>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
+              <div
+                className="h-full rounded-full transition-[width,background-color] duration-700 ease-out"
+                style={{
+                  width: `${Math.min(100, (weatherFactor / 120) * 100)}%`,
+                  background: weatherFactor >= 90 ? '#F59E0B' : weatherFactor >= 65 ? '#FBBF24' : '#94A3B8',
+                }}
+              />
+            </div>
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted/50">
+              {energized
+                ? load > pvOutput
+                  ? `Battery draining · deficit ${load - pvOutput} W`
+                  : `PV surplus +${pvOutput - load} W · charging`
+                : 'Irradiance shifts PV output while energized'}
+            </p>
+          </div>
+
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-[14px] font-semibold uppercase tracking-[0.12em] text-muted/65">Inverter load</p>
             <span className="rounded-full border border-line bg-white px-1.5 py-0.5 font-mono text-[14px] uppercase tracking-[0.04em] text-muted/60">
@@ -410,7 +628,7 @@ export default function GridGuard({ audio, onHighScore }) {
           <div className="mt-1.5 space-y-1 border-t border-line pt-2">
             {[
               { icon: Sun, label: 'Array', value: data.solar },
-              { icon: BatteryCharging, label: 'Battery', value: data.battery },
+              { icon: BatteryCharging, label: 'Battery', value: `${Math.round(battery)}% reserve` },
               { icon: PlugZap, label: 'Inverter', value: `${data.inverter} W` },
             ].map((row) => {
               const Icon = row.icon
@@ -447,11 +665,23 @@ export default function GridGuard({ audio, onHighScore }) {
             <span>{message.text}</span>
           </div>
 
+          {energized && !complete && (
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-[9px] border border-line bg-white px-2 py-1.5">
+              <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-muted/60">Level rating</span>
+              <StarRow count={currentStars} />
+            </div>
+          )}
+
           {complete ? (
             <div className="mt-2">
-              <p className="rounded-[9px] border border-emerald-200 bg-emerald-50 px-2 py-2 text-center text-[14px] font-semibold text-emerald-700">
-                All three grids online. Final score {score}.
-              </p>
+              <div className="rounded-[9px] border border-emerald-200 bg-emerald-50 px-2 py-2 text-center text-[14px] font-semibold text-emerald-700">
+                <p className="inline-flex items-center gap-1">
+                  All three grids online · <StarRow count={3} size="h-3 w-3" /> {totalStars}/9 stars
+                </p>
+                <p className="mt-0.5 font-mono text-[12.5px] font-medium uppercase tracking-[0.06em]">
+                  Final score {score}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={reset}
@@ -496,6 +726,10 @@ export default function GridGuard({ audio, onHighScore }) {
               {energized ? 'Live' : 'Isolated'}
             </span>
           </div>
+
+          <p className="mt-2 border-t border-line pt-1.5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.04em] text-muted/40">
+            Stars: 1 for energizing · +1 for zero trips · +1 for a load margin under 92% of the safe ceiling.
+          </p>
         </div>
       </div>
     </div>

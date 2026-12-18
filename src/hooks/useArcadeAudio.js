@@ -13,6 +13,7 @@ function readMuted() {
 /**
  * Small Web Audio synth: no files, no dependencies. Every sound is generated
  * on demand from oscillators so the arcade stays a single deployable bundle.
+ * play(kind, { pitch }) shifts every tone by a multiplier for fever streaks.
  */
 export default function useArcadeAudio() {
   const ctxRef = useRef(null)
@@ -61,43 +62,51 @@ export default function useArcadeAudio() {
   )
 
   const play = useCallback(
-    (kind) => {
+    (kind, options) => {
       if (muted) return
+      const pitch = Math.max(0.5, Math.min(2, Number(options?.pitch) || 1))
+      const t = (config) =>
+        tone({
+          ...config,
+          freq: config.freq * pitch,
+          ...(config.to ? { to: config.to * pitch } : {}),
+        })
+
       switch (kind) {
         case 'click':
-          tone({ freq: 520, to: 380, dur: 0.045, type: 'square', gain: 0.025 })
+          t({ freq: 520, to: 380, dur: 0.045, type: 'square', gain: 0.025 })
           break
         case 'chime':
-          tone({ freq: 523.25, dur: 0.14, type: 'triangle', gain: 0.055 })
-          tone({ freq: 659.25, dur: 0.16, type: 'triangle', gain: 0.05, delay: 0.08 })
-          tone({ freq: 783.99, dur: 0.24, type: 'triangle', gain: 0.045, delay: 0.16 })
+          t({ freq: 523.25, dur: 0.14, type: 'triangle', gain: 0.055 })
+          t({ freq: 659.25, dur: 0.16, type: 'triangle', gain: 0.05, delay: 0.08 })
+          t({ freq: 783.99, dur: 0.24, type: 'triangle', gain: 0.045, delay: 0.16 })
           break
         case 'ding':
-          tone({ freq: 1046.5, dur: 0.09, type: 'triangle', gain: 0.05 })
-          tone({ freq: 1568, dur: 0.2, type: 'sine', gain: 0.04, delay: 0.055 })
+          t({ freq: 1046.5, dur: 0.09, type: 'triangle', gain: 0.05 })
+          t({ freq: 1568, dur: 0.2, type: 'sine', gain: 0.04, delay: 0.055 })
           break
         case 'buzz':
-          tone({ freq: 110, to: 70, dur: 0.24, type: 'sawtooth', gain: 0.06 })
-          tone({ freq: 55, to: 42, dur: 0.26, type: 'square', gain: 0.04, delay: 0.02 })
+          t({ freq: 110, to: 70, dur: 0.24, type: 'sawtooth', gain: 0.06 })
+          t({ freq: 55, to: 42, dur: 0.26, type: 'square', gain: 0.04, delay: 0.02 })
           break
         case 'pop':
-          tone({ freq: 760, to: 280, dur: 0.09, type: 'sine', gain: 0.05 })
+          t({ freq: 760, to: 280, dur: 0.09, type: 'sine', gain: 0.05 })
           break
         case 'start':
-          tone({ freq: 392, dur: 0.12, type: 'triangle', gain: 0.05 })
-          tone({ freq: 587.33, dur: 0.14, type: 'triangle', gain: 0.05, delay: 0.1 })
-          tone({ freq: 880, dur: 0.26, type: 'triangle', gain: 0.045, delay: 0.2 })
+          t({ freq: 392, dur: 0.12, type: 'triangle', gain: 0.05 })
+          t({ freq: 587.33, dur: 0.14, type: 'triangle', gain: 0.05, delay: 0.1 })
+          t({ freq: 880, dur: 0.26, type: 'triangle', gain: 0.045, delay: 0.2 })
           break
         case 'win':
-          tone({ freq: 783.99, dur: 0.15, type: 'triangle', gain: 0.05 })
-          tone({ freq: 987.77, dur: 0.16, type: 'triangle', gain: 0.05, delay: 0.11 })
-          tone({ freq: 1174.66, dur: 0.3, type: 'triangle', gain: 0.045, delay: 0.22 })
+          t({ freq: 783.99, dur: 0.15, type: 'triangle', gain: 0.05 })
+          t({ freq: 987.77, dur: 0.16, type: 'triangle', gain: 0.05, delay: 0.11 })
+          t({ freq: 1174.66, dur: 0.3, type: 'triangle', gain: 0.045, delay: 0.22 })
           break
         case 'error':
-          tone({ freq: 240, to: 180, dur: 0.12, type: 'square', gain: 0.035 })
+          t({ freq: 240, to: 180, dur: 0.12, type: 'square', gain: 0.035 })
           break
         default:
-          tone({ freq: 440, dur: 0.05, gain: 0.03 })
+          t({ freq: 440, dur: 0.05, gain: 0.03 })
       }
     },
     [muted, tone],
