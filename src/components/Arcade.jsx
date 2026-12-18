@@ -1,11 +1,24 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { CircuitBoard, Coffee, Gamepad2, RotateCcw, ShieldCheck, Trophy, Volume2, VolumeX } from 'lucide-react'
+import { CircuitBoard, Coffee, Gamepad2, Loader2, RotateCcw, ShieldCheck, Trophy, Volume2, VolumeX } from 'lucide-react'
 import useArcadeAudio from '../hooks/useArcadeAudio.js'
 import useHighScore from '../hooks/useHighScore.js'
-import GridGuard from './arcade/GridGuard.jsx'
-import KopiRush from './arcade/KopiRush.jsx'
-import FirewallDefense from './arcade/FirewallDefense.jsx'
+
+// Heavy canvas games load on demand so the first paint stays light.
+const GridGuard = lazy(() => import('./arcade/GridGuard.jsx'))
+const KopiRush = lazy(() => import('./arcade/KopiRush.jsx'))
+const FirewallDefense = lazy(() => import('./arcade/FirewallDefense.jsx'))
+
+function GameLoading({ label }) {
+  return (
+    <div className="flex h-[360px] flex-col items-center justify-center gap-2 text-muted">
+      <Loader2 className="h-5 w-5 animate-spin text-accent motion-reduce:animate-none" aria-hidden />
+      <p role="status" className="font-mono text-[13px] uppercase tracking-[0.1em]">
+        Loading {label}…
+      </p>
+    </div>
+  )
+}
 
 const GAMES = [
   {
@@ -162,11 +175,13 @@ export default function Arcade({ requestedGame, onGameHandled }) {
 
         <div className="p-3 sm:p-5">
           <div key={`${tab}-${resetKey}`} id={`arcade-panel-${tab}`} role="tabpanel" aria-labelledby={`arcade-tab-${tab}`}>
-            {tab === 'gridguard' && <GridGuard audio={audio} onHighScore={submitGrid} />}
-            {tab === 'kopi' && <KopiRush audio={audio} onHighScore={submitKopi} best={kopiBest} />}
-            {tab === 'firewall' && (
-              <FirewallDefense audio={audio} onHighScore={submitFirewall} best={firewallBest} />
-            )}
+            <Suspense fallback={<GameLoading label={active.label} />}>
+              {tab === 'gridguard' && <GridGuard audio={audio} onHighScore={submitGrid} />}
+              {tab === 'kopi' && <KopiRush audio={audio} onHighScore={submitKopi} best={kopiBest} />}
+              {tab === 'firewall' && (
+                <FirewallDefense audio={audio} onHighScore={submitFirewall} best={firewallBest} />
+              )}
+            </Suspense>
           </div>
         </div>
 

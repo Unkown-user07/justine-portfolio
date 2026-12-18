@@ -322,6 +322,28 @@
     opacity: 0.2;
   }
 
+  /* Scroll-reveal entrance. Reveal.jsx toggles .is-visible via IntersectionObserver. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+
   .glass-panel {
     background: color-mix(in srgb, var(--palette-card) 72%, transparent);
     border: 1px solid color-mix(in srgb, var(--palette-ink) 12%, transparent);

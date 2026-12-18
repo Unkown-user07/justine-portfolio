@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Command, FileText, Menu, Moon, Sun, X } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
@@ -15,6 +15,16 @@ const LINKS = [
 export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, theme, onToggleTheme, onOpenContact }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const reduce = useReducedMotion()
+
+  // Escape closes the mobile navigation drawer.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
 
   const go = (item) => {
     setMobileOpen(false)

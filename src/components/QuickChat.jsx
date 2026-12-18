@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, Copy, Loader2, Mail, MessageCircle, Phone, Send, X } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
@@ -15,6 +15,15 @@ export default function QuickChat() {
   const [error, setError] = useState('')
   const toast = useToast()
   const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   const copy = async (value, label) => {
     const copied = await copyText(value)

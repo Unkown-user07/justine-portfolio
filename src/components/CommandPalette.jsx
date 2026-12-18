@@ -37,6 +37,19 @@ export default function CommandPalette({ open, onClose, onNavigate, onOpenRecrui
     }
   }, [open])
 
+  // Escape closes the palette even if focus leaves the input.
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open, onClose])
+
   const items = useMemo(() => {
     const sectionEntries = SECTION_ITEMS.map((section) => ({
       key: `nav-${section.id}`,
