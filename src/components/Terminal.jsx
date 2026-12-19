@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronRight, TerminalSquare } from 'lucide-react'
 import { LIVE_PROJECTS, PROFILE, PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import ScrollReveal from './ScrollReveal.jsx'
+import NextSectionCue from './NextSectionCue.jsx'
 
 const PROMPT = 'justine@davao-dev:~$'
 
@@ -225,7 +226,11 @@ export default function Terminal() {
   }
 
   return (
-    <section id="terminal" aria-labelledby="terminal-title" className="scroll-mt-28">
+    <section
+      id="terminal"
+      aria-labelledby="terminal-title"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-28"
+    >
       <div className="mb-4">
         <p className="eyebrow text-sm">Developer console</p>
         <h2
@@ -305,6 +310,7 @@ export default function Terminal() {
         </div>
         </div>
       </ScrollReveal>
+      <NextSectionCue to="contact" label="Contact" />
     </section>
   )
 }

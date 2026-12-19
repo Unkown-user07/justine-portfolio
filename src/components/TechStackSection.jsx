@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Wrench } from 'lucide-react'
 import { PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import { projectsForSkill } from '../lib/skills.js'
 import ScrollReveal from './ScrollReveal.jsx'
+import NextSectionCue from './NextSectionCue.jsx'
 import { TechIcon } from './ui.jsx'
 
 export default function TechStackSection({
@@ -16,7 +17,11 @@ export default function TechStackSection({
   const isFieldSkill = Boolean(skill && /pec|wiring|solar|electrical|diagnostic/i.test(skill.name))
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="scroll-mt-24">
+    <section
+      id="stack"
+      aria-labelledby="stack-title"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24"
+    >
       <div className="mb-4">
         <p className="eyebrow text-sm">Toolbox</p>
         <h2
@@ -163,6 +168,7 @@ export default function TechStackSection({
           )}
         </div>
       </div>
+      <NextSectionCue to="terminal" label="Terminal" />
     </section>
   )
 }

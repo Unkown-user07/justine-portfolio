@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, ChevronDown, GraduationCap, Zap } from 'lucide-react'
 import { TIMELINE } from '../data/content.js'
 import ScrollReveal from './ScrollReveal.jsx'
+import NextSectionCue from './NextSectionCue.jsx'
 
 const ICONS = { work: Zap, education: GraduationCap, certification: BadgeCheck }
 
@@ -45,7 +46,11 @@ export default function ExperienceTimeline() {
   }, [reduce])
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24"
+    >
       <div className="mb-4">
         <p className="eyebrow text-sm">Experience &amp; credentials</p>
         <h2
@@ -151,6 +156,7 @@ export default function ExperienceTimeline() {
           )
         })}
       </div>
+      <NextSectionCue to="stack" label="Stack" />
     </section>
   )
 }

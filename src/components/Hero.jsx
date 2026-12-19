@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Download, FileText, MapPin, Mouse } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, FileText, MapPin } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
 import { ProfileImage } from './ui.jsx'
+import NextSectionCue from './NextSectionCue.jsx'
 
 const MARQUEE = 'JUSTINE DAVE • FULL-STACK DEVELOPER • EIM SOLAR TECHNICIAN • '
 
@@ -28,7 +29,6 @@ export default function Hero({ onExploreWork, onOpenAts }) {
   const rowARef = useRef(null)
   const rowBRef = useRef(null)
   const statusRef = useRef(null)
-  const cueRef = useRef(null)
 
   // Scroll-linked parallax: portrait lift/scale, opposite marquee glide, and
   // a soft fade on the hero's bottom indicators. rAF + passive scroll only.
@@ -58,11 +58,6 @@ export default function Hero({ onExploreWork, onOpenAts }) {
         statusRef.current.style.opacity = fade.toFixed(3)
         statusRef.current.style.transform = `translate3d(0, ${(p * 18).toFixed(2)}px, 0)`
       }
-      if (cueRef.current) {
-        const cueFade = Math.max(0, 1 - p * 2)
-        cueRef.current.style.opacity = cueFade.toFixed(3)
-        cueRef.current.style.transform = `translate3d(-50%, ${(p * 16).toFixed(2)}px, 0)`
-      }
     }
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update)
@@ -89,7 +84,7 @@ export default function Hero({ onExploreWork, onOpenAts }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28"
     >
       {/* Studio glow behind the portrait */}
       <div
@@ -252,20 +247,8 @@ export default function Hero({ onExploreWork, onOpenAts }) {
         </div>
       </div>
 
-      {/* Bottom-center scroll cue, clear of the quick-chat button. */}
-      <button
-        ref={cueRef}
-        type="button"
-        onClick={onExploreWork}
-        aria-label="Scroll to work"
-        style={{ willChange: 'transform, opacity' }}
-        className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-muted transition-colors hover:text-accent md:flex"
-      >
-        <span className="grid h-9 w-6 place-items-start justify-center rounded-full border border-line-strong pt-1.5">
-          <Mouse className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" />
-        </span>
-        <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em]">Scroll</span>
-      </button>
+      {/* Bottom-center deck cue to the next section, clear of the quick-chat button. */}
+      <NextSectionCue to="work" label="Work" onClick={onExploreWork} />
     </section>
   )
 }

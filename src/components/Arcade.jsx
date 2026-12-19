@@ -19,6 +19,7 @@ import {
 import useArcadeAudio from '../hooks/useArcadeAudio.js'
 import useHighScore from '../hooks/useHighScore.js'
 import useBodyLock from '../hooks/useBodyLock.js'
+import NextSectionCue from './NextSectionCue.jsx'
 
 // Heavy canvas games load on demand so the first paint stays light.
 const GridGuard = lazy(() => import('./arcade/GridGuard.jsx'))
@@ -225,7 +226,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
 
   const sectionClass = expanded
     ? 'fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-canvas p-2 sm:p-5'
-    : 'scroll-mt-24'
+    : 'relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24'
 
   return (
     <section ref={sectionRef} id="arcade" aria-labelledby="arcade-title" className={sectionClass}>
@@ -513,6 +514,7 @@ export default function Arcade({ requestedGame, onGameHandled }) {
           </div>
         </div>
       </div>
+      {!expanded && <NextSectionCue to="experience" label="Experience" />}
     </section>
   )
 }

@@ -18,14 +18,26 @@ import ScrollReveal from './components/ScrollReveal.jsx'
 import SectionRail from './components/SectionRail.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import PhtClock from './components/PhtClock.jsx'
+import Preloader from './components/Preloader.jsx'
 import { useToast } from './components/Toast.jsx'
 import useTheme from './hooks/useTheme.js'
 import { copyText } from './lib/clipboard.js'
 import { PROFILE } from './data/content.js'
 
 const SECTIONS = ['home', 'work', 'arcade', 'experience', 'stack', 'terminal', 'contact']
+const PRELOADER_KEY = 'justine-preloader-seen'
+
+function shouldPlayPreloader() {
+  if (typeof window === 'undefined') return false
+  try {
+    return !sessionStorage.getItem(PRELOADER_KEY)
+  } catch {
+    return true
+  }
+}
 
 export default function App() {
+  const [showPreloader, setShowPreloader] = useState(shouldPlayPreloader)
   const [active, setActive] = useState('home')
   const [contactOpen, setContactOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
@@ -68,6 +80,8 @@ export default function App() {
     [scrollTo],
   )
 
+  const closePreloader = useCallback(() => setShowPreloader(false), [])
+
   const playGame = useCallback(
     (gameId) => {
       setArcadeGame(gameId)
@@ -108,6 +122,8 @@ export default function App() {
 
   return (
     <div className="min-h-svh bg-canvas">
+      {showPreloader && <Preloader onComplete={closePreloader} />}
+
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[95] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
@@ -130,7 +146,7 @@ export default function App() {
       <main>
         <Hero onExploreWork={() => handleNavigate('work')} onOpenAts={() => setRecruiterOpen(true)} />
 
-        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-4 pb-20 pt-24 sm:gap-20 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col px-4 pb-20 sm:px-6 lg:px-8">
           <ScrollReveal>
             <WorksShowcase
               onSelectProject={setSelectedProject}
@@ -142,8 +158,6 @@ export default function App() {
           <ScrollReveal>
             <Arcade requestedGame={arcadeGame} onGameHandled={() => setArcadeGame(null)} />
           </ScrollReveal>
-
-          <Terminal />
 
           <ScrollReveal>
             <ExperienceTimeline />
@@ -158,6 +172,8 @@ export default function App() {
               onViewTimeline={() => handleNavigate('experience')}
             />
           </ScrollReveal>
+
+          <Terminal />
 
           <ScrollReveal>
             <GitHubTelemetry />

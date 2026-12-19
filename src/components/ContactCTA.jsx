@@ -77,7 +77,11 @@ export default function ContactCTA() {
   const labelClass = 'mb-1 block font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted/85'
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24"
+    >
       <div className="relative overflow-hidden rounded-[20px] border border-ink/30 bg-ink p-4 text-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.55)] sm:p-6 lg:p-7">
         <div
           aria-hidden

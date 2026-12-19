@@ -4,6 +4,7 @@ import { ArrowUpRight, ExternalLink, Github, Search, SearchX, SlidersHorizontal,
 import { PROJECTS, PROJECT_GROUPS, resolveLink } from '../data/content.js'
 import { projectUsesSkill } from '../lib/skills.js'
 import ScrollReveal from './ScrollReveal.jsx'
+import NextSectionCue from './NextSectionCue.jsx'
 import { TechTag } from './ui.jsx'
 
 function ProjectCard({ project, index, onSelectProject }) {
@@ -154,7 +155,11 @@ export default function WorksShowcase({
   }
 
   return (
-    <section id="work" aria-labelledby="works-title" className="scroll-mt-28">
+    <section
+      id="work"
+      aria-labelledby="works-title"
+      className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-28"
+    >
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow text-sm">Selected work · Live systems</p>
@@ -279,6 +284,7 @@ export default function WorksShowcase({
           </div>
         )}
       </div>
+      <NextSectionCue to="arcade" label="Arcade" />
     </section>
   )
 }
