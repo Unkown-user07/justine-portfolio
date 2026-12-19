@@ -26,7 +26,7 @@ export default function QuickChat() {
       if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('pointerdown', onPointerDown, { passive: true })
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('pointerdown', onPointerDown)

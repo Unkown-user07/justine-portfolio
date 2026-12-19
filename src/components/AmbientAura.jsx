@@ -10,7 +10,8 @@ export default function AmbientAura({ className = '' }) {
   useEffect(() => {
     const node = ref.current
     if (!node) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (!finePointer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     let raf = 0
     let targetX = 0

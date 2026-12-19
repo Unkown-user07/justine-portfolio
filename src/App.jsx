@@ -133,25 +133,39 @@ export default function App() {
       if (!event.target.closest('[data-sound-hover]')) return
       playUi('click')
     }
-    document.addEventListener('pointerover', onPointerOver)
-    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('pointerover', onPointerOver, { passive: true })
+    document.addEventListener('pointerdown', onPointerDown, { passive: true })
     return () => {
       document.removeEventListener('pointerover', onPointerOver)
       document.removeEventListener('pointerdown', onPointerDown)
     }
   }, [])
 
-  // Cards track the pointer for the spotlight border glow.
+  // Cards track the pointer for the spotlight border glow (desktop, motion-safe only).
   useEffect(() => {
-    const onPointerMove = (event) => {
-      const card = event.target instanceof Element ? event.target.closest('.card-surface') : null
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let raf = 0
+    let pointer = null
+    const apply = () => {
+      raf = 0
+      if (!pointer) return
+      const card = document.elementFromPoint(pointer.x, pointer.y)?.closest('.card-surface')
       if (!card) return
       const rect = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+      card.style.setProperty('--mx', `${pointer.x - rect.left}px`)
+      card.style.setProperty('--my', `${pointer.y - rect.top}px`)
+    }
+    const onPointerMove = (event) => {
+      pointer = { x: event.clientX, y: event.clientY }
+      if (!raf) raf = window.requestAnimationFrame(apply)
     }
     window.addEventListener('pointermove', onPointerMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onPointerMove)
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      if (raf) window.cancelAnimationFrame(raf)
+    }
   }, [])
 
   return (

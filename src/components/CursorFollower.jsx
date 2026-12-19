@@ -82,7 +82,7 @@ export default function CursorFollower() {
     }
 
     window.addEventListener('pointermove', onMove, { passive: true })
-    document.documentElement.addEventListener('pointerleave', onLeave)
+    document.documentElement.addEventListener('pointerleave', onLeave, { passive: true })
     raf = window.requestAnimationFrame(tick)
 
     return () => {

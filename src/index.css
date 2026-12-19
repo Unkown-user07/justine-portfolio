@@ -165,17 +165,10 @@
     }
   }
 
-  .icon-badge {
-    @apply grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-accent text-white;
-  }
-
   .eyebrow {
     @apply font-mono text-sm font-semibold uppercase tracking-[0.16em] text-accent;
   }
 
-  .nav-pill-active {
-    background-color: #f0ece5;
-  }
 }
 
 /* ATS print: only the resume sheet reaches the printer or the PDF. */
@@ -236,19 +229,6 @@
 }
 
 @layer utilities {
-  .mask-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-  }
-  .mask-fade-y {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
-  }
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  }
-
   @keyframes arcade-current {
     to {
       stroke-dashoffset: -56;
@@ -390,29 +370,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .split-line-inner {
-      opacity: 1;
-      transform: none;
-      transition: none;
-      will-change: auto;
-    }
-  }
-
-  /* Legacy reveal class kept for any older markup using Reveal.jsx. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    will-change: auto;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
       opacity: 1;
       transform: none;
       transition: none;

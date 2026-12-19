@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { PROFILE, REPOS } from '../data/content.js'
 
 const FALLBACK_LANGUAGES = ['PHP', 'Blade', 'JavaScript', 'Python', 'HTML']
+const CACHE_KEY = `gh:telemetry:${PROFILE.githubUser}:v1`
+const CACHE_TTL = 10 * 60 * 1000
+const REQUEST_TIMEOUT = 8000
 
 const FALLBACK = {
   repos: PROFILE.stats.repos,
@@ -11,12 +14,41 @@ const FALLBACK = {
   source: 'static',
 }
 
-/** Public GitHub data with a static fallback when the API is rate-limited or offline. */
+function readCache() {
+  try {
+    const raw = window.sessionStorage.getItem(CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed?.data || Date.now() - parsed.ts > CACHE_TTL) return null
+    return parsed.data
+  } catch {
+    return null
+  }
+}
+
+function writeCache(data) {
+  try {
+    window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }))
+  } catch {
+    // Storage can be blocked; the live data still renders for this visit.
+  }
+}
+
+/** Public GitHub data cached per session, with a static fallback when offline or rate-limited. */
 export default function useGitHubTelemetry() {
-  const [data, setData] = useState({ ...FALLBACK, languages: FALLBACK_LANGUAGES, loading: true })
+  const [data, setData] = useState(() => {
+    const cached = readCache()
+    return cached
+      ? { ...cached, source: 'cache', loading: false }
+      : { ...FALLBACK, languages: FALLBACK_LANGUAGES, loading: true }
+  })
 
   useEffect(() => {
+    if (readCache()) return undefined
+
     const controller = new AbortController()
+    let active = true
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT)
 
     async function load() {
       try {
@@ -43,22 +75,30 @@ export default function useGitHubTelemetry() {
           .slice(0, 5)
           .map(([name]) => name)
 
-        setData({
+        const next = {
           repos: user.public_repos ?? FALLBACK.repos,
           followers: user.followers ?? FALLBACK.followers,
           stars,
           languages: languages.length ? languages : FALLBACK_LANGUAGES,
           source: 'live',
-          loading: false,
-        })
-      } catch (error) {
-        if (error.name === 'AbortError') return
+        }
+        writeCache(next)
+        if (!active) return
+        setData({ ...next, loading: false })
+      } catch {
+        if (!active) return
         setData({ ...FALLBACK, languages: FALLBACK_LANGUAGES, loading: false })
+      } finally {
+        clearTimeout(timeout)
       }
     }
 
     load()
-    return () => controller.abort()
+    return () => {
+      active = false
+      clearTimeout(timeout)
+      controller.abort()
+    }
   }, [])
 
   return data

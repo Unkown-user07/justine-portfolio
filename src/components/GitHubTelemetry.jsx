@@ -58,7 +58,13 @@ export default function GitHubTelemetry() {
           ))}
           <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.08em] text-muted/85">
             <span className={`h-1.5 w-1.5 rounded-full ${data.source === 'live' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-            {data.loading ? 'syncing…' : data.source === 'live' ? 'live GitHub API' : 'cached fallback'}
+            {data.loading
+              ? 'syncing…'
+              : data.source === 'live'
+                ? 'live GitHub API'
+                : data.source === 'cache'
+                  ? 'cached GitHub data'
+                  : 'static fallback'}
           </span>
         </div>
       </div>
