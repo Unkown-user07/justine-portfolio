@@ -61,7 +61,7 @@ export default function QuickChat() {
     'w-full rounded-[10px] border border-line bg-canvas px-2.5 py-2 text-sm text-ink outline-none transition placeholder:text-muted/75 focus:border-accent/60'
 
   return (
-    <div ref={rootRef} className="fixed bottom-4 right-4 z-[45] sm:bottom-6 sm:right-6">
+    <div ref={rootRef} className="fixed bottom-5 right-4 z-[45] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div

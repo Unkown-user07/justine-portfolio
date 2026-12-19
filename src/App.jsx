@@ -248,7 +248,7 @@ export default function App() {
             <ContactCTA />
           </ScrollReveal>
 
-          <footer className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 pb-20 sm:pb-6 lg:flex-row lg:flex-wrap">
+          <footer className="flex flex-col items-center justify-between gap-3 border-t border-line pb-28 pt-6 sm:pb-24 lg:flex-row lg:flex-wrap">
             <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted/85">
               © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.handle}
             </p>

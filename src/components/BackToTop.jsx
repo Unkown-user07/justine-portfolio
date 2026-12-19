@@ -55,7 +55,7 @@ export default function BackToTop() {
       disabled={!visible}
       aria-label="Back to top"
       title="Back to top"
-      className={`fixed bottom-4 right-[4.9rem] z-[44] grid h-11 w-11 place-items-center rounded-full border border-line bg-white/90 text-ink shadow-[0_14px_34px_-16px_rgba(15,23,42,0.55)] backdrop-blur transition-[opacity,transform] duration-300 sm:bottom-6 sm:right-[9.75rem] ${
+      className={`fixed bottom-5 right-[5rem] z-[44] grid h-11 w-11 place-items-center rounded-full border border-line bg-white/90 text-ink shadow-[0_14px_34px_-16px_rgba(15,23,42,0.55)] backdrop-blur transition-[opacity,transform] duration-300 sm:bottom-6 sm:right-[10.5rem] ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
       }`}
     >

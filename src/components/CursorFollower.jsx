@@ -99,10 +99,10 @@ export default function CursorFollower() {
   const hasLabel = Boolean(label)
 
   return (
-    <div aria-hidden className="pointer-events-none">
+    <div aria-hidden className="cursor-follower pointer-events-none">
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 z-[120] will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[120] will-change-transform"
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.18s ease' }}
       >
         <div
@@ -125,7 +125,7 @@ export default function CursorFollower() {
       </div>
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 z-[121] will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[121] will-change-transform"
         style={{
           opacity: visible && !hasLabel ? 1 : 0,
           transition: 'opacity 0.18s ease',

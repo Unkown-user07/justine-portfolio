@@ -15,7 +15,7 @@ export const PROFILE = {
   role: 'Full-Stack Software Developer • EIM-Certified Electrical & Solar Technician',
   roleShort: 'Full-Stack Software Developer • EIM-Certified Electrical & Solar Technician',
   availability: 'Open to full-time roles, freelance builds and contract electrical work',
-  location: 'San Vicente, Matanao, Davao Del Sur, Philippines',
+  location: 'San Vicente, Matanao, Davao del Sur, Philippines',
   locationShort: 'San Vicente, Matanao, Davao del Sur, Philippines',
   github: GITHUB_URL,
   email: `mailto:${EMAIL}`,
