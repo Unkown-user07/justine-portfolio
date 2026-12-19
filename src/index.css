@@ -369,6 +369,34 @@
     }
   }
 
+  /* Masked line-by-line headline reveal: transform + opacity only. */
+  .split-line {
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .split-line-inner {
+    opacity: 0;
+    transform: translate3d(0, 115%, 0);
+    transition:
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease;
+    will-change: transform, opacity;
+  }
+  .split-reveal.is-visible .split-line-inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .split-line-inner {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+
   /* Legacy reveal class kept for any older markup using Reveal.jsx. */
   .reveal {
     opacity: 0;
@@ -435,6 +463,21 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native cursor is hidden only while the custom desktop cursor is active. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+  html.has-custom-cursor select {
+    cursor: pointer !important;
   }
 }
 

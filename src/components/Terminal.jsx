@@ -3,6 +3,7 @@ import { ChevronRight, TerminalSquare } from 'lucide-react'
 import { LIVE_PROJECTS, PROFILE, PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import ScrollReveal from './ScrollReveal.jsx'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
 
 const PROMPT = 'justine@davao-dev:~$'
 
@@ -233,12 +234,12 @@ export default function Terminal() {
     >
       <div className="mb-4">
         <p className="eyebrow text-sm">Developer console</p>
-        <h2
+        <SplitReveal
+          as="h2"
           id="terminal-title"
+          lines={['Talk to the machine']}
           className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-        >
-          Talk to the machine
-        </h2>
+        />
         <p className="mt-3 max-w-[640px] text-base leading-relaxed text-muted">
           A small shell for recruiters in a hurry. Type a command, press Enter, and use the arrow keys for history.
         </p>

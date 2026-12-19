@@ -95,6 +95,7 @@ export default function QuickChat() {
               <button
                 type="button"
                 onClick={() => copy(PROFILE.emailAddress, 'Email')}
+                data-cursor="COPY"
                 className="group flex w-full items-center gap-2 rounded-[10px] border border-line bg-white/50 px-2.5 py-2 text-left transition hover:border-accent/50"
               >
                 <Mail className="h-4 w-4 shrink-0 text-accent" />
@@ -104,6 +105,7 @@ export default function QuickChat() {
               <button
                 type="button"
                 onClick={() => copy(PROFILE.phone, 'Phone number')}
+                data-cursor="COPY"
                 className="group flex w-full items-center gap-2 rounded-[10px] border border-line bg-white/50 px-2.5 py-2 text-left transition hover:border-accent/50"
               >
                 <Phone className="h-4 w-4 shrink-0 text-accent" />

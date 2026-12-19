@@ -19,8 +19,12 @@ import SectionRail from './components/SectionRail.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import PhtClock from './components/PhtClock.jsx'
 import Preloader from './components/Preloader.jsx'
+import CursorFollower from './components/CursorFollower.jsx'
+import GrainOverlay from './components/GrainOverlay.jsx'
+import KineticMarquee from './components/KineticMarquee.jsx'
 import { useToast } from './components/Toast.jsx'
 import useTheme from './hooks/useTheme.js'
+import { playUi } from './hooks/useUiAudio.js'
 import { copyText } from './lib/clipboard.js'
 import { PROFILE } from './data/content.js'
 
@@ -82,6 +86,11 @@ export default function App() {
 
   const closePreloader = useCallback(() => setShowPreloader(false), [])
 
+  const handleToggleTheme = useCallback(() => {
+    playUi('theme')
+    toggleTheme()
+  }, [toggleTheme])
+
   const playGame = useCallback(
     (gameId) => {
       setArcadeGame(gameId)
@@ -100,11 +109,36 @@ export default function App() {
     const onKeyDown = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setPaletteOpen((open) => !open)
+        setPaletteOpen((open) => {
+          if (!open) playUi('open')
+          return !open
+        })
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  // Subtle opt-in hover/click ticks on primary controls.
+  useEffect(() => {
+    const onPointerOver = (event) => {
+      if (!(event.target instanceof Element)) return
+      const el = event.target.closest('[data-sound-hover]')
+      if (!el) return
+      if (event.relatedTarget instanceof Node && el.contains(event.relatedTarget)) return
+      playUi('hover')
+    }
+    const onPointerDown = (event) => {
+      if (!(event.target instanceof Element)) return
+      if (!event.target.closest('[data-sound-hover]')) return
+      playUi('click')
+    }
+    document.addEventListener('pointerover', onPointerOver)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('pointerover', onPointerOver)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [])
 
   // Cards track the pointer for the spotlight border glow.
@@ -123,6 +157,8 @@ export default function App() {
   return (
     <div className="min-h-svh bg-canvas">
       {showPreloader && <Preloader onComplete={closePreloader} />}
+      <GrainOverlay />
+      <CursorFollower />
 
       <a
         href="#work"
@@ -136,15 +172,20 @@ export default function App() {
       <TopNav
         active={active}
         onNavigate={handleNavigate}
-        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenPalette={() => {
+          playUi('open')
+          setPaletteOpen(true)
+        }}
         onOpenAts={() => setRecruiterOpen(true)}
         theme={theme}
-        onToggleTheme={toggleTheme}
+        onToggleTheme={handleToggleTheme}
         onOpenContact={() => setContactOpen(true)}
       />
 
       <main>
         <Hero onExploreWork={() => handleNavigate('work')} onOpenAts={() => setRecruiterOpen(true)} />
+
+        <KineticMarquee />
 
         <div className="mx-auto flex w-full max-w-[1240px] flex-col px-4 pb-20 sm:px-6 lg:px-8">
           <ScrollReveal>
@@ -155,13 +196,19 @@ export default function App() {
             />
           </ScrollReveal>
 
+          <KineticMarquee />
+
           <ScrollReveal>
             <Arcade requestedGame={arcadeGame} onGameHandled={() => setArcadeGame(null)} />
           </ScrollReveal>
 
+          <KineticMarquee />
+
           <ScrollReveal>
             <ExperienceTimeline />
           </ScrollReveal>
+
+          <KineticMarquee />
 
           <ScrollReveal>
             <TechStackSection
@@ -173,11 +220,15 @@ export default function App() {
             />
           </ScrollReveal>
 
+          <KineticMarquee />
+
           <Terminal />
 
           <ScrollReveal>
             <GitHubTelemetry />
           </ScrollReveal>
+
+          <KineticMarquee />
 
           <ScrollReveal>
             <ContactCTA />

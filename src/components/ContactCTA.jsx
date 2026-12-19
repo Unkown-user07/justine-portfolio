@@ -16,6 +16,8 @@ import { LIVE_PROJECTS, PROFILE, SOCIALS, resolveLink } from '../data/content.js
 import { copyText } from '../lib/clipboard.js'
 import { saveInquiry } from '../lib/inquiries.js'
 import { SOCIAL_ICONS } from './ui.jsx'
+import SplitReveal from './SplitReveal.jsx'
+import AmbientAura from './AmbientAura.jsx'
 import { useToast } from './Toast.jsx'
 
 const PROJECT_TYPES = [
@@ -82,10 +84,11 @@ export default function ContactCTA() {
       aria-labelledby="contact-title"
       className="relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24"
     >
-      <div className="relative overflow-hidden rounded-[20px] border border-ink/30 bg-ink p-4 text-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.55)] sm:p-6 lg:p-7">
+      <div className="isolate relative overflow-hidden rounded-[20px] border border-ink/30 bg-ink p-4 text-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.55)] sm:p-6 lg:p-7">
+        <AmbientAura className="-z-10 opacity-70" />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-28 -z-10 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
         />
         <div
           aria-hidden
@@ -97,12 +100,12 @@ export default function ContactCTA() {
             <p className="inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-accent">
               <Sparkles className="h-3 w-3" /> Contact &amp; hiring
             </p>
-            <h2
+            <SplitReveal
+              as="h2"
               id="contact-title"
-              className="mt-3 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-5xl"
-            >
-              Let&apos;s build something that keeps running.
-            </h2>
+              lines={["Let's build something", 'that keeps running.']}
+              className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-5xl"
+            />
             <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.08em] text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" /> Open to hire · full-stack and technical roles
             </p>
@@ -115,6 +118,8 @@ export default function ContactCTA() {
               <button
                 type="button"
                 onClick={() => copy(PROFILE.emailAddress, 'Email')}
+                data-cursor="COPY"
+                data-sound-hover
                 className="group flex w-full items-center gap-2.5 rounded-[11px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-left transition hover:border-accent/50 hover:bg-white/[0.09]"
               >
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-accent">
@@ -132,6 +137,8 @@ export default function ContactCTA() {
               <button
                 type="button"
                 onClick={() => copy(PROFILE.phone, 'Phone number')}
+                data-cursor="COPY"
+                data-sound-hover
                 className="group flex w-full items-center gap-2.5 rounded-[11px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-left transition hover:border-accent/50 hover:bg-white/[0.09]"
               >
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-accent">
@@ -304,6 +311,7 @@ export default function ContactCTA() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
+                  data-sound-hover
                   className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-[15px] font-semibold text-white transition hover:bg-ink-soft disabled:cursor-wait disabled:opacity-70"
                 >
                   {status === 'sending' ? (

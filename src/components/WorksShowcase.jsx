@@ -5,6 +5,7 @@ import { PROJECTS, PROJECT_GROUPS, resolveLink } from '../data/content.js'
 import { projectUsesSkill } from '../lib/skills.js'
 import ScrollReveal from './ScrollReveal.jsx'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
 import { TechTag } from './ui.jsx'
 
 function ProjectCard({ project, index, onSelectProject }) {
@@ -13,6 +14,7 @@ function ProjectCard({ project, index, onSelectProject }) {
   return (
     <motion.article
       layout
+      data-cursor="VIEW"
       whileHover={reduce ? undefined : { y: -4 }}
       className="card-surface card-hover group flex h-full min-w-0 flex-col overflow-hidden"
     >
@@ -74,6 +76,7 @@ function ProjectCard({ project, index, onSelectProject }) {
           <button
             type="button"
             onClick={() => onSelectProject?.(project)}
+            data-sound-hover
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"
           >
             Inspect Architecture &amp; Code
@@ -85,6 +88,8 @@ function ProjectCard({ project, index, onSelectProject }) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="OPEN ↗"
+                data-sound-hover
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:border-emerald-500"
               >
                 <ExternalLink className="h-4 w-4" /> Open Live App
@@ -95,6 +100,7 @@ function ProjectCard({ project, index, onSelectProject }) {
               href={resolveLink(project.repo)}
               target="_blank"
               rel="noreferrer noopener"
+              data-cursor="OPEN ↗"
               aria-label={`${project.repo ? 'Open repository' : 'Open GitHub profile'} for ${project.title}`}
               className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-white text-muted transition hover:border-ink/25 hover:text-ink"
             >
@@ -163,12 +169,12 @@ export default function WorksShowcase({
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow text-sm">Selected work · Live systems</p>
-          <h2
+          <SplitReveal
+            as="h2"
             id="works-title"
+            lines={['Work that runs in production']}
             className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-          >
-            Work that runs in production
-          </h2>
+          />
           <p className="mt-3 max-w-[620px] text-base leading-relaxed text-muted">
             Two systems run live in production: DSSC Feedback Consolidator on Render and SK Management System on Vercel.
             The rest are shipped POS, inventory, billing, automation and game builds. Every card shows the problem, the

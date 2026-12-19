@@ -4,6 +4,8 @@ import { ArrowDown, ArrowUpRight, Download, FileText, MapPin } from 'lucide-reac
 import { PROFILE } from '../data/content.js'
 import { ProfileImage } from './ui.jsx'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
+import AmbientAura from './AmbientAura.jsx'
 
 const MARQUEE = 'JUSTINE DAVE • FULL-STACK DEVELOPER • EIM SOLAR TECHNICIAN • '
 
@@ -86,11 +88,8 @@ export default function Hero({ onExploreWork, onOpenAts }) {
       id="home"
       className="relative flex min-h-[100svh] snap-start flex-col justify-center overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28"
     >
-      {/* Studio glow behind the portrait */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.28),transparent_65%)] blur-2xl sm:h-[680px] sm:w-[680px]"
-      />
+      {/* Slow-drifting studio aura behind the portrait, eased by pointer movement */}
+      <AmbientAura className="z-0" />
 
       {/* Oversized kinetic outline marquee: two rows gliding in opposite directions */}
       <div
@@ -181,11 +180,16 @@ export default function Hero({ onExploreWork, onOpenAts }) {
             </span>
             Available for work
           </p>
-          <h1 className="mt-2 text-balance text-[clamp(2.4rem,5.4vw,4.2rem)] font-black leading-[0.98] tracking-[-0.05em] text-ink">
-            Full-Stack Developer
-            <span className="text-accent"> &amp; </span>
-            Solar Tech
-          </h1>
+          <SplitReveal
+            as="h1"
+            lines={[
+              'Full-Stack Developer',
+              <span key="hero-line-2">
+                <span className="text-accent">&amp;</span> Solar Tech
+              </span>,
+            ]}
+            className="mt-2 text-[clamp(2.4rem,5.4vw,4.2rem)] font-black leading-[0.98] tracking-[-0.05em] text-ink"
+          />
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {Object.values(DISCIPLINES).map((entry) => {
@@ -238,6 +242,7 @@ export default function Hero({ onExploreWork, onOpenAts }) {
             <button
               type="button"
               onClick={onExploreWork}
+              data-sound-hover
               className="group inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/50 px-3.5 py-1.5 text-sm font-bold text-ink transition hover:border-accent/60 hover:text-accent"
             >
               View Work

@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronDown, GraduationCap, Zap } from 'lucide-react'
 import { TIMELINE } from '../data/content.js'
 import ScrollReveal from './ScrollReveal.jsx'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
 
 const ICONS = { work: Zap, education: GraduationCap, certification: BadgeCheck }
 
@@ -53,12 +54,12 @@ export default function ExperienceTimeline() {
     >
       <div className="mb-4">
         <p className="eyebrow text-sm">Experience &amp; credentials</p>
-        <h2
+        <SplitReveal
+          as="h2"
           id="experience-title"
+          lines={['Field work meets coursework']}
           className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-        >
-          Field work meets coursework
-        </h2>
+        />
         <p className="mt-3 max-w-[640px] text-base leading-relaxed text-muted">
           The same discipline runs through both lanes: plan it, wire it, test it, document it. Expand each entry for the
           actual duties.

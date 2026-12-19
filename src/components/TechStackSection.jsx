@@ -3,6 +3,7 @@ import { PROJECTS, STACK, STACK_GROUPS } from '../data/content.js'
 import { projectsForSkill } from '../lib/skills.js'
 import ScrollReveal from './ScrollReveal.jsx'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
 import { TechIcon } from './ui.jsx'
 
 export default function TechStackSection({
@@ -24,12 +25,12 @@ export default function TechStackSection({
     >
       <div className="mb-4">
         <p className="eyebrow text-sm">Toolbox</p>
-        <h2
+        <SplitReveal
+          as="h2"
           id="stack-title"
+          lines={['Pick a tool, see the proof']}
           className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-        >
-          Pick a tool, see the proof
-        </h2>
+        />
         <p className="mt-3 max-w-[640px] text-base leading-relaxed text-muted">
           Skills sit in four ATS-aligned groups. Tap any skill for how I use it in practice. Software skills highlight
           the shipped systems that use them; PEC, solar and diagnostics jump to the field work.

@@ -20,6 +20,7 @@ import useArcadeAudio from '../hooks/useArcadeAudio.js'
 import useHighScore from '../hooks/useHighScore.js'
 import useBodyLock from '../hooks/useBodyLock.js'
 import NextSectionCue from './NextSectionCue.jsx'
+import SplitReveal from './SplitReveal.jsx'
 
 // Heavy canvas games load on demand so the first paint stays light.
 const GridGuard = lazy(() => import('./arcade/GridGuard.jsx'))
@@ -229,17 +230,23 @@ export default function Arcade({ requestedGame, onGameHandled }) {
     : 'relative flex min-h-[100svh] snap-start flex-col justify-center py-24 scroll-mt-24'
 
   return (
-    <section ref={sectionRef} id="arcade" aria-labelledby="arcade-title" className={sectionClass}>
+    <section
+      ref={sectionRef}
+      id="arcade"
+      aria-labelledby="arcade-title"
+      data-cursor={expanded ? undefined : 'PLAY'}
+      className={sectionClass}
+    >
       <div className={expanded ? 'mx-auto w-full max-w-[1200px]' : ''}>
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow text-sm">Interactive arcade &amp; simulation lab</p>
-            <h2
+            <SplitReveal
+              as="h2"
               id="arcade-title"
+              lines={['Systems you can play with']}
               className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-            >
-              Systems you can play with
-            </h2>
+            />
             <p className="mt-3 max-w-[680px] text-base leading-relaxed text-muted">
               Three small builds pulled from the same work: solar load routing, a cafe POS rush, and a canvas defense
               game. Real interactions, synthesized sound, no external assets.

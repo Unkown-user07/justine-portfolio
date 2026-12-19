@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Command, FileText, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Command, FileText, Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { PROFILE } from '../data/content.js'
+import { useUiAudio } from '../hooks/useUiAudio.js'
 
 const LINKS = [
   { id: 'work', label: 'Work' },
@@ -12,10 +13,19 @@ const LINKS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, theme, onToggleTheme, onOpenContact }) {
+export default function TopNav({
+  active,
+  onNavigate,
+  onOpenPalette,
+  onOpenAts,
+  theme,
+  onToggleTheme,
+  onOpenContact,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const reduce = useReducedMotion()
+  const { enabled: soundOn, toggle: toggleSound } = useUiAudio()
 
   // Frosted opaque bar + hairline border once the page starts scrolling.
   useEffect(() => {
@@ -63,6 +73,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
         <button
           type="button"
           onClick={() => onNavigate('home')}
+          data-sound-hover
           className="group flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-1"
           aria-label={`${PROFILE.shortName} — back to top`}
         >
@@ -110,6 +121,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
           <button
             type="button"
             onClick={onOpenPalette}
+            data-sound-hover
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/60 px-2.5 font-mono text-sm font-semibold text-ink transition hover:border-accent/50 hover:text-accent"
             aria-label="Open command palette"
           >
@@ -119,7 +131,24 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
 
           <button
             type="button"
+            onClick={toggleSound}
+            data-sound-hover
+            aria-label={soundOn ? 'Turn ambient sound off' : 'Turn ambient sound on'}
+            aria-pressed={soundOn}
+            title={soundOn ? 'Ambient sound on' : 'Ambient sound off'}
+            className={`relative grid h-9 w-9 place-items-center rounded-full border transition ${
+              soundOn
+                ? 'border-accent/60 bg-accent-soft text-accent'
+                : 'border-line bg-white/60 text-ink hover:border-accent/50 hover:text-accent'
+            }`}
+          >
+            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleTheme}
+            data-sound-hover
             aria-label={theme === 'dark' ? 'Switch to warm cream theme' : 'Switch to dark studio theme'}
             aria-pressed={theme === 'dark'}
             title={theme === 'dark' ? 'Warm cream theme' : 'Dark studio theme'}
@@ -142,6 +171,7 @@ export default function TopNav({ active, onNavigate, onOpenPalette, onOpenAts, t
           <button
             type="button"
             onClick={onOpenContact}
+            data-sound-hover
             className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.95)] transition hover:bg-[#D97706] sm:inline-flex"
           >
             Hire Me <ArrowUpRight className="h-4 w-4" />
